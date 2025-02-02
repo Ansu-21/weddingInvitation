@@ -18,7 +18,27 @@
     font-optical-sizing: auto;
     font-weight: 100;
     font-style: normal;
+    text-align: center;
   }
+
+/*Gradient background effect */
+.gradientEffect1 {
+	background: linear-gradient(-45deg, #ffe5ec, #fdf8e1, #f1e4f3, #ecdbe2);
+	background-size: 400% 400%;
+	animation: gradient 15s ease infinite;
+	height: 100vh;
+}
+@keyframes gradient {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
 
 /* Hero Section */
 #hero{
