@@ -29,6 +29,9 @@
   display: flex;
   align-items: center;
 }
+.arabic{
+  mix-blend-mode: multiply;
+}
 
   body{
     font-family: "Montserrat", serif;
@@ -38,7 +41,13 @@
     text-align: center !important;
     background-color: aliceblue !important;
   }
-
+  .navbar-nav li {
+    display: flex
+;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+}
 /*Gradient background effect */
 .gradientEffect1 {
 	background: linear-gradient(-45deg, #ffe5ec, #fdf8e1, #f1e4f3, #ecdbe2);
