@@ -1,3 +1,7 @@
+:root{
+  --card-radius: 35px;
+}
+
 /* Fonts */
 .sacramento-regular {
     font-family: "Sacramento", serif;
@@ -39,7 +43,6 @@
     font-weight: 100;
     font-style: normal;
     text-align: center !important;
-    background-color: aliceblue !important;
   }
   .navbar-nav li {
     display: flex
@@ -51,6 +54,7 @@
 /*Gradient background effect */
 .gradientEffect1 {
 	background: linear-gradient(-45deg, #ffe5ec, #fdf8e1, #f1e4f3, #ecdbe2);
+  /*background: linear-gradient(-45deg, #35282b, #13152e);*/
 	background-size: 400% 400%;
 	animation: gradient 15s ease infinite;
 	height: 100vh;
@@ -80,6 +84,24 @@
     text-align: center;
     padding: 3rem 0 3rem 0;
 }
-@media only screen and (max-device-width: 480px) {
-  /* STYLES HERE */
+
+
+
+.h2{
+  font-size: 1px important;
 }
+
+.card{
+  border-radius: var(--card-radius) !important;
+}
+.card-body
+{
+  background-color: lavenderblush;
+  padding: 5% !important;
+  border-radius: var(--card-radius);
+}
+
+@media only screen and (max-device-width: 480px) {
+  
+}
+
