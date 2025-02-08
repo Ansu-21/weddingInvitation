@@ -18,7 +18,7 @@
     font-optical-sizing: auto;
     font-weight: 100;
     font-style: normal;
-    text-align: center;
+    text-align: center !important;
   }
 
 /*Gradient background effect */
