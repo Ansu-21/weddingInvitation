@@ -8,20 +8,34 @@
     <script src="./script.js"></script>
     <link rel="stylesheet" href="style.css">
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Sacramento&display=swap"
       rel="stylesheet">
+
+    <!-- Bootstrap -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous">
+
+    <!-- Animation -->
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
   </head>
   <body class="gradientEffect1">
-    <!--Nav Bar Section-->
+
+    <div class="background-elements">
+      <img src="./asset/imgs/bg-element-1.png" alt="Background Element 1">
+      <img src="./asset/imgs/bg-element-2.png" alt="Background Element 2">
+    </div>
+  
+    <!--
+    DISABLING NAV BAR
+    Nav Bar Section
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
       <div class="container-fluid">
 
@@ -59,181 +73,214 @@
         </div>
       </div>
     </nav>
-    <!-- Nav Bar ends here -->
+    
     <header>
       <div class="headers">
         <a href="#" class="logo mobile">
           <img src="./imgs/Logo.svg" alt>
         </a>
         <div class="toggleMenus" onClick="toggleMenu();">
-
         </div>
       </div>
     </header>
+    -->
 
     <!--Main Hero Section-->
-    <section id="heros">
-      <div class="hero-contents">
-        <img class="arabic" src="asset/word.PNG">
-        <h2>We invite you to our wedding</h2>
-        <div class="couple"><p>Salma<p><p>&</p><p>Ajmal</p></div>
-          </div>
-          <div>
-            <h2>COUNTDOWN</h2>
-          </div>
-        </section>
-
-        <!--About The Bride Section-->
-        <section id="theBride">
-          <div class="theBride-content  ">
-            <h2>The Bride</h2>
-            <h3>D/o Mr. T.C. Abdul Majeed (Babu Kutty) & Mrs. Sajitha Abdul
-              Majeed</h3>
-          </div>
-        </section>
-        <!-- simply added -->
-        <div class="position-relative m-4">
-          <div class="progress" role="progressbar" aria-label="Progress"
-            aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
-            style="height: 1px;">
-            <div class="progress-bar" style="width: 50%"></div>
-          </div>
-          <button type="button"
-            class="position-absolute top-0 start-0 translate-middle btn btn-sm btn-primary rounded-pill"
-            style="width: 2rem; height:2rem;">1</button>
-          <button type="button"
-            class="position-absolute top-0 start-50 translate-middle btn btn-sm btn-primary rounded-pill"
-            style="width: 2rem; height:2rem;">2</button>
-          <button type="button"
-            class="position-absolute top-0 start-100 translate-middle btn btn-sm btn-secondary rounded-pill"
-            style="width: 2rem; height:2rem;">3</button>
+    <section class="curved">
+      <section id="heros">
+        <div class="hero-contents">
+          <img class="arabic" src="asset/img/word.PNG" style="width: 13%;">
+          <h2>We invite you to our wedding</h2>
+          <div class="couple"><p>Salma<p><p>&</p><p>Ajmal</p></div>
         </div>
+        <div>
+          <h2>Getting Hitched in…</h2>
+          <!-- Countdown to Wedding Date to be implemented -->
+        </div>
+      </section>
+    </section>
+    
+    <br>
 
-        <!--About The Groom Section-->
-        <section id="theGroom">
-          <div class="theGroom-content  ">
-            <h2>The Groom</h2>
-            <h3>S/o. Mr. Khadar P, & Mrs. Nafeeza Khader</h3>
-          </div>
-        </section>
+    <!-- simply added -->
+    <div class="position-relative m-4">
+      <div class="progress" role="progressbar" aria-label="Progress"
+        aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+        style="height: 1px;">
+        <div class="progress-bar" style="width: 50%"></div>
+      </div>
+      <button type="button"
+        class="position-absolute top-0 start-0 translate-middle btn btn-sm btn-primary rounded-pill"
+        style="width: 2rem; height:2rem;">1</button>
+      <button type="button"
+        class="position-absolute top-0 start-50 translate-middle btn btn-sm btn-primary rounded-pill"
+        style="width: 2rem; height:2rem;">2</button>
+      <button type="button"
+        class="position-absolute top-0 start-100 translate-middle btn btn-sm btn-secondary rounded-pill"
+        style="width: 2rem; height:2rem;">3</button>
+    </div>
+
+    <!--About The Bride Section-->
+    <div class="d-flex justify-content-center">
+      <div class="card" style="width: 350px; padding-top: 10px; padding-bottom: 10px;" data-aos="fade-up" data-aos-duration="1000">
+        <div class="card-body">
+          <img src="./asset/imgs/icon-bride.svg" class="card-img-top" style="width: 5rem; padding-bottom: 1rem;">
+          <h4 class="card-title uppercase-text">The Bride</h4>
+          <hr>
+          <h5>D/o Mr. T.C. Abdul Majeed (Babu Kutty) & Mrs. Sajitha Abdul
+            Majeed</h5>
+        </div>
+      </div>
+    </div>
+
+    <br>
+
+    <!--About The Groom Section-->
+    <div class="d-flex justify-content-center">
+      <div class="card" style="width: 350px; padding-top: 10px; padding-bottom: 10px;" data-aos="fade-up" data-aos-duration="1000">
+        <div class="card-body">
+          <img src="./asset/imgs/icon-groom.svg" class="card-img-top" style="width: 5rem; padding-bottom: 1rem;">
+          <h4 class="card-title uppercase-text">The Groom</h4>
+          <hr>
+          <h5>S/o. Mr. Khadar P, & Mrs. Nafeeza Khader</h5>
+        </div>
+      </div>
+    </div>
+
+    <br>
 
 
-        <!--Wedding Day Section-->
-        <div class="d-flex justify-content-center" data-aos="zoom-in-up">
-          <div class="card" style="width: 350px;">
-            <!--<img src="..." class="card-img-top" alt="...">-->
-            <div class="card-body">
-              <h4 class="card-title uppercase-text">Wedding</h4>
-              <hr>
-              <div class="date-content uppercase-text">
-                <div class="date-container">
-                  <div class="date-month">April</div>
-                  <div class="date-day">
-                    <div class="date-day-num">17</div>
-                    <div class="date-day-text">Thursday</div>
-                  </div>
-                  <div class="date-year">2025</div>
-                </div>
+    <!--Wedding Day Section-->
+    <div class="d-flex justify-content-center">
+      <div class="card" style="width: 350px; padding-top: 10px; padding-bottom: 10px;" data-aos="fade-up" data-aos-duration="1000">
+        <div class="card-body">
+          <h4 class="card-title uppercase-text">Wedding</h4>
+          <hr>
+          <div class="date-content uppercase-text">
+            <div class="date-container">
+              <div class="date-month">April</div>
+              <div class="date-day">
+                <div class="date-day-num">17</div>
+                <div class="date-day-text">Thursday</div>
               </div>
-              <hr>
-              <div class="row g-2">
-                <div class="col-5 text-end">
-                  <div class="location-content">
-                    <h6>11:00 AM</h6>
-                    <h4>Ferry Land</h4>
-                    <h5>Karuvanthiruthy Paalam</h5>
-                    <h6>Kozhikode, Kerala</h6>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <img src="https://picsum.photos/200/120" class="w-100 h-100"
-                    style="object-fit: cover;" alt="MAP PLACEHOLDER">
-                </div>
-              </div>
-              <hr>
-              <!--The Nikkah-->
-              <div class="card-body internal">
-                <h4 class="card-title uppercase-text">Nikkah</h4>
-                <div class="row g-2">
-                  <div class="col-7">
-                    <img src="https://picsum.photos/200/120" class="w-100 h-100"
-                      style="object-fit: cover;" alt="MAP PLACEHOLDER">
-                  </div>
-                  <div class="col-5 text-start">
-                    <div class="location-content">
-                      <h6>01:00 PM</h6>
-                      <h4>Kandram Juma-ath Masjid Chaliyam,</h4>
-                      <h5>Ferry Land</h5>
-                      <h6>Kozhikode, Kerala</h6>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <div class="date-year">2025</div>
             </div>
           </div>
-        </div>
-
-        <br>
-
-        <!--Reception Section-->
-        <div class="d-flex justify-content-center">
-          <div class="card" style="width: 350px;">
-            <!--<img src="..." class="card-img-top" alt="...">-->
-            <div class="card-body">
-              <h4 class="card-title uppercase-text">Reception</h4>
-              <hr>
-              <div class="date-content uppercase-text">
-                <div class="date-container">
-                  <div class="date-month">May</div>
-                  <div class="date-day">
-                    <div class="date-day-num">10</div>
-                    <div class="date-day-text">Saturday</div>
-                  </div>
-                  <div class="date-year">2025</div>
-                </div>
+          <hr>
+          <div class="row g-2">
+            <div class="col-5 text-end">
+              <div class="location-content">
+                <h6>11:00 AM</h6>
+                <h4>Ferry Land</h4>
+                <h5>Karuvanthiruthy Paalam</h5>
+                <h6>Kozhikode, Kerala</h6>
               </div>
-              <hr>
-              <div class="row g-2">
-                <div class="col-5 text-end">
-                  <div class="location-content">
-                    <h6>11:00 AM</h6>
-                    <h4>Sri Prakash Mahal</h4>
-                    <h5>Ariyamangalam</h5>
-                    <h6>Trichy, Tamil Nadu</h6>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <img src="https://picsum.photos/200/120" class="w-100 h-100"
-                    style="object-fit: cover;" alt="MAP PLACEHOLDER">
+            </div>
+            <div class="col-7">
+              <img src="https://picsum.photos/200/120" class="w-100 h-100"
+                style="object-fit: cover;" alt="MAP PLACEHOLDER">
+            </div>
+          </div>
+          <hr>
+          <!--The Nikkah-->
+          <div class="card-body internal">
+            <h4 class="card-title uppercase-text">Nikkah</h4>
+            <div class="row g-2">
+              <div class="col-7">
+                <img src="https://picsum.photos/200/120" class="w-100 h-100"
+                  style="object-fit: cover;" alt="MAP PLACEHOLDER">
+              </div>
+              <div class="col-5 text-start">
+                <div class="location-content">
+                  <h6>01:00 PM</h6>
+                  <h4>Kandram Juma-ath Masjid Chaliyam,</h4>
+                  <h5>Ferry Land</h5>
+                  <h6>Kozhikode, Kerala</h6>
                 </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </div>
 
-        <!--Contact Section-->
-        <section id="Contact">
-          <div class="Contact-content  ">
-            <h2>Contact</h2>
-            <div class="contact-method">
-              <h2>Call or Chat via</h2>
-              <h3>+91 12345 67890</h3>
-            </div>
-            <div class="contact-method">
-              <h2>Call or Chat via</h2>
-              <h3>+91 12345 67890</h3>
+    <br>
+
+    <!--Reception Section-->
+    <div class="d-flex justify-content-center">
+      <div class="card" style="width: 350px; padding-top: 10px; padding-bottom: 10px;"  data-aos="fade-up" data-aos-duration="1000">
+        <!--<img src="..." class="card-img-top" alt="...">-->
+        <div class="card-body">
+          <h4 class="card-title uppercase-text">Reception</h4>
+          <hr>
+          <div class="date-content uppercase-text">
+            <div class="date-container">
+              <div class="date-month">May</div>
+              <div class="date-day">
+                <div class="date-day-num">10</div>
+                <div class="date-day-text">Saturday</div>
+              </div>
+              <div class="date-year">2025</div>
             </div>
           </div>
-        </section>
-      </body>
-      <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
+          <hr>
+          <div class="row g-2">
+            <div class="col-5 text-end">
+              <div class="location-content">
+                <h6>11:00 AM</h6>
+                <h4>Sri Prakash Mahal</h4>
+                <h5>Ariyamangalam</h5>
+                <h6>Trichy, Tamil Nadu</h6>
+              </div>
+            </div>
+            <div class="col-7">
+              <img src="https://picsum.photos/200/120" class="w-100 h-100"
+                style="object-fit: cover;" alt="MAP PLACEHOLDER">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-        <script>
-          AOS.init();
-        </script>
-      
-    </html>
+    <br>
+
+    <!--Contact Section-->
+    <div class="d-flex justify-content-center">
+      <div class="card" style="width: 350px; padding-top: 10px; padding-bottom: 10px;" data-aos="fade-up" data-aos-duration="1000">
+        <div class="card-body">
+          <img src="./asset/imgs/icon-groom.svg" class="card-img-top" style="width: 5rem; padding-bottom: 1rem;">
+          <h4 class="card-title uppercase-text">Contact</h4>
+          <hr>
+          <h5>Call +91 12345 67890</h5>
+        </div>
+      </div>
+    </div>
+
+    <br>
+
+    <!-- Developer Section-->
+    <div class="d-flex justify-content-center">
+      <div class="card" style="width: 350px; padding-top: 10px; padding-bottom: 10px;" data-aos="fade-up" data-aos-duration="1000">
+        <div class="card-body">
+          <h4 class="card-title uppercase-text">Developed by Ansar & Suhail</h4>
+          <hr>
+          <h5>Call +91 12345 67890</h5>
+          <h5>Mail contact@gmail.com</h5>
+          <h6>To build your e-wedding invitation in the style and design you dream.</h6>
+        </div>
+      </div>
+    </div>
+
+    <br>
+
+    <div style="min-height: 100px;"></div>
+
+  </body>
+
+  <!--Script Region-->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>AOS.init();</script>
+
+</html>
