@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Salma + Ajmal</title>
-    <script src="./script.js"></script>
+    <script src="./asset/script/script.js"></script>
     <link rel="stylesheet" href="style.css">
 
     <!-- Fonts -->
@@ -28,11 +28,60 @@
   </head>
   <body class="gradientEffect1">
 
+
     <div class="background-elements">
-      <img src="./asset/imgs/bg-element-1.png" alt="Background Element 1">
-      <img src="./asset/imgs/bg-element-2.png" alt="Background Element 2">
+      <img 
+        src="./asset/imgs/bg-element-5.webp" 
+        alt="Background Element 1" 
+        class="parallax-layer" 
+        data-speed="0.2" 
+        data-scale="0.5" 
+        data-x-position="left"
+        data-spacing="-300"
+      >
+      <img 
+        src="./asset/imgs/bg-element-2.png" 
+        alt="Background Element 2" 
+        class="parallax-layer" 
+        data-speed="0.5" 
+        data-scale="0.95" 
+        data-x-position="left"
+        data-spacing="30"
+      >
+      <img 
+        src="./asset/imgs/bg-element-3.png" 
+        alt="Background Element 3" 
+        class="parallax-layer" 
+        data-speed="0.8" 
+        data-scale="0.25" 
+        data-x-position="right"
+        data-spacing="30"
+      >
+      <img 
+        src="./asset/imgs/bg-element-4.webp" 
+        alt="Background Element 3" 
+        class="parallax-layer" 
+        data-speed="0.4" 
+        data-scale="0.8" 
+        data-x-position="right"
+        data-spacing="30"
+      >
+      <img 
+        src="./asset/imgs/bg-element-5.webp" 
+        alt="Background Element 3" 
+        class="parallax-layer" 
+        data-speed="0.7" 
+        data-scale="0.75" 
+        data-x-position="right"
+        data-spacing="100"
+      >
     </div>
-  
+    
+    
+    <!--
+    <div style="height: 200vh;"><h2>DUMMY FOR TESTING - BACKGROUND ELEMENT</h2></div>
+    -->
+    
     <!--
     DISABLING NAV BAR
     Nav Bar Section
@@ -85,13 +134,17 @@
     </header>
     -->
 
+
+
     <!--Main Hero Section-->
     <section class="curved">
       <section id="heros">
         <div class="hero-contents">
           <img class="arabic" src="asset/img/word.PNG" style="width: 13%;">
           <h2>We invite you to our wedding</h2>
-          <div class="couple"><p>Salma<p><p>&</p><p>Ajmal</p></div>
+          <div class="couple animate-with-gradient-fill ">
+            <p>Salma<p><p>&</p><p>Ajmal</p>
+          </div>
         </div>
         <div>
           <h2>Getting Hitched in…</h2>
@@ -101,6 +154,7 @@
     </section>
     
     <br>
+
 
     <!-- simply added -->
     <div class="position-relative m-4">
