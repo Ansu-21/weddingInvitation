@@ -6,7 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Salma + Ajmal</title>
     <script src="./asset/script/script.js"></script>
+    <script src="./asset/script/scriptCounter.js"></script>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="letters.css">
+    <link rel="stylesheet" href="counter.css">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -147,10 +150,50 @@
           </div>
         </div>
         <div>
+          <div class="theMainBanner">
+            <div class="invitation">
+              <h2 class="font-color">With love we invite you.....</h2>
+              <img src="https://www.miniaturemail.com/wp-content/uploads/2018/01/letter-product-pic.jpg" alt="Letter" class="letter" onclick="showPopup()">
+              <div class="popup" id="popup">
+                  <span class="close" onclick="closePopup()">&times;</span>
+                  <img src="https://i0.wp.com/nickdale.me/wp-content/uploads/2018/10/Screenshot-2024-02-05-at-15.03.00.png?fit=624%2C660&ssl=1" alt="Card" style="width:100%;">
+              </div>
+              <h3 class="font-color">July 18 2025</h3>
+              <div class="buttons">
+                  <button class="button">Nikkah</button>
+                  <button class="button">Reception</button>
+                  <button class="button">Contact</button>
+                  <button class="button">Add to Calendar</button>
+                  
+              </div>
+          </div>
+          </div>
           <h2>Getting Hitched in…</h2>
           <!-- Countdown to Wedding Date to be implemented -->
-        </div>
-      </section>
+          <!-- <img src="https://cdn.pixabay.com/photo/2017/01/31/21/24/bride-2025273_1280.png" class="couple left-couple">
+          <div class="countdown-container">
+              <h2>Counting Down to the Big Day!</h2>
+              <div class="countdown" id="countdown"></div>
+          </div>
+          <img src="https://cdn.pixabay.com/photo/2017/01/31/21/24/groom-2025274_1280.png" class="couple right-couple">
+          </section> -->
+          <div class="container">
+            <h1 id="headline" class="font-countDown">Countdown to my birthday</h1>
+            <div id="countdown">
+              <ul>
+                <li class="font-color"><span id="days" class="font-countDown"></span>days</li>
+                <li class="font-countDown"><span id="hours" ></span>Hours</li>
+                <li class="font-countDown"><span id="minutes" class="font-countDown"></span>Minutes</li>
+                <li class="font-countDown"><span id="seconds" class="font-countDown"></span>Seconds</li>
+              </ul>
+            </div>
+            <div id="content" class="emoji">
+              <span>🥳</span>
+              <span>🎉</span>
+              <span>🎂</span>
+            </div>
+          </div>
+        </section>
     </section>
     
     <br>
@@ -173,7 +216,8 @@
         class="position-absolute top-0 start-100 translate-middle btn btn-sm btn-secondary rounded-pill"
         style="width: 2rem; height:2rem;">3</button>
     </div>
-
+ <!-- Another CountDown - whichever is better -->
+ <!--  -->
     <!--About The Bride Section-->
     <div class="d-flex justify-content-center">
       <div class="card" style="width: 350px; padding-top: 10px; padding-bottom: 10px;" data-aos="fade-up" data-aos-duration="1000">
