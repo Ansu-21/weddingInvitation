@@ -1,3 +1,4 @@
+/* //PARALLAX VERSION 1
 document.addEventListener('scroll', function () {
   const parallaxLayers = document.querySelectorAll('.parallax-layer');
 
@@ -18,11 +19,29 @@ document.addEventListener('scroll', function () {
     layer.style.transform = `scaleX(${scaleX}) scaleY(${scaleY})`;
   });
 });
+*/
+
+//PARALLAX VERSION 2
+document.addEventListener('scroll', function () {
+  const parallaxLayers = document.querySelectorAll('.parallax-layer');
+
+  parallaxLayers.forEach((layer) => {
+      const speed = parseFloat(layer.getAttribute('data-speed')) || 0.5;
+      const scale = parseFloat(layer.getAttribute('data-scale')) || 1;
+      const yPosAdjustment = parseFloat(layer.getAttribute('data-y-pos-adjustment')) || 0;
+      const yPos = -(window.scrollY * speed) + yPosAdjustment; // Parallax + Initial offset
+
+      // Apply transformations
+      layer.style.transform = `translateY(${yPos}px) scale(${Math.abs(scale)})`;
+  });
+});
 
 
 
 
-  
+
+
+
   //for the letter popUp
   function showPopup() {
     setTimeout(()=>{
