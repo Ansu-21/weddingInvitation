@@ -94,34 +94,13 @@ html {
 
 .parallax-layer {
   position: absolute;
-  top: 50vh; 
-  height: 100%;
   will-change: transform; 
   object-fit: contain; 
 }
 
-/* Apply scaling and spacing based on data-scale and data-spacing attributes */
+/* Apply scaling */
 .parallax-layer[data-scale] {
-  transform: scale(1); /
-}
-
-/* Apply x-position and spacing */
-.parallax-layer[data-x-position="left"] {
-  left: 0;
-  right: auto;
-  transform-origin: left center;
-}
-
-.parallax-layer[data-x-position="center"] {
-  left: 50%;
-  right: auto;
-  transform-origin: center center; 
-}
-
-.parallax-layer[data-x-position="right"] {
-  left: auto;
-  right: 0;
-  transform-origin: right center; 
+  transform: scale(1); 
 }
 
 
