@@ -20,6 +20,11 @@ document.addEventListener('scroll', function () {
   });
 });
 */
+//smooothScrollEffect
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+}
+
 
 //PARALLAX VERSION 2
 document.addEventListener('scroll', function () {
