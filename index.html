@@ -108,6 +108,26 @@
           </div>
           
         </div>
+        <!-- Modals -->
+         <!-- Events Modal -->
+    <div id="eventsModal" class="modal">
+      <div class="modal-content">
+          <span class="close" onclick="closeModal('eventsModal')">&times;</span>
+          <h3>Wedding Events</h3>
+          <p><a>Nikkah: 10:00 AM, Aug 20</a></p>
+          <p><a>Reception: 6:00 PM, Aug 20</a></p>
+      </div>
+  </div>
+
+  <!-- Location Modal -->
+  <div id="locationModal" class="modal">
+      <div class="modal-content">
+          <span class="close" onclick="closeModal('locationModal')">&times;</span>
+          <h3>Wedding</h3>
+          <h3>Reception</h3>
+                </div>
+  </div>
+
 
         <!-- NavBar -->
         <div>
@@ -122,12 +142,12 @@
               <!-- <h3 class="font-color">July 18 2025</h3> -->
               
               <div class="buttons stickNavBar">
-                  <button class="button" onclick="scrollToSection('about-Nikkah')">Nikkah</button>
-                  <button cclass="button" onclick="scrollToSection('about-Reception')">Reception</button>
+                <button class="button" onclick="openModal('eventsModal')">Events</button>
                   <button class="button"><a href="tel:9626258321">Contact</a></button>
                   <a href="https://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com" target="_blank">
                     <button class="button">Add to Google Calendar</button>
-                </a>
+                  </a>
+                  <button class="button" onclick="openModal('locationModal')">Location</button>                  <button cclass="button">Developed By</button>
                 
                   
                                  
@@ -349,6 +369,23 @@
     <br>
 
     <div style="min-height: 100px;"></div>
+    <script>
+      
+      function openModal(id) {
+            document.getElementById(id).style.display = "flex";
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        // Close modal when clicking outside modal content
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        };
+    </script>
 
   </body>
 
