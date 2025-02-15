@@ -14,7 +14,9 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Sacramento&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Sacramento&display=swap"
+      rel="stylesheet">
 
     <!-- Bootstrap -->
     <link
@@ -27,217 +29,116 @@
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 
   </head>
+
   <body class="gradientEffect1">
-
-    
-
-    <!-- PARALLAX VERSION 1
+    <!-- Background Elements Version 2 -->
     <div class="background-elements">
-      <img 
-        src="./asset/imgs/bg-element-2.png" 
-        alt="Background Element 2" 
-        class="parallax-layer" 
-        data-speed="0.5" 
-        data-scale="0.65" 
+      <img
+        src="./asset/imgs/bg-element-2.png"
+        alt="Background Element 2"
+        class="parallax-layer"
+        data-speed="0.5"
+        data-scale="0.65"
         data-pos-adjustment="-450"
-        data-y-pos-adjustment="500" 
-      >
-      <img 
-        src="./asset/imgs/bg-element-1.png" 
-        alt="Background Element 3" 
-        class="parallax-layer" 
-        data-speed="0.6" 
-        data-scale="-0.6" 
-        data-pos-adjustment="-100"
-        data-y-pos-adjustment="1200" 
-      >
-      <img 
-        src="./asset/imgs/bg-element-1.png" 
-        alt="Background Element 3" 
-        class="parallax-layer" 
-        data-speed="0.6" 
-        data-scale="-0.4" 
-        data-pos-adjustment="-400"
-        data-y-pos-adjustment="1700" 
-      >
-    </div>-->
+        data-y-pos-adjustment="500"
+        style="position: absolute; left: -450px; top: 500px;">
 
-    <!--version 2 -->
-    <div class="background-elements">
-      <img 
-          src="./asset/imgs/bg-element-2.png" 
-          alt="Background Element 2" 
-          class="parallax-layer" 
-          data-speed="0.5" 
-          data-scale="0.65" 
-          data-pos-adjustment="-450"
-          data-y-pos-adjustment="500" 
-          style="position: absolute; left: -450px; top: 500px;"
-      >
-      
-      <img 
-          src="./asset/imgs/bg-element-1.png" 
-          alt="Background Element 3" 
-          class="parallax-layer" 
-          data-speed="0.6" 
-          data-scale="-0.6" 
-          data-pos-adjustment="-100"
-          data-y-pos-adjustment="1200" 
-          style="position: absolute; left: -100px; top: 1200px;"
-      >
-      
-      <img 
-          src="./asset/imgs/bg-element-1.png" 
-          alt="Background Element 3" 
-          class="parallax-layer" 
-          data-speed="0.6" 
-          data-scale="-0.4" 
-          data-pos-adjustment="-400"
-          data-y-pos-adjustment="1700" 
-          style="position: absolute; left: -400px; top: 1700px;"
-      >
-  </div>    
-    
+      <img
+        src="./asset/imgs/bg-element-1.png"
+        alt="Background Element 3"
+        class="parallax-layer"
+        data-speed="0.6"
+        data-scale="-0.6"
+        data-pos-adjustment="-100"
+        data-y-pos-adjustment="1200"
+        style="position: absolute; left: -100px; top: 1200px;">
+
+      <img
+        src="./asset/imgs/bg-element-1.png"
+        alt="Background Element 3"
+        class="parallax-layer"
+        data-speed="0.6"
+        data-scale="-0.4"
+        data-pos-adjustment="-400"
+        data-y-pos-adjustment="1700"
+        style="position: absolute; left: -400px; top: 1700px;">
+    </div>
+
     <!--
     <div style="height: 200vh;"><h2>DUMMY FOR TESTING - BACKGROUND ELEMENT</h2></div>
     -->
-    
-
-
-    <!--
-    DISABLING NAV BAR
-    Nav Bar Section
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-      <div class="container-fluid">
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-          data-bs-target="#navbarNav" aria-controls="navbarNav"
-          aria-expanded="false" aria-label="Toggle navigation">
-          <span class>
-            <img src="asset/imgs/logo.png" class="nav-img">
-          </span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav">
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="#">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">The Bride</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">The Groom</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#"></a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">Nikkah</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">Reception</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">Contact</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-    
-    <header>
-      <div class="headers">
-        <a href="#" class="logo mobile">
-          <img src="./imgs/Logo.svg" alt>
-        </a>
-        <div class="toggleMenus" onClick="toggleMenu();">
-        </div>
-      </div>
-    </header>
-    -->
-
-
 
     <!--Main Hero Section-->
     <section class="curved">
-      
+      <!-- Background Video -->
       <video autoplay muted loop playsinline class="background-video">
         <source src="./asset/videos/bgheader.mp4" type="video/mp4">
       </video>
+
       <section id="heros">
         <div class="hero-contents">
+
+          <!-- Bismillah Image -->
           <img class="arabic" src="asset/imgs/word.PNG" style="width: 13%;">
+
           <h2>We invite you to our wedding</h2>
+
+          <!-- Couple Name -->
           <div class="couple animate-with-gradient-fill ">
             <p>Salma<p><p style="font-size: 4rem;">&</p><p>Ajmal</p>
           </div>
         </div>
 
-
-
+        <!-- NavBar -->
         <div>
           <div class="theMainBanner">
-            <!-- <div class="invitation">
-              <h2 class="font-color">With love we invite you.....</h2>
-              <img src="https://www.miniaturemail.com/wp-content/uploads/2018/01/letter-product-pic.jpg" alt="Letter" class="letter" onclick="showPopup()">
-              <div class="popup" id="popup">
-                  <span class="close" onclick="closePopup()">&times;</span>
-                  <img src="https://i0.wp.com/nickdale.me/wp-content/uploads/2018/10/Screenshot-2024-02-05-at-15.03.00.png?fit=624%2C660&ssl=1" alt="Card" style="width:100%;">
-              </div> -->
-              <!-- <h3 class="font-color">July 18 2025</h3> -->
-              
-              <div class="buttons stickNavBar">
-                  <button class="button">Nikkah</button>
-                  <button class="button">Reception</button>
-                  <button class="button">Contact</button>
-                  <button class="button">Add to Calendar</button>
-                  
-              </div>
-              
-          </div>
-          </div>
-          <h2>Getting Hitched in…</h2>
-          <!-- Countdown to Wedding Date to be implemented -->
-          <!-- <img src="https://cdn.pixabay.com/photo/2017/01/31/21/24/bride-2025273_1280.png" class="couple left-couple">
-          <div class="countdown-container">
-              <h2>Counting Down to the Big Day!</h2>
-              <div class="countdown" id="countdown"></div>
-          </div>
-          <img src="https://cdn.pixabay.com/photo/2017/01/31/21/24/groom-2025274_1280.png" class="couple right-couple">
-          </section> -->
-          <div class="container">
-            <h3 id="headline" class="font-countDown">Alhamdulillah, The Blessed Union Begins In...</h3>
-            <div id="countdown">
-              <ul>
-                <li class="font-color"><span id="days" class="font-countDown"></span>days</li>
-                <li class="font-countDown"><span id="hours" ></span>Hours</li>
-                <li class="font-countDown"><span id="minutes" class="font-countDown"></span>Minutes</li>
-                <li class="font-countDown"><span id="seconds" class="font-countDown"></span>Seconds</li>
-              </ul>
-            </div>
-            <div id="content" class="emoji">
-              <span>🥳</span>
-              <span>🎉</span>
-              <span>🎂</span>
+            <div class="buttons stickNavBar">
+              <button class="button">Nikkah</button>
+              <button class="button">Reception</button>
+              <button class="button">Contact</button>
+              <button class="button">Add to Calendar</button>
             </div>
           </div>
-        </section>
+        </div>
+
+        <!-- Countdown to Wedding Date to be implemented -->
+        <div class="container">
+          <h3 id="headline" class="font-countDown">The Blessed Union Begins
+            in...</h3>
+          <div id="countdown">
+            <ul>
+              <li class="font-color"><span id="days"
+                  class="font-countDown"></span>days</li>
+              <li class="font-countDown"><span id="hours"></span>Hours</li>
+              <li class="font-countDown"><span id="minutes"
+                  class="font-countDown"></span>Minutes</li>
+              <li class="font-countDown"><span id="seconds"
+                  class="font-countDown"></span>Seconds</li>
+            </ul>
+          </div>
+          <div id="content" class="emoji">
+            <span>🥳</span>
+            <span>🎉</span>
+            <span>🎂</span>
+          </div>
+        </div>
+      </section>
     </section>
-    
+
     <br>
 
-
-    <!-- simply added -->
-    <!-- Another CountDown - whichever is better -->
- <!--  -->
     <!--About The Bride Section-->
     <div class="d-flex justify-content-center">
-      <div class="card" style="width: 350px; padding-top: 30px; padding-bottom: 30px;" data-aos="fade-up" data-aos-duration="1000">
-        <img src="./asset/imgs/corner-img-1.png" class="corner-img-tr" style="width: 11rem;">
+      <div class="card"
+        style="width: 350px; padding-top: 30px; padding-bottom: 30px;"
+        data-aos="fade-up" data-aos-duration="1000">
+        <img src="./asset/imgs/corner-img-1.png" class="corner-img-tr"
+          style="width: 11rem;">
 
         <div class="card-body">
-          
-          <img src="./asset/imgs/icon-bride.svg" class="card-img-top" style="width: 5rem; padding-bottom: 1rem;">
+
+          <img src="./asset/imgs/icon-bride.svg" class="card-img-top"
+            style="width: 5rem; padding-bottom: 1rem;">
           <h4 class="card-title uppercase-text">The Bride</h4>
           <hr>
           <h6>Daughter of</h6>
@@ -250,10 +151,14 @@
 
     <!--About The Groom Section-->
     <div class="d-flex justify-content-center">
-      <div class="card" style="width: 350px; padding-top: 10px; padding-bottom: 10px;" data-aos="fade-up" data-aos-duration="1000">
-        <img src="./asset/imgs/corner-img-6.png" class="corner-img-tl" style="width: 11rem;">
+      <div class="card"
+        style="width: 350px; padding-top: 10px; padding-bottom: 10px;"
+        data-aos="fade-up" data-aos-duration="1000">
+        <img src="./asset/imgs/corner-img-6.png" class="corner-img-tl"
+          style="width: 11rem;">
         <div class="card-body">
-          <img src="./asset/imgs/icon-groom.svg" class="card-img-top" style="width: 5rem; padding-bottom: 1rem;">
+          <img src="./asset/imgs/icon-groom.svg" class="card-img-top"
+            style="width: 5rem; padding-bottom: 1rem;">
           <h4 class="card-title uppercase-text">The Groom</h4>
           <hr>
           <h6>Son of</h6>
@@ -265,12 +170,15 @@
 
     <br>
 
-
     <!--Wedding Day Section-->
     <div class="d-flex justify-content-center">
-      <div class="card" style="width: 350px; padding-top: 10px; padding-bottom: 10px;" data-aos="fade-up" data-aos-duration="1000">
-        <img src="./asset/imgs/corner-img-3.png" class="corner-img-tr" style="width: 11rem;">
-        <img src="./asset/imgs/corner-img-3.png" class="corner-img-tl" style="width: 11rem;">
+      <div class="card"
+        style="width: 350px; padding-top: 10px; padding-bottom: 10px;"
+        data-aos="fade-up" data-aos-duration="1000">
+        <img src="./asset/imgs/corner-img-3.png" class="corner-img-tr"
+          style="width: 11rem;">
+        <img src="./asset/imgs/corner-img-3.png" class="corner-img-tl"
+          style="width: 11rem;">
         <div class="card-body">
           <h4 class="card-title uppercase-text">Wedding</h4>
           <hr>
@@ -326,10 +234,14 @@
 
     <!--Reception Section-->
     <div class="d-flex justify-content-center">
-      <div class="card" style="width: 350px; padding-top: 10px; padding-bottom: 10px;"  data-aos="fade-up" data-aos-duration="1000">
-        <img src="./asset/imgs/corner-img-1.png" class="corner-img-tr" style="width: 11rem;">
-        <img src="./asset/imgs/corner-img-1.png" class="corner-img-tl" style="width: 11rem;">
-        
+      <div class="card"
+        style="width: 350px; padding-top: 10px; padding-bottom: 10px;"
+        data-aos="fade-up" data-aos-duration="1000">
+        <img src="./asset/imgs/corner-img-1.png" class="corner-img-tr"
+          style="width: 11rem;">
+        <img src="./asset/imgs/corner-img-1.png" class="corner-img-tl"
+          style="width: 11rem;">
+
         <div class="card-body">
           <h4 class="card-title uppercase-text">Reception</h4>
           <hr>
@@ -366,9 +278,12 @@
 
     <!--Contact Section-->
     <div class="d-flex justify-content-center">
-      <div class="card" style="width: 350px; padding-top: 10px; padding-bottom: 10px;" data-aos="fade-up" data-aos-duration="1000">
+      <div class="card"
+        style="width: 350px; padding-top: 10px; padding-bottom: 10px;"
+        data-aos="fade-up" data-aos-duration="1000">
         <div class="card-body">
-          <img src="./asset/imgs/icon-groom.svg" class="card-img-top" style="width: 5rem; padding-bottom: 1rem;">
+          <img src="./asset/imgs/icon-groom.svg" class="card-img-top"
+            style="width: 5rem; padding-bottom: 1rem;">
           <h4 class="card-title uppercase-text">Contact</h4>
           <hr>
           <h5>Call +91 12345 67890</h5>
@@ -380,13 +295,17 @@
 
     <!-- Developer Section-->
     <div class="d-flex justify-content-center">
-      <div class="card" style="width: 350px; padding-top: 10px; padding-bottom: 10px;" data-aos="fade-up" data-aos-duration="1000">
+      <div class="card"
+        style="width: 350px; padding-top: 10px; padding-bottom: 10px;"
+        data-aos="fade-up" data-aos-duration="1000">
         <div class="card-body">
-          <h4 class="card-title uppercase-text">Developed by Ansar & Suhail</h4>
+          <h4 class="card-title uppercase-text">Developed by Ansar &
+            Suhail</h4>
           <hr>
           <h5>Call +91 12345 67890</h5>
           <h5>Mail contact@gmail.com</h5>
-          <h6>To build your e-wedding invitation in the style and design you dream.</h6>
+          <h6>To build your e-wedding invitation in the style and design you
+            dream.</h6>
         </div>
       </div>
     </div>
@@ -398,9 +317,47 @@
   </body>
 
   <!--Script Region-->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
 
   <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   <script>AOS.init();</script>
 
 </html>
+
+
+
+
+
+    <!-- PARALLAX background VERSION 1
+    <div class="background-elements">
+      <img 
+        src="./asset/imgs/bg-element-2.png" 
+        alt="Background Element 2" 
+        class="parallax-layer" 
+        data-speed="0.5" 
+        data-scale="0.65" 
+        data-pos-adjustment="-450"
+        data-y-pos-adjustment="500" 
+      >
+      <img 
+        src="./asset/imgs/bg-element-1.png" 
+        alt="Background Element 3" 
+        class="parallax-layer" 
+        data-speed="0.6" 
+        data-scale="-0.6" 
+        data-pos-adjustment="-100"
+        data-y-pos-adjustment="1200" 
+      >
+      <img 
+        src="./asset/imgs/bg-element-1.png" 
+        alt="Background Element 3" 
+        class="parallax-layer" 
+        data-speed="0.6" 
+        data-scale="-0.4" 
+        data-pos-adjustment="-400"
+        data-y-pos-adjustment="1700" 
+      >
+    </div>-->

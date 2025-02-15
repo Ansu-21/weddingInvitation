@@ -41,17 +41,6 @@ document.addEventListener('scroll', function () {
 
 
 
-
-  //for the letter popUp
-  function showPopup() {
-    setTimeout(()=>{
-      document.getElementById('popup').style.display = 'none';
-    },3000)
-    document.getElementById('popup').style.display = 'block';
-}
-function closePopup() {
-    document.getElementById('popup').style.display = 'none';
-}
 // //for timer
 // function updateCountdown() {
 //   const weddingDate = new Date('August 2, 2025 00:00:00').getTime();
@@ -69,6 +58,7 @@ function closePopup() {
 
 // updateCountdown();
 // setInterval(updateCountdown, 1000);
+
 //CountDown Timer
 (function () {
   const second = 1000,
