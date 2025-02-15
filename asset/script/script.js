@@ -37,21 +37,57 @@ document.addEventListener('scroll', function () {
 });
 
 
+//Positioning the Flower centered to the text
+function positionFlower() {
+  // Get the ampersand element
+  const ampersand = document.querySelector('.ampersand');
+  // Get the container (coupleData) element
+  const container = document.querySelector('.coupleData');
+  // Get the flower image element
+  const flower = document.querySelector('.flower-wrapper');
 
+  if (ampersand && container && flower) {
+    // Get bounding rectangle for the ampersand
+    const ampRect = ampersand.getBoundingClientRect();
+    // Get bounding rectangle for the container
+    const containerRect = container.getBoundingClientRect();
 
+    // Calculate the vertical center of the ampersand relative to the container
+    const ampCenterY = ampRect.top + ampRect.height / 2;
+    const containerOffsetY = ampCenterY - containerRect.top - 255;
+    console.log(containerOffsetY)
 
-
-
-  //for the letter popUp
-  function showPopup() {
-    setTimeout(()=>{
-      document.getElementById('popup').style.display = 'none';
-    },3000)
-    document.getElementById('popup').style.display = 'block';
+    // Set the flower image top so that its center aligns with the ampersand's center.
+    // If your flower image's height is known, you can adjust accordingly.
+    // For now, we assume the image is centered via translateY(-50%)
+    flower.style.top = `${containerOffsetY}px`;
+  }
 }
-function closePopup() {
-    document.getElementById('popup').style.display = 'none';
-}
+
+// Run on load and on resize (to adapt to different devices)
+window.addEventListener('load', positionFlower);
+window.addEventListener('resize', positionFlower);
+
+
+// Background Music Playback
+document.addEventListener("DOMContentLoaded", function () {
+  const audio = document.getElementById("bg-music");
+
+  // Try to autoplay, but some browsers block it
+  const playMusic = () => {
+    audio.play().catch(() => {
+      console.log("Autoplay blocked. Waiting for user interaction.");
+    });
+  };
+
+  // Play on first user interaction (click or touch)
+  document.addEventListener("click", playMusic, { once: true });
+  document.addEventListener("touchstart", playMusic, { once: true });
+});
+
+
+
+
 // //for timer
 // function updateCountdown() {
 //   const weddingDate = new Date('August 2, 2025 00:00:00').getTime();
@@ -69,6 +105,7 @@ function closePopup() {
 
 // updateCountdown();
 // setInterval(updateCountdown, 1000);
+
 //CountDown Timer
 (function () {
   const second = 1000,
