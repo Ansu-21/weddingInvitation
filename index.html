@@ -9,7 +9,6 @@
     <!-- <script src="./asset/script/scriptCounter.js"></script> -->
     <script src="./asset/script/modifiedCounter.js"></script>
     <script src="https://cdn.logwork.com/widget/countdown.js"></script>
-<a href="https://logwork.com/countdown-timer" class="countdown-timer" data-timezone="Asia/Kolkata" data-date="2025-02-18 11:21">Countdown Timer</a>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="letters.css">
     <link rel="stylesheet" href="counter.css">
@@ -124,10 +123,7 @@
       </div>
   </div>
   <!-- counterNew -->
-  <script src="https://cdn.logwork.com/widget/countdown.js"></script>
-  <a href="https://logwork.com/countdown-timer" class="countdown-timer" data-timezone="Asia/Kolkata" data-date="2025-02-18 11:21">Countdown Timer</a>
-
-  <!-- Location Modal -->
+    <!-- Location Modal -->
   <div id="locationModal" class="modals">
     <div class="modals-content">
       <span class="close" onclick="closeModal('locationModal')">&times;</span>
@@ -156,7 +152,7 @@
               <div class="buttons stickNavBar navBar">
                 <button class="button" onclick="openModal('eventsModal')"><img src="./asset/imgs/event.png">Events</button>
                   <button class="button"><img src="./asset/imgs/call.png"><a href="tel:9626258321">Contact</a></button>
-                  <a href="https://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com" target="_blank">
+                  <a href="intent://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com#Intent;package=com.google.android.calendar;scheme=https;end;" target="_blank">
                     <button class="button"><img src="./asset/imgs/calendar.png">Add to Google Calendar</button>
                   </a>
                   <button class="button" onclick="openModal('locationModal')"><img src="./asset/imgs/location.png">Location</button>                 
@@ -169,16 +165,18 @@
           </div>
         </div>
 
-        <div id="wedding-countdown">
-          <h3>The Blessed Union Begins in...</h3>
+        <div id="wedding-countdown-new">
+          <!-- <h3>The Blessed Union Begins in...</h3>
           <div id="countdown">
               <ul>
                   <li><span id="days">0</span>Days</li>
                   <li><span id="hours">0</span>Hours</li>
                   <li><span id="minutes">0</span>Minutes</li>
                   <li><span id="seconds">0</span>Seconds</li>
-              </ul>
-          </div>
+              </ul> -->
+       
+              <script src="https://cdn.logwork.com/widget/countdown.js"></script>
+              <a href="https://logwork.com/countdown-timer" class="countdown-timer" data-timezone="Asia/Kolkata" data-date="2025-02-18 15:17">Countdown Timer</a>     </div>
           <div id="content" class="emoji">
               <span>🥳</span>
               <span>🎉</span>
@@ -404,6 +402,33 @@
         window.location.href = locationLinks[event]; // Redirect to Google Maps (App on mobile, Web on desktop)
     }
 }
+document.addEventListener("DOMContentLoaded", function () {
+    // Ensure all modals are hidden on page load
+    document.querySelectorAll('.modals').forEach(modal => {
+        modal.style.display = "none";
+    });
+});
+
+function openModal(id) {
+    // Close any open modal first
+    document.querySelectorAll('.modals').forEach(modal => {
+        modal.style.display = "none";
+    });
+
+    // Open the selected modal
+    document.getElementById(id).style.display = "flex";
+}
+
+function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+// Close modals when clicking outside modal content
+window.onclick = function (event) {
+    if (event.target.classList.contains('modals')) {
+        event.target.style.display = "none";
+    }
+};
 
     </script>
 
