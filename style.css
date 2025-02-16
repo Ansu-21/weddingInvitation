@@ -370,7 +370,18 @@ h1,h2,h3,h4,h5,h6{
   }
 }
 
-
+.leaflet-tile {
+  border: none !important;
+  box-shadow: none !important;
+}
+#map {
+  image-rendering: -moz-crisp-edges; /* Firefox */
+  image-rendering: -webkit-optimize-contrast; /* WebKit */
+  image-rendering: crisp-edges; /* Other browsers */
+  -ms-interpolation-mode: nearest-neighbor; /* IE/Edge */
+  /* OR, for more modern browsers */
+   image-rendering: pixelated; /* Modern browsers */
+}
 
 
 

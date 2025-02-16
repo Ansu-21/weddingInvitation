@@ -33,6 +33,12 @@
     <!-- Animation -->
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 
+    <!-- Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""/>
+
+
   </head>
 
   <body class="gradientEffect1">
@@ -84,7 +90,7 @@
     <section class="curved">
       <!-- Background Video -->
       <video autoplay muted loop playsinline class="background-video">
-        <source src="./asset/videos/bgheader.mp4" type="video/mp4">
+        <source src="./asset/videos/bg1.mp4" type="video/mp4">
       </video>
 
       <section id="heros">
@@ -102,6 +108,9 @@
           <div class="coupleData">
             <div class="flower-wrapper">
               <img src="./asset/imgs/main-flower.png" class="flower-img" >
+            </div>
+            <div class="flower-wrapper">
+              <img src="./asset/imgs/main_flower2.png" style="width:100%"class="flower-img" >
             </div>
             
             <div class="couple animate-with-gradient-fill">
@@ -266,8 +275,9 @@
               </div>
             </div>
             <div class="col-7">
-              <img src="https://picsum.photos/200/120" class="w-100 h-100"
-                style="object-fit: cover;" alt="MAP PLACEHOLDER">
+              <a href="https://maps.app.goo.gl/EhKpggvHW4sB6oMG7">
+                <div id="map-wedding" style="height: 100%; width:100%; object-fit: cover;"></div>
+              </a>
             </div>
           </div>
           <hr>
@@ -276,8 +286,9 @@
             <h4 class="card-title uppercase-text">Nikkah</h4>
             <div class="row g-2">
               <div class="col-7">
-                <img src="https://picsum.photos/200/120" class="w-100 h-100"
-                  style="object-fit: cover;" alt="MAP PLACEHOLDER">
+                <a href="https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7">
+                  <div id="map-nikkah" style="height: 100%; width:100%; object-fit: cover;"></div>
+                </a>
               </div>
               <div class="col-5 text-start">
                 <div class="location-content">
@@ -294,6 +305,7 @@
     </div>
 
     <br>
+
 
     <!--Reception Section-->
     <div class="d-flex justify-content-center">
@@ -329,8 +341,9 @@
               </div>
             </div>
             <div class="col-7">
-              <img src="https://picsum.photos/200/120" class="w-100 h-100"
-                style="object-fit: cover;" alt="MAP PLACEHOLDER">
+              <a href="https://maps.app.goo.gl/G27e15cDi4NNiQ4x5">
+                <div id="map-reception" style="height: 100%; width:100%; object-fit: cover;"></div>
+              </a>
             </div>
           </div>
         </div>
@@ -375,8 +388,6 @@
     </div>
 
     <br>
-      <h1>Welcome to My Page</h1>
-      <p>Some content here...</p>
   
       <!-- Side Icon and Drawer -->
       <div class="side-icon" onclick="toggleDrawer()"></div>
@@ -449,6 +460,8 @@ window.onclick = function (event) {
 
   </body>
 
+
+
   <!--Script Region-->
   <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
@@ -457,6 +470,130 @@ window.onclick = function (event) {
 
   <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   <script>AOS.init();</script>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+  crossorigin=""></script>
+
+
+
+  <!-- Maps Integration -->
+  <script>
+    // Wedding Map
+    var coord_wedding_long =11.1617;
+    var coord_wedding_lat = 75.8168;
+    var map_wedding = L.map('map-wedding', {
+      attributionControl: false,
+      zoomControl: false,
+      continuousWorld: true,
+      noWrap: true,
+      touchZoom: false, 
+      doubleClickZoom: false,
+      scrollWheelZoom: false, 
+      dragging: false, 
+      tap: false 
+    }).setView([coord_wedding_long, coord_wedding_lat], 25);
+
+    var osm_wedding = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '',
+      tileSize: 256, // Use the default tile size (256x256)
+      zoomOffset: 0, // No zoom offset
+      detectRetina: true,
+      noWrap: true // Prevents tile repetition at edges
+    });
+
+    osm_wedding.addTo(map_wedding);
+
+    var marker_wedding = L.marker([coord_wedding_long, coord_wedding_lat]).addTo(map_wedding);
+    marker_wedding.bindPopup("<center><b>The Wedding Stage<br> is here!</b></center>").openPopup();
+
+    disable_map_interactions(map_wedding);
+
+
+
+    // Nikkah Map
+    var coord_nikkah_long = 11.154964;
+    var coord_nikkah_lat = 75.812898;
+    var map_nikkah = L.map('map-nikkah', {
+      attributionControl: false,
+      zoomControl: false,
+      continuousWorld: true,
+      noWrap: true,
+      touchZoom: false, 
+      doubleClickZoom: false,
+      scrollWheelZoom: false, 
+      dragging: false, 
+      tap: false 
+    }).setView([coord_nikkah_long, coord_nikkah_lat], 25);
+
+    var osm_nikkah = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '',
+      tileSize: 256, // Use the default tile size (256x256)
+      zoomOffset: 0, // No zoom offset
+      detectRetina: true,
+      noWrap: true // Prevents tile repetition at edges
+    });
+
+    osm_nikkah.addTo(map_nikkah);
+
+    var marker_nikkah = L.marker([coord_nikkah_long, coord_nikkah_lat]).addTo(map_nikkah);
+    marker_nikkah.bindPopup("<center><b>The Nikkah will<br>be here!</b></center>").openPopup();
+
+    disable_map_interactions(map_nikkah);
+
+
+    // Reception Map
+    var coord_reception_long = 10.805309;
+    var coord_reception_lat = 78.730777;
+    
+    var map_reception = L.map('map-reception', {
+      attributionControl: false,
+      zoomControl: false,
+      continuousWorld: true,
+      noWrap: true,
+      touchZoom: false, 
+      doubleClickZoom: false,
+      scrollWheelZoom: false, 
+      dragging: false, 
+      tap: false 
+    }).setView([coord_reception_long, coord_reception_lat], 25);
+
+    var osm_reception = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '',
+      tileSize: 256, // Use the default tile size (256x256)
+      zoomOffset: 0, // No zoom offset
+      detectRetina: true,
+      noWrap: true // Prevents tile repetition at edges
+    });
+
+    osm_reception.addTo(map_reception);
+
+    var marker_reception = L.marker([coord_reception_long, coord_reception_lat]).addTo(map_reception);
+    marker_reception.bindPopup("<center><b>The Reception will<br>be here!</b></center>").openPopup();
+
+    disable_map_interactions(map_reception);
+
+
+
+    function disable_map_interactions(map_data){
+      map_data.touchZoom.disable();
+      map_data.doubleClickZoom.disable();
+      map_data.scrollWheelZoom.disable();
+      map_data.boxZoom.disable();
+      map_data.keyboard.disable();
+    }
+
+  
+/*
+    var coloredOverlay = L.rectangle([[coord_wedding_long - 0.5, coord_wedding_lat - 0.5], [coord_wedding_long + 0.5, coord_wedding_lat + 0.5]], {
+      color: "#ff7800",
+      fillColor: "#ff7800",
+      fillOpacity: 0.5
+    }).addTo(map_wedding);
+*/
+
+    $(".leaflet-control-zoom").css("visibility", "hidden");
+  </script>
 
 </html>
 

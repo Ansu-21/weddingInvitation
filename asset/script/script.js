@@ -42,6 +42,7 @@ document.addEventListener('scroll', function () {
 });
 
 
+
 //Positioning the Flower centered to the text
 function positionFlower() {
   // Get the ampersand element
@@ -89,6 +90,8 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener("click", playMusic, { once: true });
   document.addEventListener("touchstart", playMusic, { once: true });
 });
+
+
 
 
 
