@@ -165,3 +165,6 @@ document.addEventListener("DOMContentLoaded", function () {
 //   }
 //   lastScrollY = window.scrollY;
 // });
+document.addEventListener("DOMContentLoaded", function() {
+  document.body.style.overflowX = "hidden";
+});

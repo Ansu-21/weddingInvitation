@@ -113,12 +113,14 @@
         </div>
         <!-- Modals -->
          <!-- Events Modal -->
-    <div id="eventsModal" class="modal">
-      <div class="modal-content">
+    <div id="eventsModal" class="modals">
+      <div class="modals-content">
           <span class="close" onclick="closeModal('eventsModal')">&times;</span>
-          <h3>Wedding Events</h3>
-          <p><a>Nikkah: 10:00 AM, Aug 20</a></p>
-          <p><a>Reception: 6:00 PM, Aug 20</a></p>
+          <h3 class="modal-header-font">Wedding Events</h3>
+          <div class="content-inside-modal">
+          <p class="content-font-model"><a>Nikkah: 10:00 AM, Aug 20</a></p>
+          <p class="content-font-model"><a>Reception: 6:00 PM, Aug 20</a></p>
+          </div>
       </div>
   </div>
   <!-- counterNew -->
@@ -126,12 +128,12 @@
   <a href="https://logwork.com/countdown-timer" class="countdown-timer" data-timezone="Asia/Kolkata" data-date="2025-02-18 11:21">Countdown Timer</a>
 
   <!-- Location Modal -->
-  <div id="locationModal" class="modal">
-      <div class="modal-content">
+  <div id="locationModal" class="modals">
+      <div class="modals-content">
           <span class="close" onclick="closeModal('locationModal')">&times;</span>
-          <h2>Click on the event for location</h2>
-          <h3>Wedding</h3>
-          <h3>Reception</h3>
+          <h2 class="modal-header-font">Click on the event for location</h2>
+          <h3 class="content-font-model">Wedding</h3>
+          <h3 class="content-font-model">Reception</h3>
                 </div>
   </div>
 
@@ -382,9 +384,9 @@
             document.getElementById(id).style.display = "none";
         }
 
-        // Close modal when clicking outside modal content
+        // Close modals when clicking outside modals content
         window.onclick = function(event) {
-            if (event.target.classList.contains('modal')) {
+            if (event.target.classList.contains('modals')) {
                 event.target.style.display = "none";
             }
         };
