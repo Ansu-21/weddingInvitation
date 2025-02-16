@@ -6,7 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Salma + Ajmal</title>
     <script src="./asset/script/script.js"></script>
-    <script src="./asset/script/scriptCounter.js"></script>
+    <!-- <script src="./asset/script/scriptCounter.js"></script> -->
+    <script src="./asset/script/modifiedCounter.js"></script>
+    <script src="https://cdn.logwork.com/widget/countdown.js"></script>
+<a href="https://logwork.com/countdown-timer" class="countdown-timer" data-timezone="Asia/Kolkata" data-date="2025-02-18 11:21">Countdown Timer</a>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="letters.css">
     <link rel="stylesheet" href="counter.css">
@@ -118,6 +121,9 @@
           <p><a>Reception: 6:00 PM, Aug 20</a></p>
       </div>
   </div>
+  <!-- counterNew -->
+  <script src="https://cdn.logwork.com/widget/countdown.js"></script>
+  <a href="https://logwork.com/countdown-timer" class="countdown-timer" data-timezone="Asia/Kolkata" data-date="2025-02-18 11:21">Countdown Timer</a>
 
   <!-- Location Modal -->
   <div id="locationModal" class="modal">
@@ -142,13 +148,14 @@
               </div> -->
               <!-- <h3 class="font-color">July 18 2025</h3> -->
               
-              <div class="buttons stickNavBar">
-                <button class="button" onclick="openModal('eventsModal')">Events</button>
-                  <button class="button"><a href="tel:9626258321">Contact</a></button>
+              <div class="buttons stickNavBar navBar">
+                <button class="button" onclick="openModal('eventsModal')"><img src="./asset/imgs/event.png">Events</button>
+                  <button class="button"><img src="./asset/imgs/call.png"><a href="tel:9626258321">Contact</a></button>
                   <a href="https://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com" target="_blank">
-                    <button class="button">Add to Google Calendar</button>
+                    <button class="button"><img src="./asset/imgs/calendar.png">Add to Google Calendar</button>
                   </a>
-                  <button class="button" onclick="openModal('locationModal')">Location</button>                  <button cclass="button">Developed By</button>
+                  <button class="button" onclick="openModal('locationModal')"><img src="./asset/imgs/location.png">Location</button>                 
+                   <!-- <button class="button">Developed By</button> -->
                 
                   
                                  
@@ -157,27 +164,22 @@
           </div>
         </div>
 
-        <!-- Countdown to Wedding Date to be implemented -->
-        <div class="container">
-          <h3 id="headline" class="font-countDown">The Blessed Union Begins
-            in...</h3>
+        <div id="wedding-countdown">
+          <h3>The Blessed Union Begins in...</h3>
           <div id="countdown">
-            <ul>
-              <li class="font-color"><span id="days"
-                  class="font-countDown"></span>days</li>
-              <li class="font-countDown"><span id="hours"></span>Hours</li>
-              <li class="font-countDown"><span id="minutes"
-                  class="font-countDown"></span>Minutes</li>
-              <li class="font-countDown"><span id="seconds"
-                  class="font-countDown"></span>Seconds</li>
-            </ul>
+              <ul>
+                  <li><span id="days">0</span>Days</li>
+                  <li><span id="hours">0</span>Hours</li>
+                  <li><span id="minutes">0</span>Minutes</li>
+                  <li><span id="seconds">0</span>Seconds</li>
+              </ul>
           </div>
           <div id="content" class="emoji">
-            <span>🥳</span>
-            <span>🎉</span>
-            <span>🎂</span>
+              <span>🥳</span>
+              <span>🎉</span>
+              <span>🎂</span>
           </div>
-        </div>
+      </div>
       </section>
     </section>
 

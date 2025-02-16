@@ -1,150 +1,61 @@
-.stickNavBarto .btn {
-	position: relative;
-	top: 0;
-	left: 0;
-	width: 250px;
-	height: 50px;
-	margin: 0;
+/* Sticky Navbar */
+.stickNavBar {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-}
-html {
-    scroll-behavior: smooth;
-  }
-  .modal {
-    display: none; /* Hide modal by default */
-    position: fixed;
-    z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.modal-content {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    width: 300px;
-    text-align: center;
-}
-.close {
-    cursor: pointer;
-    color: red;
-    font-size: 20px;
-    position: absolute;
-    right: 15px;
-    top: 10px;
-}
-.button {
-    padding: 10px;
-    margin: 5px;
-    border: none;
-    cursor: pointer;
-    background: #007BFF;
-    color: white;
-    border-radius: 5px;
-}
-.stickNavBarto .btn a {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	background: rgba(255, 255, 255, 0.05);
-	box-shadow: 0 15px 15px rgba(0, 0, 0, 0.3);
-	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-	border-top: 1px solid rgba(255, 255, 255, 0.1);
-	border-radius: 30px;
-	padding: 10px;
-	letter-spacing: 1px;
-	text-decoration: none;
-	overflow: hidden;
-	color: #fff;
-	font-weight: 400px;
-	z-index: 1;
-	transition: 0.5s;
-	backdrop-filter: blur(15px);
-}
-.stickNavBarto .btn:hover a {
-	letter-spacing: 3px;
-}
-.stickNavBarto .btn a::before {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 50%;
-	height: 100%;
-	background: linear-gradient(to left, rgba(255, 255, 255, 0.15), transparent);
-	transform: skewX(45deg) translate(0);
-	transition: 0.5s;
-	filter: blur(0px);
-}
-.stickNavBarto .btn:hover a::before {
-	transform: skewX(45deg) translate(200px);
-}
-.stickNavBarto .btn::before {
-	content: "";
-	position: absolute;
-	left: 50%;
-	transform: translatex(-50%);
-	bottom: -5px;
-	width: 30px;
-	height: 10px;
-	background: #f00;
-	border-radius: 10px;
-	transition: 0.5s;
-	transition-delay: 0.5;
-}
-.stickNavBarto .btn:hover::before /*lightup button*/ {
+	position: fixed;
 	bottom: 0;
-	height: 50%;
-	width: 80%;
-	border-radius: 30px;
-}
-
-.stickNavBarto .btn::after {
-	content: "";
-	position: absolute;
-	left: 50%;
-	transform: translatex(-50%);
-	top: -5px;
-	width: 30px;
-	height: 10px;
-	background: #f00;
-	border-radius: 10px;
-	transition: 0.5s;
-	transition-delay: 0.5;
-}
-.stickNavBarto .btn:hover::after /*lightup button*/ {
-	top: 0;
-	height: 50%;
-	width: 80%;
-	border-radius: 30px;
-}
-.stickNavBarto .btn:nth-child(1)::before, /*chnage 1*/
-.stickNavBarto .btn:nth-child(1)::after {
-	background: #ff1f71;
-	box-shadow: 0 0 5px #ff1f71, 0 0 15px #ff1f71, 0 0 30px #ff1f71,
-		0 0 60px #ff1f71;
-}
-.stickNavBarto .btn:nth-child(2)::before, /* 2*/
-.stickNavBarto .btn:nth-child(2)::after {
-	background: #2db2ff;
-	box-shadow: 0 0 5px #2db2ff, 0 0 15px #2db2ff, 0 0 30px #2db2ff,
-		0 0 60px #2db2ff;
-}
-.stickNavBarto .btn:nth-child(3)::before, /* 3*/
-.stickNavBarto .btn:nth-child(3)::after {
-	background: #1eff45;
-	box-shadow: 0 0 5px #1eff45, 0 0 15px #1eff45, 0 0 30px #1eff45,
-		0 0 60px #1eff45;
-}
+	width: 100%;
+	background: rgba(255, 255, 255, 0.9);
+	padding: 8px 0;
+	box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+	z-index: 1000;
+  }
+  
+  /* Button container */
+  .stickNavBar .button {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background: none;
+	border: none;
+	font-size: 12px;
+	font-weight: 600;
+	color: #333;
+	cursor: pointer;
+	padding: 5px 10px;
+  }
+  
+  /* Icon Styling */
+  .stickNavBar .button img {
+	width: 20px;
+	height: 20px;
+	margin-bottom: 3px; /* Space between icon and text */
+  }
+  
+  /* Button text */
+  .stickNavBar .button a {
+	text-decoration: none;
+	color: inherit;
+	font-size: 10px;
+	text-align: center;
+	display: block;
+  }
+  
+  /* Adjustments for small screens */
+  @media (max-width: 600px) {
+	.stickNavBar {
+	  padding: 5px 0;
+	}
+	
+	.stickNavBar .button {
+	  font-size: 10px;
+	  padding: 3px 6px;
+	}
+  
+	.stickNavBar .button img {
+	  width: 18px;
+	  height: 18px;
+	}
+  }
+  
