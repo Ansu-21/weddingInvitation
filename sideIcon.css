@@ -1,0 +1,53 @@
+
+        /* Side Icon (Waving Boy) */
+        .side-icon {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 60px;
+            height: 60px;
+            background-image: url('https://i.imgur.com/NqGrBai.png'); /* Replace with your waving boy image */
+            background-size: cover;
+            background-position: center;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+            animation: wave 1.5s infinite alternate;
+        }
+
+        /* Waving Animation */
+        @keyframes wave {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(10deg); }
+        }
+
+        /* Drawer */
+        .drawer {
+            position: fixed;
+            right: -300px;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background: white;
+            box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.2);
+            transition: right 0.3s ease-in-out;
+            padding: 20px;
+        }
+
+        /* Close Button */
+        .close-btn {
+            font-size: 24px;
+            cursor: pointer;
+            display: block;
+            text-align: right;
+        }
+
+        /* Show Drawer */
+        .drawer.open {
+            right: 0;
+        }
+   
+
+
+       
+   

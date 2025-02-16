@@ -6,13 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Salma + Ajmal</title>
     <script src="./asset/script/script.js"></script>
+    <script src="./asset/script/sideIcon.js"></script>
     <!-- <script src="./asset/script/scriptCounter.js"></script> -->
-    <script src="./asset/script/modifiedCounter.js"></script>
+    <!-- <script src="./asset/script/modifiedCounter.js"></script> -->
     <script src="https://cdn.logwork.com/widget/countdown.js"></script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="letters.css">
     <link rel="stylesheet" href="counter.css">
     <link rel="stylesheet" href="navBar.css">
+    <link rel="stylesheet" href="sideIcon.css">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -373,7 +375,18 @@
     </div>
 
     <br>
+      <h1>Welcome to My Page</h1>
+      <p>Some content here...</p>
+  
+      <!-- Side Icon and Drawer -->
+      <div class="side-icon" onclick="toggleDrawer()"></div>
 
+      <!-- Drawer -->
+      <div class="drawer" id="drawer">
+          <span class="close-btn" onclick="toggleDrawer()">×</span>
+          <h3>Drawer Content</h3>
+          <p>This is a side drawer. You can add links, forms, or any content here.</p>
+      </div>
     <div style="min-height: 100px;"></div>
     <script>
       
