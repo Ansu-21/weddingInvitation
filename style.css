@@ -500,3 +500,10 @@ h1,h2,h3,h4,h5,h6{
         background-position: 100% 50%;
     }
 }
+.content-font-model{
+  color: dimgrey;
+}
+.modals {
+  background: rgb(0 0 0 / 92%) !important;
+  box-shadow: 0 0 5px rgba(0, 255, 255, 0.5) !important;
+}

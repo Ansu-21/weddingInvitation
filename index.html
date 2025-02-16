@@ -129,12 +129,15 @@
 
   <!-- Location Modal -->
   <div id="locationModal" class="modals">
-      <div class="modals-content">
-          <span class="close" onclick="closeModal('locationModal')">&times;</span>
-          <h2 class="modal-header-font">Click on the event for location</h2>
-          <h3 class="content-font-model">Wedding</h3>
-          <h3 class="content-font-model">Reception</h3>
-                </div>
+    <div class="modals-content">
+      <span class="close" onclick="closeModal('locationModal')">&times;</span>
+      <h3 class="modal-header-font">Select an Event to View Location</h3>
+      <div class="event-list">
+          <button class="event-button" onclick="showLocation('wedding')">🎉 Wedding</button>
+          <button class="event-button" onclick="showLocation('reception')">🎊 Reception</button>
+      </div>
+      <p id="event-location" class="event-location"></p>
+  </div>
   </div>
 
 
@@ -390,6 +393,18 @@
                 event.target.style.display = "none";
             }
         };
+        //for location redirect and open in googleMap
+        function showLocation(event) {
+    let locationLinks = {
+        wedding: "https://www.google.com/maps/dir/?api=1&destination=XYZ+Banquet+Hall,City+Center",
+        reception: "https://www.google.com/maps/dir/?api=1&destination=ABC+Grand+Hall,Downtown"
+    };
+
+    if (locationLinks[event]) {
+        window.location.href = locationLinks[event]; // Redirect to Google Maps (App on mobile, Web on desktop)
+    }
+}
+
     </script>
 
   </body>
