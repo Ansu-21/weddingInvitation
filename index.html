@@ -36,10 +36,10 @@
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 
     <!-- Maps -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-    crossorigin=""/>
-
+    <link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin />
 
   </head>
 
@@ -49,7 +49,6 @@
     <audio id="bg-music" loop>
       <source src="asset/audio/bgm.mp3" type="audio/mp3">
     </audio>
-
 
     <!-- Background Elements Version 2 -->
     <div class="background-elements">
@@ -92,81 +91,102 @@
     <section class="curved">
       <!-- Background Video -->
       <video autoplay muted loop playsinline class="background-video">
-        <source src="./asset/videos/bg1.mp4" type="video/mp4">
+        <source src="./asset/videos/bg_video.mp4" type="video/mp4">
       </video>
 
       <section id="heros">
         <div class="hero-contents">
-          
+
           <!-- Bismillah Image -->
-          <img class="arabic" src="asset/imgs/word.PNG" style="width: 35%; padding-top: 8vh;">
+          <img class="arabic" src="asset/imgs/word.PNG"
+            style="width: 35vw; padding-top: 4vh;">
 
           <div style="padding-top: 4vh;">
-            <h2>We invite you to our wedding</h2>
+            <h2 style=" font-size: clamp(0.5rem,4vw, 2rem);">We invite you to
+              our wedding</h2>
           </div>
-          
 
           <!-- Couple Name -->
           <div class="coupleData">
             <div class="flower-wrapper">
-              <img src="./asset/imgs/main_flower2.png" class="flower-img flower-2">
-              <img src="./asset/imgs/main_flower1.png"  class="flower-img flower-1" >
+              <img src="./asset/imgs/main_flower2.png"
+                class="flower-img flower-2">
+              <img src="./asset/imgs/main_flower1.png"
+                class="flower-img flower-1">
             </div>
 
-            
             <div class="couple animate-with-gradient-fill">
               <p>Salma</p>
               <p style="font-size: 4rem;"><span class="ampersand">&</span></p>
               <p>Ajmal</p>
             </div>
           </div>
-          
-        </div>
-        <div class="newCounter">
-          <div>
-              <div class="flip-card" id="days"><div class="digit">00</div></div>
-              <div class="label">Days</div>
-          </div>
-          <div>
-              <div class="flip-card" id="hours"><div class="digit">00</div></div>
-              <div class="label">Hours</div>
-          </div>
-          <div>
-              <div class="flip-card" id="minutes"><div class="digit">00</div></div>
-              <div class="label">Minutes</div>
-          </div>
-          <div>
-              <div class="flip-card" id="seconds"><div class="digit">00</div></div>
-              <div class="label">Seconds</div>
-          </div>
-      </div>
-        <!-- Modals -->
-         <!-- Events Modal -->
-    <div id="eventsModal" class="modals">
-      <div class="modals-content">
-          <span class="close" onclick="closeModal('eventsModal')">&times;</span>
-          <h3 class="modal-header-font">Wedding Events</h3>
-          <div class="content-inside-modal">
-          <p class="content-font-model"><a>Nikkah: 10:00 AM, Aug 20</a></p>
-          <p class="content-font-model"><a>Reception: 6:00 PM, Aug 20</a></p>
-          </div>
-      </div>
-  </div>
-  <!-- counterNew -->
- 
-    <!-- Location Modal -->
-  <div id="locationModal" class="modals">
-    <div class="modals-content">
-      <span class="close" onclick="closeModal('locationModal')">&times;</span>
-      <h3 class="modal-header-font">Select an Event to View Location</h3>
-      <div class="event-list">
-          <button class="event-button" onclick="showLocation('wedding')">🎉 Wedding</button>
-          <button class="event-button" onclick="showLocation('reception')">🎊 Reception</button>
-      </div>
-      <p id="event-location" class="event-location"></p>
-  </div>
-  </div>
 
+          <!-- Counter -->
+          <div class="newCounter">
+            <div>
+              <div class="flip-card" id="days">
+                <div class="digit">00</div>
+              </div>
+              <div class="label">Days</div>
+            </div>
+            <div>
+              <div class="flip-card" id="hours">
+                <div class="digit">00</div>
+              </div>
+              <div class="label">Hours</div>
+            </div>
+            <div>
+              <div class="flip-card" id="minutes">
+                <div class="digit">00</div>
+              </div>
+              <div class="label">Minutes</div>
+            </div>
+            <div>
+              <div class="flip-card" id="seconds">
+                <div class="digit">00</div>
+              </div>
+              <div class="label">Seconds</div>
+            </div>
+          </div>
+        </div>
+        
+
+
+        <!-- Modals -->
+        <!-- Events Modal -->
+        <div id="eventsModal" class="modals">
+          <div class="modals-content">
+            <span class="close" onclick="closeModal('eventsModal')">
+              <img src="./asset/imgs/icon-close.svg" alt="&times">
+            </span>
+            <h4 class="modal-header-font uppercase-text">Events</h4>
+            <div class="content-inside-modal">
+              <p class="content-font-model"><a>Nikkah: 10:00 AM, Aug 20</a></p>
+              <p class="content-font-model"><a>Reception: 6:00 PM, Aug
+                  20</a></p>
+            </div>
+          </div>
+        </div>
+        <!-- counterNew -->
+
+        <!-- Location Modal -->
+        <div id="locationModal" class="modals">
+          <div class="modals-content">
+            <span class="close" onclick="closeModal('locationModal')">
+              <img src="./asset/imgs/icon-close.svg" alt="&times">
+            </span>
+            <h3 class="modal-header-font uppercase-text">Location</h3>
+            <div class="event-list">
+              <button class="event-button" onclick="showLocation('wedding')">🎉
+                Wedding</button>
+              <button class="event-button"
+                onclick="showLocation('reception')">🎊 Nikkah</button>
+              <button class="event-button"
+                onclick="showLocation('reception')">🎊 Reception</button>
+            </div>
+          </div>
+        </div>
 
         <!-- NavBar -->
         <div>
@@ -178,18 +198,24 @@
                   <span class="close" onclick="closePopup()">&times;</span>
                   <img src="https://i0.wp.com/nickdale.me/wp-content/uploads/2018/10/Screenshot-2024-02-05-at-15.03.00.png?fit=624%2C660&ssl=1" alt="Card" style="width:100%;">
               </div> -->
-              <!-- <h3 class="font-color">July 18 2025</h3> -->
-              
-              <div class="buttons stickNavBar navBar">
-                <button class="button" onclick="openModal('eventsModal')"><img src="./asset/imgs/event.png">Events</button>
-                  <button class="button"><img src="./asset/imgs/call.png"><a href="tel:9626258321">Contact</a></button>
-                  <a href="intent://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com#Intent;package=com.google.android.calendar;scheme=https;end;" target="_blank">
-                    <button class="button"><img src="./asset/imgs/calendar.png">Add to Google Calendar</button>
-                  </a>
-                  <button class="button" onclick="openModal('locationModal')"><img src="./asset/imgs/location.png">Location</button>                 
-                   <!-- <button class="button">Developed By</button> -->
-              </div>
-              
+            <!-- <h3 class="font-color">July 18 2025</h3> -->
+
+            <div class="buttons stickNavBar navBar">
+              <button class="button" onclick="openModal('eventsModal')"><img
+                  src="./asset/imgs/event.png">Events</button>
+              <button class="button"><img src="./asset/imgs/call.png"><a
+                  href="tel:9626258321">Contact</a></button>
+              <a
+                href="intent://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com#Intent;package=com.google.android.calendar;scheme=https;end;"
+                target="_blank">
+                <button class="button"><img src="./asset/imgs/calendar.png">Save
+                  the Date</button>
+              </a>
+              <button class="button" onclick="openModal('locationModal')"><img
+                  src="./asset/imgs/location.png">Location</button>
+              <!-- <button class="button">Developed By</button> -->
+            </div>
+
           </div>
         </div>
 
@@ -202,25 +228,28 @@
                   <li><span id="minutes">0</span>Minutes</li>
                   <li><span id="seconds">0</span>Seconds</li>
               </ul> -->
-       
-              <!-- <script src="https://cdn.logwork.com/widget/countdown.js"></script> -->
-              <!-- <a href="https://logwork.com/countdown-timer" class="countdown-timer" data-timezone="Asia/Kolkata" data-date="2025-02-18 15:17">Countdown Timer</a>     </div> -->
+
+          <!-- <script src="https://cdn.logwork.com/widget/countdown.js"></script> -->
+          <!-- <a href="https://logwork.com/countdown-timer" class="countdown-timer" data-timezone="Asia/Kolkata" data-date="2025-02-18 15:17">Countdown Timer</a>     </div> -->
           <div id="content" class="emoji">
-              <span>🥳</span>
-              <span>🎉</span>
-              <span>🎂</span>
+            <span>🥳</span>
+            <span>🎉</span>
+            <span>🎂</span>
           </div>
-      </div>
+        </div>
       </section>
     </section>
 
+
+
+
+
     <br>
-    
 
     <!--About The Bride Section-->
     <div class="d-flex justify-content-center">
       <div class="card"
-        style="width: 350px; padding-top: 30px; padding-bottom: 30px;"
+        style="width: 88%; padding-top: 30px; padding-bottom: 30px;"
         data-aos="fade-up" data-aos-duration="1000">
         <img src="./asset/imgs/corner-img-1.png" class="corner-img-tr"
           style="width: 11rem;">
@@ -242,7 +271,7 @@
     <!--About The Groom Section-->
     <div class="d-flex justify-content-center">
       <div class="card"
-        style="width: 350px; padding-top: 10px; padding-bottom: 10px;"
+        style="width: 88%; padding-top: 10px; padding-bottom: 10px;"
         data-aos="fade-up" data-aos-duration="1000">
         <img src="./asset/imgs/corner-img-6.png" class="corner-img-tl"
           style="width: 11rem;">
@@ -263,7 +292,7 @@
     <!--Wedding Day Section-->
     <div class="d-flex justify-content-center">
       <div class="card"
-        style="width: 350px; padding-top: 10px; padding-bottom: 10px;"
+        style="width: 88%; padding-top: 10px; padding-bottom: 10px;"
         data-aos="fade-up" data-aos-duration="1000">
         <img src="./asset/imgs/corner-img-3.png" class="corner-img-tr"
           style="width: 11rem;">
@@ -294,7 +323,8 @@
             </div>
             <div class="col-7">
               <a href="https://maps.app.goo.gl/EhKpggvHW4sB6oMG7">
-                <div id="map-wedding" style="height: 100%; width:100%; object-fit: cover;"></div>
+                <div id="map-wedding"
+                  style="height: 100%; width:100%; object-fit: cover;"></div>
               </a>
             </div>
           </div>
@@ -305,7 +335,8 @@
             <div class="row g-2">
               <div class="col-7">
                 <a href="https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7">
-                  <div id="map-nikkah" style="height: 100%; width:100%; object-fit: cover;"></div>
+                  <div id="map-nikkah"
+                    style="height: 100%; width:100%; object-fit: cover;"></div>
                 </a>
               </div>
               <div class="col-5 text-start">
@@ -324,16 +355,15 @@
 
     <br>
 
-
     <!--Reception Section-->
     <div class="d-flex justify-content-center">
       <div class="card"
-        style="width: 350px; padding-top: 10px; padding-bottom: 10px;"
+        style="width: 88%; padding-top: 10px; padding-bottom: 10px;"
         data-aos="fade-up" data-aos-duration="1000">
         <img src="./asset/imgs/corner-img-1.png" class="corner-img-tr"
           style="width: 11rem;">
         <img src="./asset/imgs/corner-img-1.png" class="corner-img-tl"
-          style="width: 11rem;"  id="about-Reception">
+          style="width: 11rem;" id="about-Reception">
 
         <div class="card-body">
           <h4 class="card-title uppercase-text">Reception</h4>
@@ -360,7 +390,8 @@
             </div>
             <div class="col-7">
               <a href="https://maps.app.goo.gl/G27e15cDi4NNiQ4x5">
-                <div id="map-reception" style="height: 100%; width:100%; object-fit: cover;"></div>
+                <div id="map-reception"
+                  style="height: 100%; width:100%; object-fit: cover;"></div>
               </a>
             </div>
           </div>
@@ -373,7 +404,7 @@
     <!--Contact Section-->
     <div class="d-flex justify-content-center">
       <div class="card"
-        style="width: 350px; padding-top: 10px; padding-bottom: 10px;"
+        style="width: 88%; padding-top: 10px; padding-bottom: 10px;"
         data-aos="fade-up" data-aos-duration="1000">
         <div class="card-body">
           <img src="./asset/imgs/icon-groom.svg" class="card-img-top"
@@ -390,7 +421,7 @@
     <!-- Developer Section-->
     <div class="d-flex justify-content-center">
       <div class="card"
-        style="width: 350px; padding-top: 10px; padding-bottom: 10px;"
+        style="width: 88%; padding-top: 10px; padding-bottom: 10px;"
         data-aos="fade-up" data-aos-duration="1000">
         <div class="card-body">
           <h4 class="card-title uppercase-text">Stars Studio</h4>
@@ -406,19 +437,23 @@
     </div>
 
     <br>
-  
-      <!-- Side Icon and Drawer -->
-      <div class="side-icon" onclick="toggleDrawer()"></div>
 
-      <!-- Drawer -->
-      <div class="drawer" id="drawer">
-          <span class="close-btn" onclick="toggleDrawer()">×</span>
-          <h3>About Us</h3>
-          <p>Suhail</p>
-          <p>Ansar</p>
-          <p>We create websites, invitations and sooooo on</p>
-      </div>
+    <!-- Side Icon and Drawer -->
+    <div class="side-icon" onclick="toggleDrawer()"></div>
+
+    <!-- Drawer -->
+    <div class="drawer" id="drawer">
+      <span class="close-btn" onclick="toggleDrawer()">×</span>
+      <h3>About Us</h3>
+      <p>Suhail</p>
+      <p>Ansar</p>
+      <p>We create websites, invitations and sooooo on</p>
+    </div>
     <div style="min-height: 100px;"></div>
+
+
+
+
     <script>
       
       function openModal(id) {
@@ -479,8 +514,6 @@ window.onclick = function (event) {
 
   </body>
 
-
-
   <!--Script Region-->
   <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
@@ -491,17 +524,18 @@ window.onclick = function (event) {
   <script>AOS.init();</script>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-  crossorigin=""></script>
-
-
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin></script>
 
   <!-- Maps Integration -->
   <script>
     // Wedding Map
-    var coord_wedding_long =11.1617;
-    var coord_wedding_lat = 75.8168;
-    var map_wedding = L.map('map-wedding', {
+    createMarker('map-wedding', 11.1617, 75.8168, "The Wedding Stage<br> is here!");
+    createMarker('map-nikkah', 11.154964, 75.812898, "The Nikkah<br>will be here!");
+    createMarker('map-reception', 10.805309, 78.730777, "The Reception<br>will be here!");
+
+    function createMarker(map_class, coord_wedding_lat, coord_wedding_long, popup_text){
+      var mapVariable = L.map(map_class, {
       attributionControl: false,
       zoomControl: false,
       continuousWorld: true,
@@ -511,9 +545,9 @@ window.onclick = function (event) {
       scrollWheelZoom: false, 
       dragging: false, 
       tap: false 
-    }).setView([coord_wedding_long, coord_wedding_lat], 25);
+    }).setView([coord_wedding_lat, coord_wedding_long], 25);
 
-    var osm_wedding = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    var osm_variable = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '',
       tileSize: 256, // Use the default tile size (256x256)
       zoomOffset: 0, // No zoom offset
@@ -521,78 +555,28 @@ window.onclick = function (event) {
       noWrap: true // Prevents tile repetition at edges
     });
 
-    osm_wedding.addTo(map_wedding);
-
-    var marker_wedding = L.marker([coord_wedding_long, coord_wedding_lat]).addTo(map_wedding);
-    marker_wedding.bindPopup("<center><b>The Wedding Stage<br> is here!</b></center>").openPopup();
-
-    disable_map_interactions(map_wedding);
+    osm_variable.addTo(mapVariable);
 
 
+    var marker_variable = L.marker([coord_wedding_lat, coord_wedding_long]).addTo(mapVariable);
+    marker_variable.bindPopup("<center><b>"+popup_text+"</b></center>").openPopup();
 
-    // Nikkah Map
-    var coord_nikkah_long = 11.154964;
-    var coord_nikkah_lat = 75.812898;
-    var map_nikkah = L.map('map-nikkah', {
-      attributionControl: false,
-      zoomControl: false,
-      continuousWorld: true,
-      noWrap: true,
-      touchZoom: false, 
-      doubleClickZoom: false,
-      scrollWheelZoom: false, 
-      dragging: false, 
-      tap: false 
-    }).setView([coord_nikkah_long, coord_nikkah_lat], 25);
 
-    var osm_nikkah = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '',
-      tileSize: 256, // Use the default tile size (256x256)
-      zoomOffset: 0, // No zoom offset
-      detectRetina: true,
-      noWrap: true // Prevents tile repetition at edges
+    /*
+    //experimenting custom marker
+    var svgMarker = L.divIcon({
+        className: 'custom-svg-marker',
+        html: '<img src="./asset/imgs/icon-map-location.svg" style="width: 40px; height: 40px;">',
+        iconSize: [40, 40], // Adjust as needed
+        iconAnchor: [20, 40] // Keep anchor correct
     });
 
-    osm_nikkah.addTo(map_nikkah);
+    // Add the marker with the SVG
+    L.marker([51.505, -0.09], { icon: svgMarker }).addTo(mapVariable);
+    */
 
-    var marker_nikkah = L.marker([coord_nikkah_long, coord_nikkah_lat]).addTo(map_nikkah);
-    marker_nikkah.bindPopup("<center><b>The Nikkah will<br>be here!</b></center>").openPopup();
-
-    disable_map_interactions(map_nikkah);
-
-
-    // Reception Map
-    var coord_reception_long = 10.805309;
-    var coord_reception_lat = 78.730777;
-    
-    var map_reception = L.map('map-reception', {
-      attributionControl: false,
-      zoomControl: false,
-      continuousWorld: true,
-      noWrap: true,
-      touchZoom: false, 
-      doubleClickZoom: false,
-      scrollWheelZoom: false, 
-      dragging: false, 
-      tap: false 
-    }).setView([coord_reception_long, coord_reception_lat], 25);
-
-    var osm_reception = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '',
-      tileSize: 256, // Use the default tile size (256x256)
-      zoomOffset: 0, // No zoom offset
-      detectRetina: true,
-      noWrap: true // Prevents tile repetition at edges
-    });
-
-    osm_reception.addTo(map_reception);
-
-    var marker_reception = L.marker([coord_reception_long, coord_reception_lat]).addTo(map_reception);
-    marker_reception.bindPopup("<center><b>The Reception will<br>be here!</b></center>").openPopup();
-
-    disable_map_interactions(map_reception);
-
-
+    disable_map_interactions(mapVariable);
+    }
 
     function disable_map_interactions(map_data){
       map_data.touchZoom.disable();
@@ -601,7 +585,6 @@ window.onclick = function (event) {
       map_data.boxZoom.disable();
       map_data.keyboard.disable();
     }
-
   
 /*
     var coloredOverlay = L.rectangle([[coord_wedding_long - 0.5, coord_wedding_lat - 0.5], [coord_wedding_long + 0.5, coord_wedding_lat + 0.5]], {
@@ -616,11 +599,7 @@ window.onclick = function (event) {
 
 </html>
 
-
-
-
-
-    <!-- PARALLAX background VERSION 1
+<!-- PARALLAX background VERSION 1
     <div class="background-elements">
       <img 
         src="./asset/imgs/bg-element-2.png" 

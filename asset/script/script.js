@@ -64,21 +64,31 @@ window.addEventListener('load', positionFlower);
 window.addEventListener('resize', positionFlower);
 
 
+
 // Background Music Playback
 document.addEventListener("DOMContentLoaded", function () {
   const audio = document.getElementById("bg-music");
+  let wasPlaying = false; // Track if music was playing before tab was hidden
 
-  // Try to autoplay, but some browsers block it
   const playMusic = () => {
-    audio.play().catch(() => {
-      console.log("Autoplay blocked. Waiting for user interaction.");
-    });
+    audio.play().catch(() => console.log("Autoplay blocked. Waiting for user interaction."));
   };
 
-  // Play on first user interaction (click or touch)
-  document.addEventListener("click", playMusic, { once: true });
-  document.addEventListener("touchstart", playMusic, { once: true });
+  // Play on first user interaction
+  ["click", "touchstart"].forEach(event => document.addEventListener(event, playMusic, { once: true }));
+
+  // Handle tab visibility changes
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      wasPlaying = !audio.paused; // Store play state
+      audio.pause();
+    } else if (wasPlaying) {
+      audio.play();
+    }
+  });
 });
+
+
 
 
 
