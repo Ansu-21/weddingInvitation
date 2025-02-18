@@ -1,0 +1,48 @@
+.newCounter {
+    display: flex;
+    gap: 20px;
+    text-align: center;
+   font-family: 'Poppins', sans-serif;
+}
+.newCounter {
+    display: flex
+;
+    gap: 20px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+}
+.flip-card {
+    width: 60px;
+    /* height: 80px; */
+    perspective: 1000px;
+    text-align: center;
+    position: relative;
+    background: #222;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    color: white;
+    background: rgba(0,0,0,0.25);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5), inset 0 1px rgba(255,255,255,0.3), inset 0 10px rgba(255,255,255,0.2), inset 0 10px 20px rgba(255,255,255,0.25), inset 0 -15px 30px rgba(0,0,0,0.3);
+    -o-box-shadow: 0 2px 6px rgba(0,0,0,0.5), inset 0 1px rgba(255,255,255,0.3), inset 0 10px rgba(255,255,255,0.2), inset 0 10px 20px rgba(255,255,255,0.25), inset 0 -15px 30px rgba(0,0,0,0.3);
+    -webkit-box-shadow: 0 2px 6px rgba(0,0,0,0.5), inset 0 1px rgba(255,255,255,0.3), inset 0 10px rgba(255,255,255,0.2), inset 0 10px 20px rgba(255,255,255,0.25), inset 0 -15px 30px rgba(0,0,0,0.3);
+    -moz-box-shadow: 0 2px 6px rgba(0,0,0,0.5), inset 0 1px rgba(255,255,255,0.3), inset 0 10px rgba(255,255,255,0.2), inset 0 10px 20px rgba(255,255,255,0.25), inset 0 -15px 30px rgba(0,0,0,0.3);
+ 
+}
+.flip-card .digit {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 3rem;
+    font-weight: bold;
+    padding: 30px;
+    background: #222;
+    color: #00eaff;
+    border-radius: 10px;
+    text-shadow: 0 0 5px #00eaff, 0 0 10px #00eaff;
+}
+.label {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: white;
+}
