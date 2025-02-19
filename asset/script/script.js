@@ -94,6 +94,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+//Loading Screen
+window.addEventListener('load', function () {
+  document.getElementById('loading-screen').style.display = 'none';
+});
+
+
+
+
+
+
+
+
 
 // //for timer
 // function updateCountdown() {
@@ -170,3 +182,7 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", function() {
   document.body.style.overflowX = "hidden";
 });
+
+
+
+

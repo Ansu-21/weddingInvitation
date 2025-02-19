@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Salma + Ajmal</title>
+    <link rel="icon" type="image/svg" href="./asset/imgs/icon-heart.svg">
+
     <script src="./asset/script/script.js"></script>
     <script src="./asset/script/sideIcon.js"></script>
     <script src="./asset/script/counterCurrent.js"></script>
@@ -45,6 +47,12 @@
 
   <body class="gradientEffect1">
 
+    <!-- Loading Screen -->
+    <div id="loading-screen"
+      style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--primary-color); z-index: 9999; display: flex; justify-content: center; align-items: center;">
+      <p style="color: white; font-size: 2rem;">Loading...</p>
+    </div>
+
     <!-- Background Music -->
     <audio id="bg-music" loop>
       <source src="asset/audio/bgm.mp3" type="audio/mp3">
@@ -82,7 +90,6 @@
         data-y-pos-adjustment="1700"
         style="position: absolute; left: -400px; top: 1700px;">
     </div>
-
     <!--
     <div style="height: 200vh;"><h2>DUMMY FOR TESTING - BACKGROUND ELEMENT</h2></div>
     -->
@@ -94,6 +101,90 @@
         <source src="./asset/videos/bg_video.mp4" type="video/mp4">
       </video>
 
+      <!-- Modals -->
+      <!-- Events Modal 
+        <div id="eventsModal" class="modals">
+          <div class="modals-content">
+            <span class="close" onclick="closeModal('eventsModal')">
+              <img src="./asset/imgs/icon-close.svg" alt="&times">
+            </span>
+            <h4 class="modal-header-font uppercase-text">Events</h4>
+            <div class="content-inside-modal">
+              <p class="content-font-model"><a>Nikkah: 10:00 AM, Aug 20</a></p>
+              <p class="content-font-model"><a>Reception: 6:00 PM, Aug
+                  20</a></p>
+            </div>
+          </div>
+        </div>-->
+
+      <!-- Location Modal 
+        <div id="locationModal" class="modals animate__animated animate__bounce">
+          <div class="modals-content">
+            <span class="close" onclick="closeModal('locationModal')">
+              <img src="./asset/imgs/icon-close.svg" alt="&times">
+            </span>
+            <h3 class="modal-header-font uppercase-text">Location</h3>
+            <div class="event-list">
+              <button class="event-button" onclick="showLocation('wedding')">🎉
+                Wedding</button>
+              <button class="event-button"
+                onclick="showLocation('reception')">🎊 Nikkah</button>
+              <button class="event-button"
+                onclick="showLocation('reception')">🎊 Reception</button>
+            </div>
+          </div>
+        </div>-->
+
+      <!-- Testing Bootstrap Modal -->
+      <div class="modal fade" id="locationModal" tabindex="-1"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog  modal-dialog-centered modal_center"
+          data-bs-dismiss="modal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5 " id="exampleModalLabel">Location</h1>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"
+                aria-label="Close">
+                <!--<img src="./asset/imgs/icon-close.svg" class="close-img" alt="&times">-->
+              </button>
+            </div>
+            <div class="modal-body d-grid gap-2">
+              <button type="button" class="btn modal-button"
+                onclick="showLocation('wedding')">🎉 Wedding</button>
+              <button type="button" class="btn modal-button"
+                onclick="showLocation('nikkah')">🎊 Nikkah</button>
+              <button type="button" class="btn modal-button"
+                onclick="showLocation('reception')">🎊 Reception</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal fade" id="eventsModal" tabindex="-1"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog  modal-dialog-centered modal_center"
+          data-bs-dismiss="modal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5" id="exampleModalLabel">Events</h1>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"
+                aria-label="Close">
+                <!--<img src="./asset/imgs/icon-close.svg" class="close-img" alt="&times">-->
+              </button>
+            </div>
+            <div class="modal-body d-grid gap-2">
+              <button type="button" class="btn modal-button">🎉 Wedding</button>
+              <button type="button" class="btn modal-button">🎊 Nikkah</button>
+              <button type="button" class="btn modal-button">🎊 Reception</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+      
       <section id="heros">
         <div class="hero-contents">
 
@@ -150,59 +241,17 @@
             </div>
           </div>
         </div>
-        
-
-
-        <!-- Modals -->
-        <!-- Events Modal -->
-        <div id="eventsModal" class="modals">
-          <div class="modals-content">
-            <span class="close" onclick="closeModal('eventsModal')">
-              <img src="./asset/imgs/icon-close.svg" alt="&times">
-            </span>
-            <h4 class="modal-header-font uppercase-text">Events</h4>
-            <div class="content-inside-modal">
-              <p class="content-font-model"><a>Nikkah: 10:00 AM, Aug 20</a></p>
-              <p class="content-font-model"><a>Reception: 6:00 PM, Aug
-                  20</a></p>
-            </div>
-          </div>
-        </div>
-        <!-- counterNew -->
-
-        <!-- Location Modal -->
-        <div id="locationModal" class="modals">
-          <div class="modals-content">
-            <span class="close" onclick="closeModal('locationModal')">
-              <img src="./asset/imgs/icon-close.svg" alt="&times">
-            </span>
-            <h3 class="modal-header-font uppercase-text">Location</h3>
-            <div class="event-list">
-              <button class="event-button" onclick="showLocation('wedding')">🎉
-                Wedding</button>
-              <button class="event-button"
-                onclick="showLocation('reception')">🎊 Nikkah</button>
-              <button class="event-button"
-                onclick="showLocation('reception')">🎊 Reception</button>
-            </div>
-          </div>
-        </div>
 
         <!-- NavBar -->
         <div>
           <div class="theMainBanner">
-            <!-- <div class="invitation">
-              <h2 class="font-color">With love we invite you.....</h2>
-              <img src="https://www.miniaturemail.com/wp-content/uploads/2018/01/letter-product-pic.jpg" alt="Letter" class="letter" onclick="showPopup()">
-              <div class="popup" id="popup">
-                  <span class="close" onclick="closePopup()">&times;</span>
-                  <img src="https://i0.wp.com/nickdale.me/wp-content/uploads/2018/10/Screenshot-2024-02-05-at-15.03.00.png?fit=624%2C660&ssl=1" alt="Card" style="width:100%;">
-              </div> -->
-            <!-- <h3 class="font-color">July 18 2025</h3> -->
-
             <div class="buttons stickNavBar navBar">
-              <button class="button" onclick="openModal('eventsModal')"><img
-                  src="./asset/imgs/event.png">Events</button>
+              <!--<button class="button" onclick="openModal('eventsModal')"><img
+                  src="./asset/imgs/event.png">Events</button>-->
+              <button class="button" data-bs-toggle="modal"
+                  data-bs-target="#eventsModal"><img
+                    src="./asset/imgs/event.png">Events</button>
+
               <button class="button"><img src="./asset/imgs/call.png"><a
                   href="tel:9626258321">Contact</a></button>
               <a
@@ -211,7 +260,10 @@
                 <button class="button"><img src="./asset/imgs/calendar.png">Save
                   the Date</button>
               </a>
-              <button class="button" onclick="openModal('locationModal')"><img
+              <!--<button class="button" onclick="openModal('locationModal')"><img
+                  src="./asset/imgs/location.png">Location</button>-->
+              <button class="button" data-bs-toggle="modal"
+                data-bs-target="#locationModal"><img
                   src="./asset/imgs/location.png">Location</button>
               <!-- <button class="button">Developed By</button> -->
             </div>
@@ -239,10 +291,6 @@
         </div>
       </section>
     </section>
-
-
-
-
 
     <br>
 
@@ -451,9 +499,6 @@
     </div>
     <div style="min-height: 100px;"></div>
 
-
-
-
     <script>
       
       function openModal(id) {
@@ -472,43 +517,47 @@
         };
         //for location redirect and open in googleMap
         function showLocation(event) {
-    let locationLinks = {
-        wedding: "https://maps.app.goo.gl/EhKpggvHW4sB6oMG7",
-        //nikkah: "https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7",
-        reception: "https://maps.app.goo.gl/G27e15cDi4NNiQ4x5"
-    };
 
-    if (locationLinks[event]) {
-        window.location.href = locationLinks[event]; // Redirect to Google Maps (App on mobile, Web on desktop)
-    }
-}
-document.addEventListener("DOMContentLoaded", function () {
-    // Ensure all modals are hidden on page load
-    document.querySelectorAll('.modals').forEach(modal => {
-        modal.style.display = "none";
-    });
-});
+          let locationLinks = {
+              wedding: "https://maps.app.goo.gl/EhKpggvHW4sB6oMG7",
+              nikkah: "https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7",
+              reception: "https://maps.app.goo.gl/G27e15cDi4NNiQ4x5"
+          };
 
-function openModal(id) {
-    // Close any open modal first
-    document.querySelectorAll('.modals').forEach(modal => {
-        modal.style.display = "none";
-    });
+          if (locationLinks[event]) {
+              window.location.href = locationLinks[event]; // Redirect to Google Maps (App on mobile, Web on desktop)
+          }
 
-    // Open the selected modal
-    document.getElementById(id).style.display = "flex";
-}
+        }
+      document.addEventListener("DOMContentLoaded", function () {
+          // Ensure all modals are hidden on page load
+          document.querySelectorAll('.modals').forEach(modal => {
+              modal.style.display = "none";
+          });
+      });
 
-function closeModal(id) {
-    document.getElementById(id).style.display = "none";
-}
+      function openModal(id) {
+          // Close any open modal first
+          document.querySelectorAll('.modals').forEach(modal => {
+              modal.style.display = "none";
+          });
 
-// Close modals when clicking outside modal content
-window.onclick = function (event) {
-    if (event.target.classList.contains('modals')) {
-        event.target.style.display = "none";
-    }
-};
+          // Open the selected modal
+          active_modal = document.getElementById(id)
+          active_modal.style.display = "flex";
+          active_modal.classList.add("animate__animated", "animate__bounce"); // Add classes when opening
+      }
+
+      function closeModal(id) {
+          document.getElementById(id).style.display = "none";
+      }
+
+      // Close modals when clicking outside modal content
+      window.onclick = function (event) {
+          if (event.target.classList.contains('modals')) {
+              event.target.style.display = "none";
+          }
+      };
 
     </script>
 
