@@ -266,6 +266,15 @@ hr{
 }
 
 
+.location-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centers vertically */
+  height: 100%; /* Ensures it takes full height of the column */
+}
+
+
+
 @media only screen and (max-device-width: 480px) {
   .card{
     width: 350px;
@@ -282,11 +291,18 @@ hr{
     font-size: 0.95rem !important;
   }
 
+  .location-content h4{
+    font-size: 1.1rem !important;
+  }
   .location-content h5{
-    font-size: 0.9rem !important;
+    font-size: 0.8rem !important;
+    margin: 0 0 0.2rem 0 !important;
   }
   .location-content h6{
     font-size: 0.8rem !important;
+  }
+  .location-content .city{
+    font-size: 0.6rem !important;
   }
 
   .curved {
