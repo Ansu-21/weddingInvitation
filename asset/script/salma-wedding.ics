@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//salmawedajmal.netlify.app//NONSGML v1.0//EN
+
+BEGIN:VEVENT
+UID:wedding@salmawedsajmal.com
+DTSTAMP:20250220T120000Z
+DTSTART:20250417T073000Z
+DTEND:20250417T113000Z
+SUMMARY:Wedding Ceremony of Salma & Ajmal
+DESCRIPTION:Join us for the Wedding of Salma & Ajmal!
+LOCATION:https://maps.app.goo.gl/EhKpggvHW4sB6oMG7
+END:VEVENT
+
+BEGIN:VEVENT
+UID:nikkah@salmawedsajmal.com
+DTSTAMP:20250220T120000Z
+DTSTART:20250417T093000Z
+DTEND:20250417T110000Z
+SUMMARY:Nikkah Ceremony of Salma & Ajmal
+DESCRIPTION:Join us for the Nikkah Ceremony of Salma & Ajmal!
+LOCATION:https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7
+END:VEVENT
+
+BEGIN:VEVENT
+UID:reception@salmawedsajmal.com
+DTSTAMP:20250220T120000Z
+DTSTART:20250510T073000Z
+DTEND:20250510T103000Z
+SUMMARY:Reception of Salma & Ajmal
+DESCRIPTION:Join us for the Reception of Salma & Ajmal!
+LOCATION:https://maps.app.goo.gl/G27e15cDi4NNiQ4x5
+END:VEVENT
+
+END:VCALENDAR

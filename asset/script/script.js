@@ -101,7 +101,33 @@ window.addEventListener('load', function () {
 
 
 
+//auto open script
+/*
+function saveToCalendar() {
+  const googleCalendarLink = "https://www.google.com/calendar/render?action=TEMPLATE&text=Salma's+Wedding&details=Join%20us%20for%20Salma's%20wedding!&dates=20250820T000000Z/20250820T235900Z&location=https://www.salmawedding.com";
+  const googleCalendarIntent = "intent://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com#Intent;package=com.google.android.calendar;scheme=https;end;";
+  const icsFileLink = "https://www.salmawedding.com/events/salma-wedding.ics";
+  const outlookCalendarLink = "https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&startdt=2025-08-20T00:00:00Z&enddt=2025-08-20T23:59:00Z&subject=Salma%27s%20Wedding&location=https://www.salmawedding.com";
+  
+  const userAgent = navigator.userAgent.toLowerCase();
 
+  if (/iphone|ipad|mac os/.test(userAgent)) {
+      window.location.href = "webcal://www.salmawedding.com/events/salma-wedding.ics"; // Apple Calendar
+  } else if (/android/.test(userAgent)) {
+      // Try opening Google Calendar via intent
+      window.location.href = googleCalendarIntent;
+      
+      // If Google Calendar is not installed, download ICS file after 2 seconds
+      setTimeout(() => {
+          window.location.href = icsFileLink;
+      }, 2000);
+  } else if (/windows/.test(userAgent)) {
+      window.location.href = outlookCalendarLink; // Open Outlook
+  } else {
+      // Default to downloading the ICS file
+      window.location.href = icsFileLink;
+  }
+}*/
 
 
 

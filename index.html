@@ -252,12 +252,15 @@
 
                 <button class="button"><img src="./asset/imgs/call.png"><a
                     href="tel:9626258321">Contact</a></button>
-                <a
+                <!--<a
                   href="intent://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com#Intent;package=com.google.android.calendar;scheme=https;end;"
-                  target="_blank">
-                  <button class="button"><img src="./asset/imgs/calendar.png">Save
-                    the Date</button>
+                  target="_blank">-->
+                <a href="./asset/script/salma-wedding.ics" download="salma-wedding.ics">
+
+                  <button class="button" onclick="saveToCalendar()"><img src="./asset/imgs/calendar.png">Save the Date</button>
+                  
                 </a>
+                
                 <!--<button class="button" onclick="openModal('locationModal')"><img
                     src="./asset/imgs/location.png">Location</button>-->
                 <button class="button" data-bs-toggle="modal"
