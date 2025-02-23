@@ -201,6 +201,34 @@ h1,h2,h3,h4,h5,h6{
 }
 
 
+
+/* Side Panel */
+.offcanvas {
+  position: fixed;
+  bottom: 0;
+  z-index: var(--bs-offcanvas-zindex);
+
+  display: flex;
+  flex-direction: column;
+
+  max-width: 100%;
+
+  visibility: hidden;
+
+  background-clip: padding-box;
+  outline: 0;
+  transition: var(--bs-offcanvas-transition);
+  height: 70%;
+  width: 80% !important;
+  margin-top: 10%;
+}
+
+.side-icon {
+  position: fixed;
+  right: 3%;
+  top: 3%;
+}
+
 .side_panel{
   border-radius: var(--card-radius) 0 0 var(--card-radius)   !important;
   border: 0.1px solid var(--primary-color-light) !important;
@@ -213,6 +241,15 @@ h1,h2,h3,h4,h5,h6{
   -webkit-backdrop-filter: blur(10.5px);
 
   color: var(--font-color-light) !important;
+}
+
+.sidepanel_icon{
+  width : 30px;
+  height: 30px;
+}
+
+.mute-button{
+  z-index: 200000;
 }
 
 
