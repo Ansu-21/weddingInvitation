@@ -493,12 +493,12 @@
       <br>
 
       <!-- Side Icon and Drawer -->
-      <div class="side-icon" onclick="toggleDrawer()">
-        <img src="asset/imgs/settings.gif">
+      <div class="side-icon">
+        <img data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" src="asset/imgs/settings.gif">
       </div>
 
       <!-- Drawer -->
-      <div class="drawer" id="drawer">
+      <!-- <div class="drawer" id="drawer">
         <span class="close-btn" onclick="toggleDrawer()">×</span>
         <h3>About Us</h3>
         <p>Suhail</p>
@@ -507,8 +507,18 @@
       </div>
       <div style="min-height: 100px;"></div>
 
+  </div> -->
+<!-- Drawer from Bootstrap -->
+<div class="offcanvas offcanvas-end glassForSide" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+  <div class="offcanvas-header">
+    <h5 id="offcanvasRightLabel">Offcanvas right</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
   </div>
-
+  <div class="offcanvas-body">
+    ...
+  </div>
+</div>
+ <!-- it ends here -->
 
     <script>
       
