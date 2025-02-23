@@ -20,6 +20,7 @@ document.addEventListener('scroll', function () {
   });
 });
 */
+
 //smooothScrollEffect
 function scrollToSection(id) {
   document.getElementById(id).scrollIntoView({ behavior: "smooth" });
@@ -153,23 +154,6 @@ function saveToCalendar() {
 
 
 
-// //for timer
-// function updateCountdown() {
-//   const weddingDate = new Date('August 2, 2025 00:00:00').getTime();
-//   const now = new Date().getTime();
-//   const timeLeft = weddingDate - now;
-
-//   const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
-//   const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-//   const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-//   const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
-
-//   document.getElementById('countdown').innerHTML = 
-//       `${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`;
-// }
-
-// updateCountdown();
-// setInterval(updateCountdown, 1000);
 
 //CountDown Timer
 let x;
@@ -213,6 +197,8 @@ let x;
         //seconds
       }, 0)
   }());
+
+
   //this is for the scroll thing for NavBar
   //undo these commented files, if you want to see Navbar only visible after first scroll 
 //   let lastScrollY = window.scrollY;

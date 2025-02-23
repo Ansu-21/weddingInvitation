@@ -466,7 +466,6 @@ hr{
 .curved {
   position: relative;
   width: 101vw;
-  height: 110vh; 
   overflow: hidden;
 
   border-bottom-left-radius: 90% 20%; 
@@ -604,14 +603,6 @@ hr{
 
 
 
-.font-color{
-  color: #ff1361;
-}
-.font-countDown{
-  color: #ff1361;
-}
-
-
 
 
 
@@ -633,8 +624,8 @@ hr{
 
   text-align: center;
 
-  border-top: 0.25rem solid #3d071d;  
-  border-bottom: 0.25rem solid #3d071d;
+  border-top: 0.25rem solid var(--primary-color);
+  border-bottom: 0.25rem solid var(--primary-color);
   border-left: none; 
   border-right: none;
 }
@@ -643,6 +634,7 @@ hr{
   font-weight: bold;
   text-align: center;
   line-height: 1; 
+
 }
 .date-day-num {
   font-size: 3rem;
@@ -650,8 +642,9 @@ hr{
 }
 .date-day-text {
   font-size: 0.7rem;
+  color: var(--primary-color);
 }
-/* this section is for the styling for bg */
+
 
 
 
@@ -699,6 +692,10 @@ hr{
   -webkit-backdrop-filter: blur(15px);
 }
 
+.modal-header{
+  color: var(--font-color-light) !important;
+}
+
 .modal-button{
   width: 100% !important;
   margin: 5px 0 5px 0 !important;
@@ -718,4 +715,49 @@ hr{
 
 .close-img{
   width: 5vw;
+}
+
+
+
+
+
+/* Countdown */
+.newCounter {
+  display: flex;
+  gap: 20px;
+  text-align: center;
+}
+.newCounter {
+  display: flex;
+  gap: 20px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+}
+.countdown-num {
+  width: 60px;
+  height: 70px;
+  perspective: 1000px;
+  text-align: center;
+  position: relative;
+    
+  border-radius: 10px;
+
+
+  color: var(--font-color-dark);
+  background: var(--primary-color-light);
+
+  opacity: 0.8;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+
+  font-size: 28px !important;
+  font-weight: 700;
+}
+
+.label {
+  margin-top: 10px;
+  font-size: 0.8rem;
 }
