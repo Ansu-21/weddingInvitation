@@ -511,17 +511,28 @@
 <!-- Drawer from Bootstrap -->
 <div class="offcanvas offcanvas-end glassForSide" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
   <div class="offcanvas-header">
-    <h5 id="offcanvasRightLabel">Offcanvas right</h5>
+    <h4>About Us</h4>
     <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
   </div>
   <div class="offcanvas-body">
-    ...
+    <h5 id="offcanvasRightLabel">About Us</h5>
+    <p>Suhail</p>
+    <p>Ansar</p>
+    <p>We create websites, invitations and sooooo on</p>
+    <h4 class="contactUsSection">Contact Us</h4>
+    <img class="gmailIcon" src="asset/imgs/gmail.png" onclick="redirectToGmail()" style="cursor: pointer;">
+    
+    <!-- Mute Button -->
+    <button id="mute-button" class="btn btn-primary" style="position: relative; z-index: 1050;">Mute</button>
   </div>
 </div>
+
  <!-- it ends here -->
 
     <script>
-      
+      function redirectToGmail() {
+    window.location.href = "mailto:ansarh.21@gmail.com?subject=We%20would%20like%20to%20inquire%20about";
+  }
       function openModal(id) {
             document.getElementById(id).style.display = "flex";
         }
@@ -654,6 +665,25 @@
     }
   
     $(".leaflet-control-zoom").css("visibility", "hidden");
+    //mute functionalities
+  document.addEventListener("DOMContentLoaded", function() {
+    // Get references to the video and the mute button
+    const video = document.querySelector('.background-video');
+    const muteButton = document.getElementById('mute-button');
+
+    // Initialize mute state
+    let isMuted = false;
+
+    // Function to toggle mute
+    muteButton.onclick = function() {
+      isMuted = !isMuted; // Toggle the state
+      video.muted = isMuted; // Mute or unmute the video
+
+      // Update button text based on mute state
+      muteButton.textContent = isMuted ? 'Unmute' : 'Mute';
+    };
+  });
+
   </script>
 
 </html>

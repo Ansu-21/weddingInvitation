@@ -72,7 +72,12 @@
             border: 1px solid rgba( 255, 255, 255, 0.18 );
             z-index: 10000 !important;
         }
-
-
+        img.gmailIcon {
+            width: 20%;
+            margin: 0 auto;
+        }
+        .mute-button{
+            z-index: 200000;
+        }
        
    
