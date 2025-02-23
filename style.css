@@ -6,6 +6,7 @@
   --secondary-color-light : rgba(255, 245, 218, 0.986);
   --font-color-dark : rgb(68, 4, 31);
   --font-color-light : rgb(255, 246, 250);
+  --z-order-ui: 1000;
   
 }
 
@@ -201,6 +202,40 @@ h1,h2,h3,h4,h5,h6{
 }
 
 
+
+/* Side Panel */
+.offcanvas {
+  position: fixed;
+  bottom: 0;
+  z-index: var(--bs-offcanvas-zindex);
+
+  display: flex;
+  flex-direction: column;
+
+  max-width: 100%;
+
+  visibility: hidden;
+
+  background-clip: padding-box;
+  outline: 0;
+  transition: var(--bs-offcanvas-transition);
+  height: 75%;
+  width: 80% !important;
+  margin-top: 10%;
+}
+
+
+.offcanvas-body{
+  padding: 1.5rem !important;
+}
+
+.side-icon {
+  position: fixed;
+  right: 3%;
+  top: 3%;
+  z-index: var(--z-order-ui);
+}
+
 .side_panel{
   border-radius: var(--card-radius) 0 0 var(--card-radius)   !important;
   border: 0.1px solid var(--primary-color-light) !important;
@@ -213,6 +248,19 @@ h1,h2,h3,h4,h5,h6{
   -webkit-backdrop-filter: blur(10.5px);
 
   color: var(--font-color-light) !important;
+}
+
+.side_panel hr{
+  margin: 0.7rem 0 0.7rem 0 !important;
+}
+
+.side_panel_icon{
+  width : 30px;
+  height: 30px;
+}
+
+.mute-button{
+  z-index: 200000;
 }
 
 

@@ -1,4 +1,10 @@
+/* Waving Animation 
+@keyframes wave {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(10deg); }
+}*/
 
+<<<<<<< HEAD
         /* Side Icon (Waving Boy) */
         .side-icon {
             position: fixed;
@@ -30,54 +36,52 @@
             transition: right 0.3s ease-in-out;
             padding: 20px;
         }
+=======
+/* Drawer
+.drawer {
+    position: fixed;
+    right: -300px;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: white;
+    box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.2);
+    transition: right 0.3s ease-in-out;
+    padding: 20px;
+} */
 
-        /* Close Button */
-        .close-btn {
-            font-size: 24px;
-            cursor: pointer;
-            display: block;
-            text-align: right;
-        }
+/* Close Button 
+.close-btn {
+    font-size: 24px;
+    cursor: pointer;
+    display: block;
+    text-align: right;
+}*/
 
-        /* Show Drawer */
-        .drawer.open {
-            right: 0;
-        }
-        .offcanvas {
-            position: fixed;
-            bottom: 0;
-            z-index: var(--bs-offcanvas-zindex);
-            display: flex
-        ;
-            flex-direction: column;
-            max-width: 100%;
-            color: var(--bs-offcanvas-color);
-            visibility: hidden;
-            background-color: var(--bs-offcanvas-bg);
-            background-clip: padding-box;
-            outline: 0;
-            transition: var(--bs-offcanvas-transition);
-            height: 50%;
-            width: 80% !important;
-            margin-top: 45%;
-        }
+/* Show Drawer 
+.drawer.open {
+    right: 0;
+}*/
+>>>>>>> 54b71cba3218b35960baa6133a70643e70f5a5de
 
-        img.gmailIcon {
-            width: 20%;
-            margin: 0 auto;
-        }
-        .mute-button{
-            z-index: 200000;
-        }
-       
-        img.book-header {
-            width: 30%;
-            display: block;
-            margin: 0 auto;
-            margin-top: -30px;
-        }
-        img.compare-headers{
-            width: 30%;
-            display: block;
-            margin: 0 auto;
-                   }
+
+
+
+
+
+
+/*
+img.book-header {
+    width: 30%;
+    display: block;
+    margin: 0 auto;
+    margin-top: -30px;
+}
+
+
+img.compare-headers{
+    width: 30%;
+    display: block;
+    margin: 0 auto;
+            }
+    */

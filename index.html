@@ -12,31 +12,21 @@
     <link rel="stylesheet" href="counter.css">
     <link rel="stylesheet" href="counterNew.css">
     <link rel="stylesheet" href="navBar.css">
-    <link rel="stylesheet" href="sideIcon.css">
-    <!-- <link rel="stylesheet" href="loader.css"> -->
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Sacramento&display=swap"
-      rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Sacramento&display=swap" rel="stylesheet">
 
     <!-- Bootstrap -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-      crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
 
     <!-- Animation -->
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 
     <!-- Maps -->
-    <link rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-      crossorigin />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin />
 
   </head>
 
@@ -48,7 +38,6 @@
       <p style="color: white; font-size: 2rem;">Loading...</p>..++-
       <div class="loader"></div>
     </div>
-    
 
     <!-- Background Music -->
     <audio muted id="bg-music" loop>
@@ -87,13 +76,85 @@
         data-y-pos-adjustment="1700"
         style="position: absolute; left: -400px; top: 1700px;">
     </div>
-    <!--
-    <div style="height: 200vh;"><h2>DUMMY FOR TESTING - BACKGROUND ELEMENT</h2></div>
-    -->
+
 
     <div id="main-content">
+
+      <!-- UI Elements -->
+      <div id="ui_elements">
+        <!-- Side Panel Icon -->
+        <div class="side-icon">
+          <img data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" src="asset/imgs/settings.gif">
+        </div>
+
+        <!-- Side Panel -->
+        <div class="offcanvas offcanvas-end side_panel" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+          <div class="side_panel_content">
+            <div class="offcanvas-header" style="position: absolute !important; right:3%; top:2%;">
+              <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close" ></button>
+            </div>
+            <div class="offcanvas-body">
+              <!--<h5 id="offcanvasRightLabel"><img class="book-header" src="asset/imgs/magic-book.png">Our Story</h5>-->
+              <h4 class="uppercase-text">Stars Studio</h4>
+              <hr>
+              <h6 class="uppercase-text">Website Developed By</h6>
+              <h5>Suhail & Ansar</h5>
+              <hr>
+              <h6 class="uppercase-text">Work with Us</h6>
+              <h6>Getting Married?</h6>
+              <h6>Hosting a Special Event?</h6>
+              <h6>We craft wedding websites, invitations, cards, and beyond, designed just for you!</h6>
+              <h6>Let’s chat & make your special event unforgettable!</h6>
+  
+              <div>
+                <button onclick="redirectToGmail()"><img class="side_panel_icon" src="asset/imgs/gmail.png" style="cursor: pointer;"></button>
+              </div>
+  
+              <hr>
+  
+              <!-- Mute Button -->
+              <button id="mute-button" class="btn btn-primary" style="position: relative; z-index: 1050;">Music On</button>
+
+            </div>
+          </div>
+          
+        </div>
+
+        <!--Navbar-->
+        <div class="theMainBanner">
+          <div class="buttons stickNavBar navBar">
+            <!--<button class="button" onclick="openModal('eventsModal')"><img
+                src="./asset/imgs/event.png">Events</button>-->
+            <button class="button" data-bs-toggle="modal"
+              data-bs-target="#eventsModal"><img
+                src="./asset/imgs/event.png">Events</button>
+
+            <button class="button"><img src="./asset/imgs/call.png"><a
+                href="tel:+919942622247">Contact</a></button>
+            <!--<a
+              href="intent://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com#Intent;package=com.google.android.calendar;scheme=https;end;"
+              target="_blank">-->
+            <a href="./asset/script/salma-wedding.ics"
+              download="salma-wedding.ics">
+
+              <button class="button" onclick="saveToCalendar()"><img
+                  src="./asset/imgs/calendar.png">Save the Date</button>
+
+            </a>
+
+            <!--<button class="button" onclick="openModal('locationModal')"><img
+                src="./asset/imgs/location.png">Location</button>-->
+            <button class="button" data-bs-toggle="modal"
+              data-bs-target="#locationModal"><img
+                src="./asset/imgs/location.png">Location</button>
+            <!-- <button class="button">Developed By</button> -->
+          </div>
+
+        </div>
+      </div>
+
       <!--Main Hero Section-->
-      <section class="curved">
+      <section id="hero" class="curved">
         <!-- Background Video -->
         <video autoplay  loop playsinline class="background-video">
           <source src="./asset/videos/bg_video.mp4" type="video/mp4">
@@ -140,7 +201,8 @@
             data-bs-dismiss="modal">
             <div class="modal-content">
               <div class="modal-header">
-                <h1 class="modal-title fs-5 " id="exampleModalLabel">Location</h1>
+                <h1 class="modal-title fs-5 "
+                  id="exampleModalLabel">Location</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                   aria-label="Close">
                   <!--<img src="./asset/imgs/icon-close.svg" class="close-img" alt="&times">-->
@@ -171,8 +233,10 @@
                 </button>
               </div>
               <div class="modal-body d-grid gap-2">
-                <button type="button" class="btn modal-button">🎉 Wedding</button>
-                <button type="button" class="btn modal-button">🎊 Nikkah</button>
+                <button type="button" class="btn modal-button">🎉
+                  Wedding</button>
+                <button type="button" class="btn modal-button">🎊
+                  Nikkah</button>
                 <button type="button" class="btn modal-button">🎊
                   Reception</button>
               </div>
@@ -208,7 +272,7 @@
               </div>
             </div>
 
-            <!-- Counter -->
+            <!-- Countdown -->
             <div class="newCounter">
               <div>
                 <div class="flip-card" id="days">
@@ -237,56 +301,6 @@
             </div>
           </div>
 
-          <!-- NavBar -->
-          <div>
-            <div class="theMainBanner">
-              <div class="buttons stickNavBar navBar">
-                <!--<button class="button" onclick="openModal('eventsModal')"><img
-                    src="./asset/imgs/event.png">Events</button>-->
-                <button class="button" data-bs-toggle="modal"
-                  data-bs-target="#eventsModal"><img
-                    src="./asset/imgs/event.png">Events</button>
-
-                <button class="button"><img src="./asset/imgs/call.png"><a
-                    href="tel:+919942622247">Contact</a></button>
-                <!--<a
-                  href="intent://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com#Intent;package=com.google.android.calendar;scheme=https;end;"
-                  target="_blank">-->
-                <a href="./asset/script/salma-wedding.ics" download="salma-wedding.ics">
-
-                  <button class="button" onclick="saveToCalendar()"><img src="./asset/imgs/calendar.png">Save the Date</button>
-                  
-                </a>
-                
-                <!--<button class="button" onclick="openModal('locationModal')"><img
-                    src="./asset/imgs/location.png">Location</button>-->
-                <button class="button" data-bs-toggle="modal"
-                  data-bs-target="#locationModal"><img
-                    src="./asset/imgs/location.png">Location</button>
-                <!-- <button class="button">Developed By</button> -->
-              </div>
-
-            </div>
-          </div>
-
-          <div id="wedding-countdown-new">
-            <!-- <h3>The Blessed Union Begins in...</h3>
-            <div id="countdown">
-                <ul>
-                    <li><span id="days">0</span>Days</li>
-                    <li><span id="hours">0</span>Hours</li>
-                    <li><span id="minutes">0</span>Minutes</li>
-                    <li><span id="seconds">0</span>Seconds</li>
-                </ul> -->
-
-            <!-- <script src="https://cdn.logwork.com/widget/countdown.js"></script> -->
-            <!-- <a href="https://logwork.com/countdown-timer" class="countdown-timer" data-timezone="Asia/Kolkata" data-date="2025-02-18 15:17">Countdown Timer</a>     </div> -->
-            <div id="content" class="emoji">
-              <span>🥳</span>
-              <span>🎉</span>
-              <span>🎂</span>
-            </div>
-          </div>
         </section>
       </section>
 
@@ -297,7 +311,8 @@
         <div class="card"
           style="width: 88%; padding-top: 30px; padding-bottom: 30px;"
           data-aos="fade-up" data-aos-duration="1000">
-          <img src="./asset/imgs/corner-img-1.png" class="corner-img-tr" style="width: 13rem; --corner-img-x: -50px; --img-angle:15deg;">
+          <img src="./asset/imgs/corner-img-1.png" class="corner-img-tr"
+            style="width: 13rem; --corner-img-x: -50px; --img-angle:15deg;">
           <div class="card-body">
 
             <img src="./asset/imgs/icon-bride.svg" class="card-img-top"
@@ -317,7 +332,8 @@
         <div class="card"
           style="width: 88%; padding-top: 10px;"
           data-aos="fade-up" data-aos-duration="1000">
-          <img src="./asset/imgs/corner-img-1.png" class="corner-img-tl" style="width: 12rem; --corner-img-x: -50px; --img-angle:-20deg;">
+          <img src="./asset/imgs/corner-img-1.png" class="corner-img-tl"
+            style="width: 12rem; --corner-img-x: -50px; --img-angle:-20deg;">
           <div class="card-body">
             <img src="./asset/imgs/icon-groom.svg" class="card-img-top"
               style="width: 5rem; padding-bottom: 1rem;">
@@ -337,8 +353,10 @@
         <div class="card"
           style="width: 88%; padding-top: 10px;"
           data-aos="fade-up" data-aos-duration="1000">
-          <img src="./asset/imgs/corner-img-3.png" class="corner-img-tr" style="width: 13.5rem; --corner-img-x: -70px; --corner-img-y: -55px; --img-angle:15deg;">
-          <img src="./asset/imgs/corner-img-3.png" class="corner-img-tl" style="width: 13.5rem; --corner-img-x: -70px; --corner-img-y: -55px; --img-angle:-20deg; transform: scaleX(-1);">
+          <img src="./asset/imgs/corner-img-3.png" class="corner-img-tr"
+            style="width: 13.5rem; --corner-img-x: -70px; --corner-img-y: -55px; --img-angle:15deg;">
+          <img src="./asset/imgs/corner-img-3.png" class="corner-img-tl"
+            style="width: 13.5rem; --corner-img-x: -70px; --corner-img-y: -55px; --img-angle:-20deg; transform: scaleX(-1);">
 
           <div class="card-body">
             <h4 class="card-title uppercase-text">Wedding</h4>
@@ -370,7 +388,8 @@
                 </a>
               </div>
             </div>
-            <hr style="border-color: transparent; margin: 10px 0 10px 0 !important;">
+            <hr
+              style="border-color: transparent; margin: 10px 0 10px 0 !important;">
             <!--The Nikkah-->
             <div class="card-body internal" id="about-Nikkah">
               <h4 class="card-title uppercase-text">Nikkah</h4>
@@ -385,7 +404,8 @@
                 <div class="col-5 text-start">
                   <div class="location-content">
                     <h6>01:00 PM</h6>
-                    <h4 style="font-size: 1rem !important;">Kandram Juma-ath Masjid Chaliyam,</h4>
+                    <h4 style="font-size: 1rem !important;">Kandram Juma-ath
+                      Masjid Chaliyam,</h4>
                     <h5>Ferry Land</h5>
                     <h6 class="city">Kozhikode, Kerala</h6>
                   </div>
@@ -403,8 +423,10 @@
         <div class="card"
           style="width: 88%; padding-top: 10px;"
           data-aos="fade-up" data-aos-duration="1000">
-          <img src="./asset/imgs/corner-img-6.png" class="corner-img-tr" style="width: 11rem; --corner-img-x: -50px; --corner-img-y: -15px; --img-angle:270deg; ">
-          <img src="./asset/imgs/corner-img-6.png" class="corner-img-tl" style="width: 11rem; --corner-img-x: -50px; --corner-img-y: -15px; transform: rotate(90deg) scaleX(-1) !important;">
+          <img src="./asset/imgs/corner-img-6.png" class="corner-img-tr"
+            style="width: 11rem; --corner-img-x: -50px; --corner-img-y: -15px; --img-angle:270deg; ">
+          <img src="./asset/imgs/corner-img-6.png" class="corner-img-tl"
+            style="width: 11rem; --corner-img-x: -50px; --corner-img-y: -15px; transform: rotate(90deg) scaleX(-1) !important;">
 
           <div class="card-body">
             <h4 class="card-title uppercase-text">Reception</h4>
@@ -452,7 +474,7 @@
               style="width: 5rem; padding-bottom: 1rem;">
             <h4 class="card-title uppercase-text">Contact</h4>
             <hr>
-            <a href="tel:+919942622247" >
+            <a href="tel:+919942622247">
               <h4>Mr. Abdul Majeed</h4>
               <h5>+91 99426 22247</h5>
             </a>
@@ -486,58 +508,7 @@
 
       <br>
 
-      <!-- Side Icon and Drawer -->
-      <div class="side-icon">
-        <img data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" src="asset/imgs/settings.gif">
-      </div>
-
-      <!-- Drawer -->
-      <!-- <div class="drawer" id="drawer">
-        <span class="close-btn" onclick="toggleDrawer()">×</span>
-        <h3>About Us</h3>
-        <p>Suhail</p>
-        <p>Ansar</p>
-        <p>We create websites, invitations and sooooo on</p>
-      </div>
-      <div style="min-height: 100px;"></div>
-
-  </div> -->
-<!-- Drawer from Bootstrap -->
-<div class="offcanvas offcanvas-end side_panel" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
-  <div class="offcanvas-header">
-    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-  </div>
-  <di class="offcanvas-body">
-    <!--
-    <h4 class="uppercase-text">Stars Studio</h4>
-    <hr>
-    <h6 class="uppercase-text">Website Developed By</h6>
-    <h5>Suhail & Ansar</h5>
-    <hr>
-    <h6 class="uppercase-text">Work with Us</h6>
-    <h6>We create websites, invitations and sooooo on</h6>
-    -->
-
-    <h5 id="offcanvasRightLabel"><img class="book-header" src="asset/imgs/magic-book.png">Our Story</h5>
-    <p>Welcome to the magical world of Suhail & Ansar, where love meets creativity!</p>
-    <p>We are passionate web developers dedicated to crafting stunning, personalized wedding websites that capture the essence of your love story. Our journey began with a simple idea: to make every couple's special day unforgettable, not just in person but online too.</p>
-    <h4><img class="compare-headers" src="asset/imgs/compare.png">Why Choose Us?</h4>
-    <ul>
-      <li>✨ <strong>Tailored Designs</strong><br>We create custom designs that resonate with your theme and vision.</li>
-      <li>💌 <strong>User-Friendly</strong><br>Our websites are easy to navigate, ensuring your guests find all the info they need effortlessly.</li>
-      <li>📅 <strong>Event Countdown</strong><br>Keep the excitement alive with a countdown to your big day!</li>
-      <li>🌐 <strong>Mobile Responsive</strong><br>Your website will look stunning on any device, so guests can access it anywhere, anytime.</li>
-      <li>🤝 <strong>Supportive Team</strong><br>We're here for you every step of the way, from concept to launch.</li>
-    </ul>
-    
-    <img class="gmailIcon" src="asset/imgs/gmail.png" onclick="redirectToGmail()" style="cursor: pointer;">
-    
-    <!-- Mute Button -->
-    <button id="mute-button" class="btn btn-primary" style="position: relative; z-index: 1050;">Mute</button>
-  </div>
-</div>
-
- <!-- it ends here -->
+    </div>
 
     <script>
       function redirectToGmail() {
@@ -606,14 +577,14 @@
   </body>
 
   <!--Script Region-->
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"></script>
+  <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
+  <!-- Animation -->
   <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   <script>AOS.init();</script>
 
+  <!-- Maps -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin></script>
@@ -648,10 +619,10 @@
 
     osm_variable.addTo(mapVariable);
 
-/*
+    /*
     var marker_variable = L.marker([coord_wedding_lat, coord_wedding_long]).addTo(mapVariable);
     marker_variable.bindPopup("<center><b>"+popup_text+"</b></center>").openPopup();
-*/
+    */
 
     var customIcon = L.icon({
     iconUrl: './asset/imgs/icon-map-location.png', 
@@ -675,25 +646,6 @@
     }
   
     $(".leaflet-control-zoom").css("visibility", "hidden");
-    //mute functionalities
-  document.addEventListener("DOMContentLoaded", function() {
-    // Get references to the video and the mute button
-    const video = document.querySelector('.background-video');
-    const muteButton = document.getElementById('mute-button');
-
-    // Initialize mute state
-    let isMuted = false;
-
-    // Function to toggle mute
-    muteButton.onclick = function() {
-      isMuted = !isMuted; // Toggle the state
-      video.muted = isMuted; // Mute or unmute the video
-
-      // Update button text based on mute state
-      muteButton.textContent = isMuted ? 'Unmute' : 'Mute';
-    };
-  });
-
   </script>
 
 </html>
