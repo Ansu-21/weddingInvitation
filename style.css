@@ -231,9 +231,13 @@ h1,h2,h3,h4,h5,h6{
 
 .side-icon {
   position: fixed;
+  width : 30px !important;
+  height: 30px !important;
   right: 3%;
-  top: 3%;
+  top: 1.75%;
   z-index: var(--z-order-ui);
+
+  animation: spin 20s linear infinite; 
 }
 
 .side_panel{
