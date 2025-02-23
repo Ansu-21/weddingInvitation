@@ -102,16 +102,96 @@ h1,h2,h3,h4,h5,h6{
 
 
 
-/* Nav Bar */ 
+
+/* NavBar */
+.navBar {
+  margin: 0 !important;
+  padding: 10px 10px 0 10px !important;
+
+	justify-content: space-evenly;
+	align-items: center;
+  z-index: 10000 !important;
+
+  position: fixed;
+	bottom: 0;
+	width: 100%;
+  
+  border-top: 0.1px solid var(--primary-color-light) !important;
+
+  background:  rgba(100, 4, 44, 0.863) !important;
+  box-shadow: 0 10px 30px rgba(68, 14, 41, 0.3);
+  backdrop-filter: blur(10.5px);
+  -webkit-backdrop-filter: blur(10.5px);
+}
+
+.navBar .button {
+  width: 20vw !important;
+  height: 100% !important;
+
+  display: flex;
+  flex-direction: column; 
+	align-items: center;
+  justify-content: flex-end; 
+
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 0px 0 0 0 !important;
+}
+
+.navBar .button img {
+	width: 24px !important;
+	height: 24px !important;
+	margin-bottom: 5px;
+}
+
+.navBar a{
+  text-decoration: none !important;
+}
+.navBar h6 {
+  color: var(--font-color-light) !important;
+  font-size: 0.35rem !important;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  margin: 0 0 5px 0 !important;
+	
+	font-size: 12px;
+	text-align: center;
+	display: block;
+}
+/*
+@media (max-width: 600px) {
+	.navBar {
+		padding: 5px 0;
+	}
+
+	.navBar .buttons-container {
+		gap: 10px;
+	}
+
+	.navBar .button {
+		font-size: 10px;
+		padding: 5px 10px;
+	}
+
+	.navBar .button img {
+		width: 20px;
+		height: 20px;
+	}
+}
+*/
+
+
+/* OLD Nav Bar 
 .navbar-nav img {
-  width: auto; /* Or set a fixed width like 50px */
-  max-height: 40px; /* Adjust as per your navbar height */
+  width: auto; 
+  max-height: 40px;
 }
 .navbar>.container, .navbar>.container-fluid, .navbar>.container-lg, .navbar>.container-md, .navbar>.container-sm, .navbar>.container-xl, .navbar>.container-xxl {
   background-color: lavenderblush;
 }
 .nav-img {
-  width: 50px; /* Adjust as needed */
+  width: 50px; 
   height: auto;
 }
 .navbar-nav li {
@@ -124,7 +204,7 @@ h1,h2,h3,h4,h5,h6{
   text-align: center;
   justify-content: center;
 }
-
+*/ 
 
 
 /*Gradient background effect */
