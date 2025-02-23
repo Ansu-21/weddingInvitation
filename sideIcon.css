@@ -4,7 +4,6 @@
     100% { transform: rotate(10deg); }
 }*/
 
-<<<<<<< HEAD
         /* Side Icon (Waving Boy) */
         .side-icon {
             position: fixed;
@@ -36,7 +35,6 @@
             transition: right 0.3s ease-in-out;
             padding: 20px;
         }
-=======
 /* Drawer
 .drawer {
     position: fixed;
@@ -62,7 +60,6 @@
 .drawer.open {
     right: 0;
 }*/
->>>>>>> 54b71cba3218b35960baa6133a70643e70f5a5de
 
 
 

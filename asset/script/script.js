@@ -1,33 +1,10 @@
-/* //PARALLAX VERSION 1
-document.addEventListener('scroll', function () {
-  const parallaxLayers = document.querySelectorAll('.parallax-layer');
-
-  parallaxLayers.forEach((layer) => {
-    const speed = parseFloat(layer.getAttribute('data-speed'));
-    const scale = parseFloat(layer.getAttribute('data-scale')) || 1;
-    const posAdjustment = parseFloat(layer.getAttribute('data-pos-adjustment')) || 0; // Default adjustment is 0
-    const yPosAdjustment = parseFloat(layer.getAttribute('data-y-pos-adjustment')) || 0; // Default adjustment is 0
-    const yPos = -(window.scrollY * speed);
-
-    // Apply transformations and positioning
-    layer.style.left = `${posAdjustment}px`; // Horizontal position
-    layer.style.top = `${yPosAdjustment + yPos}px`; // Vertical position (initial offset + parallax effect)
-
-    // Apply scaling
-    const scaleX = (scale); // Use absolute value for horizontal scaling
-    const scaleY = Math.abs(scale); // Use original value for vertical scaling
-    layer.style.transform = `scaleX(${scaleX}) scaleY(${scaleY})`;
-  });
-});
-*/
-
 //smooothScrollEffect
 function scrollToSection(id) {
   document.getElementById(id).scrollIntoView({ behavior: "smooth" });
 }
 
 
-//PARALLAX VERSION 2
+//PARALLAX EFFECT
 document.addEventListener('scroll', function () {
   const parallaxLayers = document.querySelectorAll('.parallax-layer');
 
@@ -37,12 +14,12 @@ document.addEventListener('scroll', function () {
       const yPosAdjustment = parseFloat(layer.getAttribute('data-y-pos-adjustment')) || 0;
       const yPos = -(window.scrollY * speed) + yPosAdjustment; // Parallax + Initial offset
 
-      // Apply transformations
       layer.style.transform = `translateY(${yPos}px) scale(${Math.abs(scale)})`;
   });
 });
 
 
+//Flower Positioning
 function positionFlower() {
   const ampersand = document.querySelector('.ampersand');
   const container = document.querySelector('.coupleData');
@@ -52,17 +29,16 @@ function positionFlower() {
     const ampRect = ampersand.getBoundingClientRect();
     const containerRect = container.getBoundingClientRect();
 
-    // Calculate the vertical center of the ampersand relative to the container
     const ampCenterY = ampRect.top + ampRect.height / 2;
     const containerOffsetY = ampCenterY - containerRect.top;
 
-    // Adjust the flower wrapper's position
     flowerWrapper.style.top = `${containerOffsetY}px`;
   }
 }
 
 window.addEventListener('load', positionFlower);
 window.addEventListener('resize', positionFlower);
+
 
 
 
@@ -77,10 +53,8 @@ document.addEventListener("DOMContentLoaded", function () {
     audio.play().catch(() => console.log("Autoplay blocked. Waiting for user interaction."));
   };
 
-  // Attempt autoplay immediately on DOMContentLoaded
-  playMusic(); // Try to play immediately
+  playMusic();
 
-  // Play on first user interaction (for browsers that block autoplay)
   ["click", "touchstart"].forEach(event => document.addEventListener(event, playMusic, { once: true }));
 
 
@@ -116,9 +90,39 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 //Loading Screen
-window.addEventListener('load', function () {
+/*window.addEventListener('load', function () {
   document.getElementById('loading-screen').style.display = 'none';
+});*/
+
+document.addEventListener("DOMContentLoaded", function () {
+  const minLoadingTime = 3000; // Minimum 3 seconds
+  const startTime = Date.now();
+
+  // Disable scrolling by preventing body movement
+  document.body.style.overflow = "hidden";
+  document.documentElement.style.overflow = "hidden"; // Prevents scrolling on some browsers
+
+  window.onload = function () {
+      const elapsedTime = Date.now() - startTime;
+      const remainingTime = Math.max(0, minLoadingTime - elapsedTime);
+
+      setTimeout(() => {
+          document.getElementById("loading-screen").style.opacity = "0"; // Fade out effect
+          setTimeout(() => {
+              document.getElementById("loading-screen").style.display = "none";
+
+              // Re-enable scrolling
+              document.body.style.overflow = "auto";
+              document.documentElement.style.overflow = "auto"; 
+          }, 500); // Wait for fade-out transition (0.5s)
+      }, remainingTime);
+  };
 });
+
+
+
+
+
 
 
 
