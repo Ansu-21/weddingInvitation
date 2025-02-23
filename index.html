@@ -111,7 +111,10 @@
               <h6>Let’s chat & make your special event unforgettable!</h6>
   
               <div>
-                <button onclick="redirectToGmail()"><img class="side_panel_icon" src="asset/imgs/gmail.png" style="cursor: pointer;"></button>
+                <a onclick="redirectToGmail()" style="all: unset; background-color: transparent; ">
+                  <img class="side_panel_icon" src="./asset/imgs/icon-mail.svg" style="cursor: pointer;">
+                </a>
+                <a style="all: unset; background-color: transparent; " href="#"><img class="side_panel_icon" src="./asset/imgs/icon-web.svg" style="cursor: pointer;"></a>
               </div>
   
               <hr>
@@ -131,9 +134,9 @@
                 src="./asset/imgs/event.png">Events</button>-->
             <button class="button" data-bs-toggle="modal"
               data-bs-target="#eventsModal"><img
-                src="./asset/imgs/event.png">Events</button>
+                src="./asset/imgs/icon-events.svg">Events</button>
 
-            <button class="button"><img src="./asset/imgs/call.png"><a
+            <button class="button"><img src="./asset/imgs/icon-call.svg"><a
                 href="tel:+919942622247">Contact</a></button>
             <!--<a
               href="intent://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com#Intent;package=com.google.android.calendar;scheme=https;end;"
@@ -142,7 +145,7 @@
               download="salma-wedding.ics">
 
               <button class="button" onclick="saveToCalendar()"><img
-                  src="./asset/imgs/calendar.png">Save the Date</button>
+                  src="./asset/imgs/icon-calendar.svg">Save the Date</button>
 
             </a>
 
@@ -150,7 +153,7 @@
                 src="./asset/imgs/location.png">Location</button>-->
             <button class="button" data-bs-toggle="modal"
               data-bs-target="#locationModal"><img
-                src="./asset/imgs/location.png">Location</button>
+                src="./asset/imgs/icon-location.svg">Location</button>
             <!-- <button class="button">Developed By</button> -->
           </div>
 
