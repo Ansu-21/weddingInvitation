@@ -80,4 +80,14 @@
             z-index: 200000;
         }
        
-   
+        img.book-header {
+            width: 30%;
+            display: block;
+            margin: 0 auto;
+            margin-top: -30px;
+        }
+        img.compare-headers{
+            width: 30%;
+            display: block;
+            margin: 0 auto;
+                   }
