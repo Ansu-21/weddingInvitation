@@ -6,7 +6,7 @@
     <title>Salma + Ajmal</title>
     <link rel="icon" type="image/svg" href="./asset/imgs/icon-heart.svg">
     <script src="./asset/script/script.js"></script>
-    <script src="./asset/script/counterCurrent.js"></script>
+       <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="letters.css">
     <link rel="stylesheet" href="counter.css">
@@ -276,32 +276,34 @@
             </div>
 
             <!-- Countdown -->
-            <div class="newCounter">
-              <div>
+           <!-- Countdown -->
+           <div class="newCounter">
+            <div id="countdown">
                 <div class="flip-card" id="days">
-                  <div class="digit">00</div>
+                    <div class="digit">00</div> <!-- Ensure this structure -->
                 </div>
                 <div class="label">Days</div>
-              </div>
-              <div>
+            </div>
+            <div>
                 <div class="flip-card" id="hours">
-                  <div class="digit">00</div>
+                    <div class="digit">00</div> <!-- Ensure this structure -->
                 </div>
                 <div class="label">Hours</div>
-              </div>
-              <div>
+            </div>
+            <div>
                 <div class="flip-card" id="minutes">
-                  <div class="digit">00</div>
+                    <div class="digit">00</div> <!-- Ensure this structure -->
                 </div>
                 <div class="label">Minutes</div>
-              </div>
-              <div>
+            </div>
+            <div>
                 <div class="flip-card" id="seconds">
-                  <div class="digit">00</div>
+                    <div class="digit">00</div> <!-- Ensure this structure -->
                 </div>
                 <div class="label">Seconds</div>
-              </div>
             </div>
+        </div>
+        
           </div>
 
         </section>
@@ -576,7 +578,7 @@
       };
 
     </script>
-
+ <script src="./asset/script/counterCurrent.js" defer></script>
   </body>
 
   <!--Script Region-->
