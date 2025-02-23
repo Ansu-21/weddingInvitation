@@ -731,16 +731,11 @@ hr{
 .countdown{
   width: 70px;
   height: 70px;
-  perspective: 1000px;
-  text-align: center;
-  position: relative;
-    
+
   border-radius: 10px;
 
-
   color: var(--font-color-dark);
-  background: var(--primary-color-light);
-
+  background: var(--primary-color-light) !important;
   opacity: 0.8;
 
   margin: 0 0 0 0 !important;
