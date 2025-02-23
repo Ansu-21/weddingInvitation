@@ -172,6 +172,7 @@ function saveToCalendar() {
 // setInterval(updateCountdown, 1000);
 
 //CountDown Timer
+let x;
 (function () {
   const second = 1000,
         minute = second * 60,
@@ -211,7 +212,7 @@ function saveToCalendar() {
         }
         //seconds
       }, 0)
-  }());x
+  }());
   //this is for the scroll thing for NavBar
   //undo these commented files, if you want to see Navbar only visible after first scroll 
 //   let lastScrollY = window.scrollY;
