@@ -65,25 +65,42 @@ window.addEventListener('resize', positionFlower);
 
 
 
-// Background Music Playback
+//Background Music Playback
 document.addEventListener("DOMContentLoaded", function () {
   const audio = document.getElementById("bg-music");
-  let wasPlaying = false; // Track if music was playing before tab was hidden
+  const muteButton = document.getElementById("mute-button"); // Get the mute button
+  let wasPlaying = false;
+  let isMuted = false; // Track mute state
 
   const playMusic = () => {
     audio.play().catch(() => console.log("Autoplay blocked. Waiting for user interaction."));
   };
 
-  // Play on first user interaction
   ["click", "touchstart"].forEach(event => document.addEventListener(event, playMusic, { once: true }));
 
-  // Handle tab visibility changes
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
-      wasPlaying = !audio.paused; // Store play state
+      wasPlaying = !audio.paused;
       audio.pause();
-    } else if (wasPlaying) {
+    } else if (wasPlaying && !isMuted) { // Only play if not muted
       audio.play();
+    }
+  });
+
+  // Mute button functionality
+  muteButton.addEventListener('click', () => {
+    isMuted = !isMuted;
+    audio.muted = isMuted; // Directly set the muted property
+
+    if (isMuted) {
+      muteButton.textContent = "Music Off";
+      wasPlaying = false; // Optionally: Stop playing when muted
+      audio.pause(); // Optionally: Stop playing when muted
+    } else {
+      muteButton.textContent = "Music On";
+      if (document.visibilityState === 'visible') { // Only play if tab is visible
+        audio.play().catch(() => console.log("Autoplay blocked or other error.")); // Try to resume, handle potential errors
+      }
     }
   });
 });

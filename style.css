@@ -219,9 +219,14 @@ h1,h2,h3,h4,h5,h6{
   background-clip: padding-box;
   outline: 0;
   transition: var(--bs-offcanvas-transition);
-  height: 70%;
+  height: 75%;
   width: 80% !important;
   margin-top: 10%;
+}
+
+
+.offcanvas-body{
+  padding: 1.5rem !important;
 }
 
 .side-icon {
@@ -245,7 +250,11 @@ h1,h2,h3,h4,h5,h6{
   color: var(--font-color-light) !important;
 }
 
-.sidepanel_icon{
+.side_panel hr{
+  margin: 0.7rem 0 0.7rem 0 !important;
+}
+
+.side_panel_icon{
   width : 30px;
   height: 30px;
 }
