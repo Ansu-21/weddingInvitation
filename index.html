@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="counterNew.css">
     <link rel="stylesheet" href="navBar.css">
     <link rel="stylesheet" href="sideIcon.css">
+    <!-- <link rel="stylesheet" href="loader.css"> -->
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,8 +51,10 @@
     <!-- Loading Screen -->
     <div id="loading-screen"
       style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--primary-color); z-index: 9999; display: flex; justify-content: center; align-items: center;">
-      <p style="color: white; font-size: 2rem;">Loading...</p>
+      <!-- <p style="color: white; font-size: 2rem;">Loading...</p>..++- -->
+      <div class="loader"></div>
     </div>
+    
 
     <!-- Background Music -->
     <audio id="bg-music" loop>
@@ -490,7 +493,9 @@
       <br>
 
       <!-- Side Icon and Drawer -->
-      <div class="side-icon" onclick="toggleDrawer()"></div>
+      <div class="side-icon" onclick="toggleDrawer()">
+        <img src="asset/imgs/settings.gif">
+      </div>
 
       <!-- Drawer -->
       <div class="drawer" id="drawer">
