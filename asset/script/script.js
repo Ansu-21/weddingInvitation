@@ -222,10 +222,6 @@ function saveToCalendar() {
 //   }
 //   lastScrollY = window.scrollY;
 // });
-document.addEventListener("DOMContentLoaded", function() {
-  document.body.style.overflowX = "hidden";
-});
-
 
 
 

@@ -2,15 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Salma + Ajmal</title>
     <link rel="icon" type="image/svg" href="./asset/imgs/icon-heart.svg">
-
     <script src="./asset/script/script.js"></script>
-    <script src="./asset/script/sideIcon.js"></script>
     <script src="./asset/script/counterCurrent.js"></script>
-
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="letters.css">
     <link rel="stylesheet" href="counter.css">
@@ -39,12 +35,12 @@
     <!-- Loading Screen -->
     <div id="loading-screen"
       style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--primary-color); z-index: 9999; display: flex; justify-content: center; align-items: center;">
-      <!-- <p style="color: white; font-size: 2rem;">Loading...</p>..++- -->
+      <p style="color: white; font-size: 2rem;">Loading...</p>..++-
       <div class="loader"></div>
     </div>
 
     <!-- Background Music -->
-    <audio id="bg-music" loop>
+    <audio muted id="bg-music" loop>
       <source src="asset/audio/bgm.mp3" type="audio/mp3">
     </audio>
 
@@ -163,7 +159,7 @@
       <!--Main Hero Section-->
       <section id="hero" class="curved">
         <!-- Background Video -->
-        <video autoplay muted loop playsinline class="background-video">
+        <video autoplay  loop playsinline class="background-video">
           <source src="./asset/videos/bg_video.mp4" type="video/mp4">
         </video>
 
