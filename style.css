@@ -6,6 +6,7 @@
   --secondary-color-light : rgba(255, 245, 218, 0.986);
   --font-color-dark : rgb(68, 4, 31);
   --font-color-light : rgb(255, 246, 250);
+  --z-order-ui: 1000;
   
 }
 
@@ -227,6 +228,7 @@ h1,h2,h3,h4,h5,h6{
   position: fixed;
   right: 3%;
   top: 3%;
+  z-index: var(--z-order-ui);
 }
 
 .side_panel{
