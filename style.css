@@ -182,30 +182,6 @@ h1,h2,h3,h4,h5,h6{
 */
 
 
-/* OLD Nav Bar 
-.navbar-nav img {
-  width: auto; 
-  max-height: 40px;
-}
-.navbar>.container, .navbar>.container-fluid, .navbar>.container-lg, .navbar>.container-md, .navbar>.container-sm, .navbar>.container-xl, .navbar>.container-xxl {
-  background-color: lavenderblush;
-}
-.nav-img {
-  width: 50px; 
-  height: auto;
-}
-.navbar-nav li {
-  display: flex;
-  align-items: center;
-}
-.navbar-nav li {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  justify-content: center;
-}
-*/ 
-
 
 /*Gradient background effect */
 .gradientEffect1 {
@@ -348,6 +324,10 @@ h1,h2,h3,h4,h5,h6{
 }
 
 
+
+
+
+
 /* Card */
 .card{
   border-radius: var(--card-radius) !important;
@@ -365,6 +345,12 @@ h1,h2,h3,h4,h5,h6{
   -webkit-backdrop-filter: blur(10.5px);
 
   position:relative;
+
+  color: var(--font-color-dark) !important;
+}
+.card-title{
+  color: var(--primary-color) !important;
+  font-weight: bold !important;
 }
 .card-body
 {
@@ -419,7 +405,23 @@ hr{
   height: 100%; /* Ensures it takes full height of the column */
 }
 
+.call-number{
+  padding: 0.5rem 0 0.5rem 0 !important;
+  border-radius: var(--card-radius) !important;
+  border: 1px solid var(--primary-color) !important;
+}
 
+.call-number a{
+  margin: 0 !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+  color: var(--font-color-dark);
+}
+
+.call-number h5{
+  margin: 0 !important;
+  padding: 0 !important;
+}
 
 @media only screen and (max-device-width: 480px) {
   .card{
