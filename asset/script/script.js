@@ -75,11 +75,14 @@ document.addEventListener("DOMContentLoaded", function () {
       muteButton.textContent = "Music Off";
       wasPlaying = false;
       audio.pause();
-    } else {
+      trackButtonClick('music_off','Music Off');
+    } 
+    else {
       muteButton.textContent = "Music On";
       if (document.visibilityState === 'visible') {
         audio.play().catch(() => console.log("Autoplay blocked or other error."));
       }
+      trackButtonClick('music_off','Music On');
     }
   });
 });
@@ -95,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });*/
 
 document.addEventListener("DOMContentLoaded", function () {
-  const minLoadingTime = 3000; // Minimum 3 seconds
+  const minLoadingTime = 4000; // Minimum 3 seconds
   const startTime = Date.now();
 
   // Disable scrolling by preventing body movement
