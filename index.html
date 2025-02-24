@@ -111,7 +111,7 @@
               <h6>Let’s chat & make your special event unforgettable!</h6>
   
               <div>
-                <a onclick="redirectToGmail()" style="all: unset; background-color: transparent; ">
+                <a onclick="mailToDeveloper()" style="all: unset; background-color: transparent; ">
                   <img class="side_panel_icon" src="./asset/imgs/icon-mail.svg" style="cursor: pointer;">
                 </a>
                 <a style="all: unset; background-color: transparent; " href="#"><img class="side_panel_icon" src="./asset/imgs/icon-web.svg" style="cursor: pointer;"></a>
@@ -131,7 +131,7 @@
         <!--Navbar-->
         <div class="theMainBanner">
           <div class="buttons navBar">
-            <button class="button" data-bs-toggle="modal" data-bs-target="#eventsModal">
+            <button class="button" data-bs-toggle="modal" data-bs-target="#eventsModal"  onclick="trackButtonClick('Navbar Events')">
               <img src="./asset/imgs/icon-events.svg">
               <h6>Events</h6>
 
@@ -139,7 +139,7 @@
 
             <button class="button">
               <img src="./asset/imgs/icon-call.svg">
-              <a href="tel:+919942622247">
+              <a href="tel:+919942622247" onclick="trackButtonClick('Navbar Call Contact')">
                 <h6>Contact</h6>
               </a>
             </button>
@@ -147,13 +147,13 @@
             <!--<a
               href="intent://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com#Intent;package=com.google.android.calendar;scheme=https;end;"target="_blank">-->
             
-              <button class="button" onclick="saveToCalendar()">
+              <button class="button" onclick="saveToCalendar();  trackButtonClick('Navbar Add to Calendar')"">
                 <a href="./asset/script/salma-wedding.ics" download="salma-wedding.ics"></a>
                 <img src="./asset/imgs/icon-calendar.svg">
                 <h6>Save</h6>
               </button>
 
-            <button class="button" data-bs-toggle="modal" data-bs-target="#locationModal">
+            <button class="button" data-bs-toggle="modal" data-bs-target="#locationModal" onclick="trackButtonClick('Navbar Location')">
               <img src="./asset/imgs/icon-location.svg">
               <h6>Location</h6>
             </button>
@@ -355,7 +355,7 @@
                 </div>
               </div>
               <div class="col-7">
-                <a href="https://maps.app.goo.gl/EhKpggvHW4sB6oMG7">
+                <a href="https://maps.app.goo.gl/EhKpggvHW4sB6oMG7" onclick="trackButtonClick('Maps : Map Wedding')">
                   <div id="map-wedding"
                     style="height: 100%; width:100%; object-fit: cover;"></div>
                 </a>
@@ -369,7 +369,7 @@
               <hr style="margin: 10px 0 10px 0 !important;">
               <div class="row g-2">
                 <div class="col-7">
-                  <a href="https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7">
+                  <a href="https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7" onclick="trackButtonClick('Maps : Map Nikkah')">
                     <div id="map-nikkah"
                       style="height: 100%; width:100%; object-fit: cover;"></div>
                   </a>
@@ -425,7 +425,7 @@
                 </div>
               </div>
               <div class="col-7">
-                <a href="https://maps.app.goo.gl/G27e15cDi4NNiQ4x5">
+                <a href="https://maps.app.goo.gl/G27e15cDi4NNiQ4x5" onclick="trackButtonClick('Maps : Map Reception')">
                   <div id="map-reception"
                     style="height: 100%; width:100%; object-fit: cover;"></div>
                 </a>
@@ -448,13 +448,13 @@
             <h4 class="card-title uppercase-text">Contact</h4>
             <hr>
             <div class="call-number" style="margin-bottom: 0.5rem;">
-              <a href="tel:+919942622247">
+              <a href="tel:+919942622247" onclick="trackButtonClick('Call Contact 1')">
                 <h4>Mr. Abdul Majeed</h4>
                 <h5>+91 99426 22247</h5>
               </a>
             </div>
             <div class="call-number">
-              <a href="tel:+918610564525">
+              <a href="tel:+918610564525" onclick="trackButtonClick('Call Contact 2')">
                 <h4>Mrs. Sajitha</h4>
                 <h5>+91 86105 64525</h5>
               </a>
@@ -477,7 +477,7 @@
             <h6>We craft wedding websites, invitations, cards, and beyond, designed just for you! Let’s chat & make your special event unforgettable!</h6>
             <hr>
             <div>
-              <a onclick="redirectToGmail()" style="all: unset; background-color: transparent; ">
+              <a onclick="mailToDeveloper()" style="all: unset; background-color: transparent; ">
                 <img class="side_panel_icon" src="./asset/imgs/icon-mail-dark.svg" style="cursor: pointer;">
               </a>
               <a style="all: unset; background-color: transparent; " href="#"><img class="side_panel_icon" src="./asset/imgs/icon-web-dark.svg" style="cursor: pointer;"></a>
@@ -493,67 +493,68 @@
     </div>
 
     <script>
-      function redirectToGmail() {
-    window.location.href = "mailto:ansarh.21@gmail.com?subject=We%20would%20like%20to%20inquire%20about";
-  }
-      function openModal(id) {
-            document.getElementById(id).style.display = "flex";
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).style.display = "none";
-        }
-
-        // Close modals when clicking outside modals content
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modals')) {
-                event.target.style.display = "none";
-            }
-        };
-        //for location redirect and open in googleMap
-        function showLocation(event) {
-
-          let locationLinks = {
-              wedding: "https://maps.app.goo.gl/EhKpggvHW4sB6oMG7",
-              nikkah: "https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7",
-              reception: "https://maps.app.goo.gl/G27e15cDi4NNiQ4x5"
-          };
-
-          if (locationLinks[event]) {
-              window.location.href = locationLinks[event]; // Redirect to Google Maps (App on mobile, Web on desktop)
-          }
-
-        }
-      document.addEventListener("DOMContentLoaded", function () {
-          // Ensure all modals are hidden on page load
-          document.querySelectorAll('.modals').forEach(modal => {
-              modal.style.display = "none";
-          });
-      });
-
-      function openModal(id) {
-          // Close any open modal first
-          document.querySelectorAll('.modals').forEach(modal => {
-              modal.style.display = "none";
-          });
-
-          // Open the selected modal
-          active_modal = document.getElementById(id)
-          active_modal.style.display = "flex";
-          active_modal.classList.add("animate__animated", "animate__bounce"); // Add classes when opening
+      // Track button clicks (assuming this function is defined elsewhere)
+      function trackButtonClick(action, id = "") {
+        console.log(`${action} ${id}`); // Replace with actual tracking logic
       }
-
+    
+      // Redirect to Gmail
+      function mailToDeveloper() {
+        trackButtonClick("Contact Development Team");
+        window.location.href = "mailto:designs.of.suhail@gmail.com?subject=We%20would%20like%20to%20inquire%20about";
+      }
+    
+      // Open a modal by ID
+    function openModal(id) {
+        trackButtonClick("Open Modal", id);
+    
+        // Close any open modals first
+        document.querySelectorAll(".modals").forEach((modal) => {
+          modal.style.display = "none";
+        });
+    
+        // Open the selected modal
+        const activeModal = document.getElementById(id);
+        if (activeModal) {
+          activeModal.style.display = "flex";
+        }
+      }
+    
+      // Close a modal by ID
       function closeModal(id) {
-          document.getElementById(id).style.display = "none";
+        trackButtonClick("Close Modal", id);
+        const modal = document.getElementById(id);
+        if (modal) {
+          modal.style.display = "none";
+        }
       }
-
-      // Close modals when clicking outside modal content
+    
+      // Close modals when clicking outside the modal content
       window.onclick = function (event) {
-          if (event.target.classList.contains('modals')) {
-              event.target.style.display = "none";
-          }
+        if (event.target.classList.contains("modals")) {
+          event.target.style.display = "none";
+          trackButtonClick("Close Modal from Out", event.target.id);
+        }
       };
 
+      function showLocation(event) {
+        const locationLinks = {
+          wedding: "https://maps.app.goo.gl/EhKpggvHW4sB6oMG7",
+          nikkah: "https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7",
+          reception: "https://maps.app.goo.gl/G27e15cDi4NNiQ4x5",
+        };
+    
+        if (locationLinks[event]) {
+          window.location.href = locationLinks[event]; 
+        }
+      }
+    
+
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".modals").forEach((modal) => {
+          modal.style.display = "none";
+        });
+      });
     </script>
   </body>
 
