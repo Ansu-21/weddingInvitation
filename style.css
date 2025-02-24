@@ -7,7 +7,9 @@
   --font-color-dark : rgb(68, 4, 31);
   --font-color-light : rgb(255, 246, 250);
   --z-order-ui: 1000;
-  
+  --z-order-navbar: 1025;
+  --z-order-sidepanel: 1050;
+
 }
 
 /* Fonts */
@@ -76,7 +78,7 @@ h1,h2,h3,h4,h5,h6{
 
 	justify-content: space-evenly;
 	align-items: center;
-  z-index: 10000 !important;
+  z-index: var(--z-order-navbar) !important;
 
   position: fixed;
 	bottom: 0;
@@ -201,7 +203,7 @@ h1,h2,h3,h4,h5,h6{
 .offcanvas {
   position: fixed;
   bottom: 0;
-  z-index: var(--bs-offcanvas-zindex);
+  z-index: var(--z-order-sidepanel);
 
   display: flex;
   flex-direction: column;
@@ -237,7 +239,7 @@ h1,h2,h3,h4,h5,h6{
 .side_panel{
   border-radius: var(--card-radius) 0 0 var(--card-radius)   !important;
   border: 0.1px solid var(--primary-color-light) !important;
-  z-index: 10000 !important;
+  z-index: var(--z-order-sidepanel) !important;
 
   background:  rgba(124, 9, 57, 0.562) !important;
 
@@ -259,7 +261,6 @@ h1,h2,h3,h4,h5,h6{
 
 #mute-button{
   position: relative;
-  z-index: 1050;
   width: 100%;
   background-color: var(--secondary-color);
   color:var(--font-color-dark);
@@ -286,6 +287,7 @@ h1,h2,h3,h4,h5,h6{
   text-transform: uppercase;
   letter-spacing: 0.1rem;
 }
+
 
 
 
@@ -663,7 +665,7 @@ hr{
 .modal-content {
   /*width: 90% !important;*/
   padding: 20px !important;
-  z-index: 1050 !important;
+  z-index: var(--z-order-ui) !important;
 
   border: 0.1px solid var(--primary-color-light) !important;
   border-radius: var(--card-radius) !important;
