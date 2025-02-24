@@ -12,6 +12,10 @@
 
 }
 
+html {
+  scroll-behavior: smooth; 
+}
+
 /* Fonts */
 .sacramento-regular {
     font-family: "Sacramento", serif;

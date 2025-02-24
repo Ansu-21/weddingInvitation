@@ -193,9 +193,9 @@
               </button>
             </div>
             <div class="modal-body d-grid gap-2">
-              <button type="button" class="btn modal-button" onclick="weddingSectionScroll()">Wedding</button>
-              <button type="button" class="btn modal-button" onclick="nikkahSectionScroll()">Nikkah</button>
-              <button type="button" class="btn modal-button" onclick="receptionSectionScroll()">Reception</button>
+              <button type="button" class="btn modal-button" onclick="sectionScrollTo('wedding')">Wedding</button>
+              <button type="button" class="btn modal-button" onclick="sectionScrollTo('nikkah')">Nikkah</button>
+              <button type="button" class="btn modal-button" onclick="sectionScrollTo('reception')">Reception</button>
             </div>
           </div>
         </div>
@@ -319,7 +319,7 @@
       <br>
 
       <!--Wedding Day Section-->
-      <div class="d-flex justify-content-center" id="weddingMain">
+      <div class="d-flex justify-content-center" id="about-Wedding">
         <div class="card"
           style="width: 88%; padding-top: 10px;"
           data-aos="fade-up" data-aos-duration="1000">
@@ -369,7 +369,7 @@
                       style="height: 100%; width:100%; object-fit: cover;"></div>
                   </a>
                 </div>
-                <div class="col-5 text-start">
+                <div class="col-5 text-start" style="min-height: 4.5rem;">
                   <div class="location-content">
                     <h6 style="font-size: 0.8rem !important;">01:00 PM</h6>
                     <h4 style="font-size: 0.7rem !important;">Kandram Jumaath Masjid Chaliyam,</h4>
@@ -386,7 +386,7 @@
       <br>
 
       <!--Reception Section-->
-      <div class="d-flex justify-content-center" id="receptionSection">
+      <div class="d-flex justify-content-center" id="about-Reception">
         <div class="card"
           style="width: 88%; padding-top: 10px;"
           data-aos="fade-up" data-aos-duration="1000">
@@ -420,8 +420,7 @@
               </div>
               <div class="col-7">
                 <a href="https://maps.app.goo.gl/G27e15cDi4NNiQ4x5" onclick="trackButtonClick('navbar_maps','Map Reception')">
-                  <div id="map-reception"
-                    style="height: 100%; width:100%; object-fit: cover;"></div>
+                  <div id="map-reception" style="height: 100%; width:100%; object-fit: cover;"></div>
                 </a>
               </div>
             </div>
@@ -488,47 +487,24 @@
     </div>
 
     <script>
-    const nikkahSectionScroll = () => {
-        console.log("Redirecting to Nikkah section");
-        // Close the modal
-        const modal = document.getElementById('eventsModal');
-        if (modal) {
-            const bootstrapModal = bootstrap.Modal.getInstance(modal);
-            if (bootstrapModal) {
-                bootstrapModal.hide();
-            }
+
+    function sectionScrollTo(sectionName){
+      //console.log("Redirecting to ",sectionName," section");
+      // Close the modal
+      const modal = document.getElementById('eventsModal');
+      if (modal)
+      {
+        const bootstrapModal = bootstrap.Modal.getInstance(modal);
+        if (bootstrapModal) {
+            bootstrapModal.hide();
         }
-        window.location.href = "#about-Nikkah"; // Redirects to the Nikkah section
-    };
+      }
 
-    const weddingSectionScroll = () => {
-        console.log("Redirecting to wedding section");
-        // Close the modal
-        const modal = document.getElementById('eventsModal');
-        if (modal) {
-            const bootstrapModal = bootstrap.Modal.getInstance(modal);
-            if (bootstrapModal) {
-                bootstrapModal.hide();
-            }
-        }
-        window.location.href = "#weddingMain"; // Redirects to the main wedding section
-    };
+      var scrollToSectionName = sectionName=='wedding' ? '#about-Wedding' : sectionName=='nikkah' ? '#about-Nikkah' : '#about-Reception';
+      window.location.href = scrollToSectionName;
+    }
 
-    const receptionSectionScroll = () => {
-        console.log("Redirecting to Reception section");
-        // Close the modal
-        const modal = document.getElementById('eventsModal');
-        if (modal) {
-            const bootstrapModal = bootstrap.Modal.getInstance(modal);
-            if (bootstrapModal) {
-                bootstrapModal.hide();
-            }
-        }
-        window.location.href = "#map-wedding"; // Redirects to the main wedding section
-    };
-
-
-      // Open a modal by ID
+    // Open a modal by ID
     function openModal(id) {
         trackButtonClick('open_modal',"Open Modal : "+id);
     
@@ -620,13 +596,7 @@
       tap: false 
     }).setView([coord_wedding_lat + view_adjustment_x, coord_wedding_long + view_adjustment_y], 25);
 
-    var osm_variable = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '',
-      tileSize: 256, // Use the default tile size (256x256)
-      zoomOffset: 0, // No zoom offset
-      detectRetina: true,
-      noWrap: true // Prevents tile repetition at edges
-    });
+    var osm_variable = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '',tileSize: 256, zoomOffset: 0, detectRetina: true, noWrap: true });
 
     osm_variable.addTo(mapVariable);
 
