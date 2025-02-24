@@ -202,9 +202,9 @@
               </button>
             </div>
             <div class="modal-body d-grid gap-2">
-              <button type="button" class="btn modal-button">Wedding</button>
-              <button type="button" class="btn modal-button">Nikkah</button>
-              <button type="button" class="btn modal-button">Reception</button>
+              <button type="button" class="btn modal-button" onclick="weddingSectionScroll()">Wedding</button>
+              <button type="button" class="btn modal-button" onclick="nikkahSectionScroll()">Nikkah</button>
+              <button type="button" class="btn modal-button" onclick="receptionSectionScroll()">Reception</button>
             </div>
           </div>
         </div>
@@ -334,7 +334,7 @@
       <br>
 
       <!--Wedding Day Section-->
-      <div class="d-flex justify-content-center">
+      <div class="d-flex justify-content-center" id="weddingMain">
         <div class="card"
           style="width: 88%; padding-top: 10px;"
           data-aos="fade-up" data-aos-duration="1000">
@@ -343,7 +343,7 @@
           <img src="./asset/imgs/corner-img-3.png" class="corner-img-tl"
             style="width: 13.5rem; --corner-img-x: -70px; --corner-img-y: -55px; --img-angle:-20deg; transform: scaleX(-1);">
 
-          <div class="card-body">
+          <div class="card-body" >
             <h4 class="card-title uppercase-text">Wedding</h4>
             <hr>
             <div class="date-content uppercase-text">
@@ -366,7 +366,7 @@
                   <h6 class="city">Kozhikode, Kerala</h6>
                 </div>
               </div>
-              <div class="col-7">
+              <div class="col-7" id="about-Nikkah">
                 <a href="https://maps.app.goo.gl/EhKpggvHW4sB6oMG7" onclick="trackButtonClick('navbar_maps','Map Wedding')">
                   <div id="map-wedding"
                     style="height: 100%; width:100%; object-fit: cover;"></div>
@@ -376,7 +376,7 @@
             <hr
               style="border-color: transparent; margin: 10px 0 10px 0 !important;">
             <!--The Nikkah-->
-            <div class="card-body internal" id="about-Nikkah">
+            <div class="card-body internal" >
               <h4 class="card-title uppercase-text">Nikkah</h4>
               <hr style="margin: 10px 0 10px 0 !important;">
               <div class="row g-2">
@@ -413,7 +413,7 @@
           <img src="./asset/imgs/corner-img-6.png" class="corner-img-tl"
             style="width: 11rem; --corner-img-x: -50px; --corner-img-y: -15px; transform: rotate(90deg) scaleX(-1) !important;">
 
-          <div class="card-body">
+          <div class="card-body" id="receptionSection">
             <h4 class="card-title uppercase-text">Reception</h4>
             <hr>
             <div class="date-content uppercase-text">
@@ -505,6 +505,50 @@
     </div>
 
     <script>
+    const nikkahSectionScroll = () => {
+    console.log("Redirecting to Nikkah section");
+    // Close the modal
+    const modal = document.getElementById('eventsModal');
+    if (modal) {
+        const bootstrapModal = bootstrap.Modal.getInstance(modal);
+        if (bootstrapModal) {
+            bootstrapModal.hide();
+        }
+    }
+    window.location.href = "#about-Nikkah"; // Redirects to the Nikkah section
+};
+
+const weddingSectionScroll = () => {
+    console.log("Redirecting to wedding section");
+    // Close the modal
+    const modal = document.getElementById('eventsModal');
+    if (modal) {
+        const bootstrapModal = bootstrap.Modal.getInstance(modal);
+        if (bootstrapModal) {
+            bootstrapModal.hide();
+        }
+    }
+    window.location.href = "#weddingMain"; // Redirects to the main wedding section
+};
+
+const receptionSectionScroll = () => {
+    console.log("Redirecting to Reception section");
+    // Close the modal
+    const modal = document.getElementById('eventsModal');
+    if (modal) {
+        const bootstrapModal = bootstrap.Modal.getInstance(modal);
+        if (bootstrapModal) {
+            bootstrapModal.hide();
+        }
+    }
+    window.location.href = "#map-wedding"; // Redirects to the main wedding section
+};
+
+      // Track button clicks (assuming this function is defined elsewhere)
+      function trackButtonClick(action, id = "") {
+        console.log(`${action} ${id}`); // Replace with actual tracking logic
+      }
+    
       // Redirect to Gmail
       function mailToDeveloper() {
         trackButtonClick('mail_developer',"Contact Development Team");
