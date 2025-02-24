@@ -206,10 +206,6 @@
       <section class="curved">
 
         <!-- Background Video -->
-        <!-- <video autoplay  loop playsinline class="background-video">
-          <source src="./asset/videos/bg_video.mp4" type="video/mp4">
-        </video>-->
-
         <div class="background-video">
           <iframe src="https://player.vimeo.com/video/1059489433?h=5694f6d838&badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&controls=0&loop=1"
                   frameborder="0"
@@ -243,7 +239,7 @@
               </div>
             </div>
 
-            <div style="padding-top: 4vh;">
+            <div style="padding-top: 2.5vh;">
               <h2 style=" font-size: clamp(0.8rem,5vw, 2rem);">Getting Hitched in... </h2>
             </div>
 
@@ -347,26 +343,24 @@
             </div>
             <hr>
             <div class="row g-2">
-              <div class="col-5 text-end">
+              <div class="col-5 text-end" style="min-height: 9rem;">
                 <div class="location-content">
                   <h6>11:00 AM</h6>
-                  <h4>Ferry Land</h4>
+                  <h4 style="font-weight: bold;">Ferry Land</h4>
                   <h5>Karuvanthiruthy Paalam</h5>
-                  <h6 class="city">Kozhikode, Kerala</h6>
+                  <h6 class="city" style="margin: 0 !important;">Kozhikode, Kerala</h6>
                 </div>
               </div>
               <div class="col-7" id="about-Nikkah">
                 <a href="https://maps.app.goo.gl/EhKpggvHW4sB6oMG7" onclick="trackButtonClick('navbar_maps','Map Wedding')">
-                  <div id="map-wedding"
-                    style="height: 100%; width:100%; object-fit: cover;"></div>
+                  <div id="map-wedding" style="height: 100%; width:100%; object-fit: cover;"></div>
                 </a>
               </div>
             </div>
-            <hr
-              style="border-color: transparent; margin: 10px 0 10px 0 !important;">
+            <hr style="border-color: transparent; margin: 10px 0 10px 0 !important;">
             <!--The Nikkah-->
             <div class="card-body internal" >
-              <h4 class="card-title uppercase-text">Nikkah</h4>
+              <h5 class="card-title uppercase-text">Nikkah</h5>
               <hr style="margin: 10px 0 10px 0 !important;">
               <div class="row g-2">
                 <div class="col-7">
@@ -377,11 +371,10 @@
                 </div>
                 <div class="col-5 text-start">
                   <div class="location-content">
-                    <h6>01:00 PM</h6>
-                    <h4 style="font-size: 1rem !important;">Kandram Juma-ath
-                      Masjid Chaliyam,</h4>
-                    <h5>Ferry Land</h5>
-                    <h6 class="city">Kozhikode, Kerala</h6>
+                    <h6 style="font-size: 0.8rem !important;">01:00 PM</h6>
+                    <h4 style="font-size: 0.7rem !important;">Kandram Jumaath Masjid Chaliyam,</h4>
+                    <h5 style="font-size: 0.65rem !important;">Ferry Land</h5>
+                    <h6 style="font-size: 0.6rem !important; margin: 0 !important;">Kozhikode, Kerala</h6>
                   </div>
                 </div>
               </div>
@@ -417,12 +410,12 @@
             </div>
             <hr>
             <div class="row g-2">
-              <div class="col-5 text-end">
+              <div class="col-5 text-end"  style="min-height: 9rem;">
                 <div class="location-content">
                   <h6>11:00 AM</h6>
-                  <h4>Sri Prakash Mahal</h4>
+                  <h4 style="font-weight: bold;">Sri Prakash Mahal</h4>
                   <h5>Ariyamangalam</h5>
-                  <h6 class="city">Trichy, Tamil Nadu</h6>
+                  <h6 class="city" style="margin: 0 !important;">Trichy, Tamil Nadu</h6>
                 </div>
               </div>
               <div class="col-7">
@@ -615,9 +608,9 @@
   <!-- Maps Integration -->
   <script>
     // Wedding Map
-    createMarker('map-wedding', 11.1617, 75.8168, "The Wedding Stage<br> is here!");
-    createMarker('map-nikkah', 11.154964, 75.812898, "The Nikkah<br>will be here!", 0.00035);
-    createMarker('map-reception', 10.805309, 78.730777, "The Reception<br>will be here!", 0.0004);
+    createMarker('map-wedding', 11.1617, 75.8168, "Wedding Venue");
+    createMarker('map-nikkah', 11.154964, 75.812898, "Nikkah Spot", 0.00035);
+    createMarker('map-reception', 10.805309, 78.730777, "Reception Hall", 0.0004);
 
     function createMarker(map_class, coord_wedding_lat, coord_wedding_long, popup_text, view_adjustment_x=0.0, view_adjustment_y=0.0){
       var mapVariable = L.map(map_class, {
@@ -656,7 +649,7 @@
 
     // Create the marker with the custom icon
     var marker_variable = L.marker([coord_wedding_lat, coord_wedding_long], { icon: customIcon }).addTo(mapVariable);
-    marker_variable.bindPopup("<center><b>" + popup_text + "</b></center>", {closeButton: false }).openPopup();
+    marker_variable.bindPopup("<center style=\"font-size: 0.65rem\"><b>" + popup_text + "</b></center>", {closeButton: false }).openPopup();
     disable_map_interactions(mapVariable);
     }
 

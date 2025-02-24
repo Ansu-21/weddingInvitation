@@ -3,7 +3,7 @@
   --primary-color : #7c0939d2;
   --primary-color-light : #ffdae9f6;
   --secondary-color : #f7b911d2;
-  --secondary-color-light : rgba(255, 245, 218, 0.986);
+  --secondary-color-light : #fff5dafb;
   --font-color-dark : rgb(68, 4, 31);
   --font-color-light : rgb(255, 246, 250);
   --z-order-ui: 1000;
@@ -421,7 +421,7 @@ hr{
     font-size: 0.8rem !important;
   }
   .location-content .city{
-    font-size: 0.6rem !important;
+    font-size: 0.7rem !important;
   }
 
   .curved {
@@ -564,6 +564,7 @@ hr{
 #map-wedding, #map-nikkah, #map-reception{
   border-radius: 10px; 
   overflow: hidden; 
+  border: 1px solid var(--primary-color) !important;
   /* min-height: 200px;*/ 
 }
 .leaflet-popup-content {
