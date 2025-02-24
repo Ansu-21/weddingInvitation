@@ -143,7 +143,7 @@
         <!--Navbar-->
         <div class="theMainBanner">
           <div class="buttons navBar">
-            <button class="button" data-bs-toggle="modal" data-bs-target="#eventsModal"  onclick="trackButtonClick('Navbar Events')">
+            <button class="button" data-bs-toggle="modal" data-bs-target="#eventsModal"  onclick="trackButtonClick('navbar_events','Navbar Events')">
               <img src="./asset/imgs/icon-events.svg">
               <h6>Events</h6>
 
@@ -151,7 +151,7 @@
 
             <button class="button">
               <img src="./asset/imgs/icon-call.svg">
-              <a href="tel:+919942622247" onclick="trackButtonClick('Navbar Call Contact')">
+              <a href="tel:+919942622247" onclick="trackButtonClick('navbar_call','Navbar Call Contact')">
                 <h6>Contact</h6>
               </a>
             </button>
@@ -159,13 +159,13 @@
             <!--<a
               href="intent://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com#Intent;package=com.google.android.calendar;scheme=https;end;"target="_blank">-->
             
-              <button class="button" onclick="saveToCalendar();  trackButtonClick('Navbar Add to Calendar')"">
+              <button class="button" onclick="saveToCalendar();  trackButtonClick('navbar_calendar','Navbar Add to Calendar')"">
                 <a href="./asset/script/salma-wedding.ics" download="salma-wedding.ics"></a>
                 <img src="./asset/imgs/icon-calendar.svg">
                 <h6>Save</h6>
               </button>
 
-            <button class="button" data-bs-toggle="modal" data-bs-target="#locationModal" onclick="trackButtonClick('Navbar Location')">
+            <button class="button" data-bs-toggle="modal" data-bs-target="#locationModal" onclick="trackButtonClick('navbar_location','Navbar Location')">
               <img src="./asset/imgs/icon-location.svg">
               <h6>Location</h6>
             </button>
@@ -367,7 +367,7 @@
                 </div>
               </div>
               <div class="col-7">
-                <a href="https://maps.app.goo.gl/EhKpggvHW4sB6oMG7" onclick="trackButtonClick('Maps : Map Wedding')">
+                <a href="https://maps.app.goo.gl/EhKpggvHW4sB6oMG7" onclick="trackButtonClick('navbar_maps','Map Wedding')">
                   <div id="map-wedding"
                     style="height: 100%; width:100%; object-fit: cover;"></div>
                 </a>
@@ -381,7 +381,7 @@
               <hr style="margin: 10px 0 10px 0 !important;">
               <div class="row g-2">
                 <div class="col-7">
-                  <a href="https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7" onclick="trackButtonClick('Maps : Map Nikkah')">
+                  <a href="https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7" onclick="trackButtonClick('navbar_maps','Map Nikkah')">
                     <div id="map-nikkah"
                       style="height: 100%; width:100%; object-fit: cover;"></div>
                   </a>
@@ -437,7 +437,7 @@
                 </div>
               </div>
               <div class="col-7">
-                <a href="https://maps.app.goo.gl/G27e15cDi4NNiQ4x5" onclick="trackButtonClick('Maps : Map Reception')">
+                <a href="https://maps.app.goo.gl/G27e15cDi4NNiQ4x5" onclick="trackButtonClick('navbar_maps','Map Reception')">
                   <div id="map-reception"
                     style="height: 100%; width:100%; object-fit: cover;"></div>
                 </a>
@@ -460,13 +460,13 @@
             <h4 class="card-title uppercase-text">Contact</h4>
             <hr>
             <div class="call-number" style="margin-bottom: 0.5rem;">
-              <a href="tel:+919942622247" onclick="trackButtonClick('Call Contact 1')">
+              <a href="tel:+919942622247" onclick="trackButtonClick('call_contact','Call Contact 1')">
                 <h4>Mr. Abdul Majeed</h4>
                 <h5>+91 99426 22247</h5>
               </a>
             </div>
             <div class="call-number">
-              <a href="tel:+918610564525" onclick="trackButtonClick('Call Contact 2')">
+              <a href="tel:+918610564525" onclick="trackButtonClick('call_contact','Call Contact 2')">
                 <h4>Mrs. Sajitha</h4>
                 <h5>+91 86105 64525</h5>
               </a>
@@ -505,20 +505,15 @@
     </div>
 
     <script>
-      // Track button clicks (assuming this function is defined elsewhere)
-      function trackButtonClick(action, id = "") {
-        console.log(`${action} ${id}`); // Replace with actual tracking logic
-      }
-    
       // Redirect to Gmail
       function mailToDeveloper() {
-        trackButtonClick("Contact Development Team");
+        trackButtonClick('mail_developer',"Contact Development Team");
         window.location.href = "mailto:designs.of.suhail@gmail.com?subject=We%20would%20like%20to%20inquire%20about";
       }
     
       // Open a modal by ID
     function openModal(id) {
-        trackButtonClick("Open Modal", id);
+        trackButtonClick('open_modal',"Open Modal : "+id);
     
         // Close any open modals first
         document.querySelectorAll(".modals").forEach((modal) => {
@@ -534,7 +529,7 @@
     
       // Close a modal by ID
       function closeModal(id) {
-        trackButtonClick("Close Modal", id);
+        trackButtonClick('close_modal', "Close Modal : "+id);
         const modal = document.getElementById(id);
         if (modal) {
           modal.style.display = "none";
@@ -545,7 +540,7 @@
       window.onclick = function (event) {
         if (event.target.classList.contains("modals")) {
           event.target.style.display = "none";
-          trackButtonClick("Close Modal from Out", event.target.id);
+          trackButtonClick('close_modal', "Close Modal from Out");
         }
       };
 
@@ -653,10 +648,10 @@
 
     gtag('config', 'G-3LE0G71HLN');
 
-    function trackButtonClick(eventName, eventLabel) {
+    function trackButtonClick(eventLabel, eventName) {
 
 
-        gtag('event', 'click', { 'event_category': 'Buttons', 'event_label': eventName, 'value': 1 });
+        gtag('event', 'click_'+eventLabel, { 'event_category': 'Buttons', 'event_label': eventName, 'value': 1 });
     }
   </script>
 
