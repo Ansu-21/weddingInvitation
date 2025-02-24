@@ -130,7 +130,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 //auto open script
-/*
 function saveToCalendar() {
   const googleCalendarLink = "https://www.google.com/calendar/render?action=TEMPLATE&text=Salma's+Wedding&details=Join%20us%20for%20Salma's%20wedding!&dates=20250820T000000Z/20250820T235900Z&location=https://www.salmawedding.com";
   const googleCalendarIntent = "intent://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com#Intent;package=com.google.android.calendar;scheme=https;end;";
@@ -155,7 +154,12 @@ function saveToCalendar() {
       // Default to downloading the ICS file
       window.location.href = icsFileLink;
   }
-}*/
+}
+
+function call_main_contact() {
+  trackButtonClick('navbar_call','Navbar Call Contact')
+  window.location.href = "tel:+919942622247";
+}
 
 
 

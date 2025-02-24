@@ -136,29 +136,27 @@
         <!--Navbar-->
         <div class="theMainBanner">
           <div class="buttons navBar">
-            <button class="button" data-bs-toggle="modal" data-bs-target="#eventsModal"  onclick="trackButtonClick('navbar_events','Navbar Events')">
+            <button class="button" data-bs-toggle="modal" data-bs-target="#eventsModal"  onclick="trackButtonClick('navbar_events','Navbar Events');">
               <img src="./asset/imgs/icon-events.svg">
               <h6>Events</h6>
 
             </button>
 
-            <button class="button">
+            <button class="button" onclick="call_main_contact();">
               <img src="./asset/imgs/icon-call.svg">
-              <a href="tel:+919942622247" onclick="trackButtonClick('navbar_call','Navbar Call Contact')">
-                <h6>Contact</h6>
-              </a>
+              <h6>Contact</h6>
             </button>
 
             <!--<a
               href="intent://www.google.com/calendar/render?action=TEMPLATE&text=Salma's%20Wedding&dates=20250820T000000Z/20250820T235900Z&details=Join%20us%20for%20Salma's%20wedding!&location=https://www.salmawedding.com#Intent;package=com.google.android.calendar;scheme=https;end;"target="_blank">-->
             
-              <button class="button" onclick="saveToCalendar();  trackButtonClick('navbar_calendar','Navbar Add to Calendar')"">
+              <button class="button" onclick="saveToCalendar();  trackButtonClick('navbar_calendar','Navbar Add to Calendar');">
                 <a href="./asset/script/salma-wedding.ics" download="salma-wedding.ics"></a>
                 <img src="./asset/imgs/icon-calendar.svg">
                 <h6>Save</h6>
               </button>
 
-            <button class="button" data-bs-toggle="modal" data-bs-target="#locationModal" onclick="trackButtonClick('navbar_location','Navbar Location')">
+            <button class="button" data-bs-toggle="modal" data-bs-target="#locationModal" onclick="trackButtonClick('navbar_location','Navbar Location');">
               <img src="./asset/imgs/icon-location.svg">
               <h6>Location</h6>
             </button>
