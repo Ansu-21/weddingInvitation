@@ -159,9 +159,6 @@ function saveToCalendar() {
 
 
 
-
-
-
 // Navbar Call
 function call_main_contact() {
   trackButtonClick('navbar_call','Navbar Call Contact')
@@ -169,6 +166,12 @@ function call_main_contact() {
 }
 
 
+
+// Mail to Developer
+function mailToDeveloper() {
+  trackButtonClick('mail_developer',"Contact Development Team");
+  window.location.href = "mailto:designs.of.suhail@gmail.com?subject=Looking%20for%20Custom%20Wedding%20Invitations%20%26%20Website%20%E2%80%93%20Let%E2%80%99s%20Chat!&body=Hi%20there%2C%0A%0AI%20hope%20this%20message%20finds%20you%20well!%20My%20name%20is%20%5BYOUR_NAME%5D%2C%20and%20I%E2%80%99m%20currently%20planning%20our%20wedding.%20We%E2%80%99re%20looking%20for%20a%20custom%20wedding%20website%2C%20invitations%2C%20and%20cards%20that%20truly%20reflect%20our%20unique%20style%20and%20vision%20for%20our%20special%20day.%20Our%20event%20is%20scheduled%20for%20%5BEVENT_DATE%5D%2C%20and%20after%20seeing%20your%20work%2C%20we%E2%80%99re%20excited%20to%20explore%20how%20you%20can%20help%20make%20our%20celebration%20even%20more%20memorable.%0A%0ACould%20we%20schedule%20a%20time%20to%20chat%20about%20the%20options%20and%20details%3F%20We%E2%80%99d%20love%20to%20get%20started%20as%20soon%20as%20possible!%0A%0ALooking%20forward%20to%20hearing%20from%20you!%0A%0AWarm%20regards%2C%0A%5BYOUR_NAME%5D";
+}
 
 
 
