@@ -192,21 +192,3 @@ let x;
     }
   }, 1000); // Update every second
 }());
-
-
-  //this is for the scroll thing for NavBar
-  //undo these commented files, if you want to see Navbar only visible after first scroll 
-//   let lastScrollY = window.scrollY;
-// const navBar = document.querySelector(".stickNavBar");
-
-// window.addEventListener("scroll", () => {
-//   if (window.scrollY > lastScrollY) {
-//     navBar.classList.add("hidden"); // Hide on scroll down
-//   } else {
-//     navBar.classList.remove("hidden"); // Show on scroll up
-//   }
-//   lastScrollY = window.scrollY;
-// });
-
-
-
