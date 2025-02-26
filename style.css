@@ -10,7 +10,7 @@
   --z-order-navbar: 1025;
   --z-order-sidepanel: 1050;
 
-  --width-desktop : 35vw;
+  --width-desktop : 100%;
 }
 
 
@@ -58,7 +58,7 @@ h1,h2,h3,h4,h5,h6{
 #main-content{
   padding: 0 !important;
   margin: auto !important;
-  max-width: var(--width-desktop) !important;
+  /*max-width: var(--width-desktop) !important;*/
 
   justify-content: center !important;
   align-items: center !important;
@@ -198,10 +198,12 @@ h1,h2,h3,h4,h5,h6{
 
   color: lavenderblush;
 
-  min-height: 100vh;
+  min-height: 50vh;
 
   /* background: #3d071d;*/
   background-size: cover; 
+
+  padding: 3rem 0 3rem 0;
 }
 /* Video Background */
 .background-video {
@@ -223,6 +225,10 @@ h1,h2,h3,h4,h5,h6{
   z-index: -1;
 }
 
+.hero-sub-text{
+  font-size: 1.5rem;
+}
+
 /* Couple Title Design */
 .coupleData {
   position: relative; 
@@ -234,7 +240,12 @@ h1,h2,h3,h4,h5,h6{
   font-size: 6rem;
   text-align: center;
   padding: 3rem 0 3rem 0;
-  margin: 5rem 0 5rem 0;
+  margin: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
 }
 /* Couple Text */ 
 .couple p{
@@ -264,7 +275,6 @@ h1,h2,h3,h4,h5,h6{
   -webkit-text-fill-color: transparent;
 
   animation: textclip 2s linear infinite;
-  display: inline-block;
 }
 @keyframes textclip {
   to {
@@ -292,15 +302,13 @@ h1,h2,h3,h4,h5,h6{
   height: auto;
   will-change: transform;
 }
-
 .flower-1 {
   animation: spin 30s linear infinite;
-  max-width: 100vw;
+  max-width: 50vw;
 }
-
 .flower-2 {
   animation: spin-slow 60s linear infinite;
-  max-width: 120vw; 
+  max-width: 65vw; 
   opacity: 0.8; 
 }
 @keyframes spin {
@@ -325,6 +333,7 @@ h1,h2,h3,h4,h5,h6{
 /* Bismillah Image */
 .arabic{
   mix-blend-mode: screen;
+  width: 10rem;
 }
 
 
@@ -333,7 +342,7 @@ h1,h2,h3,h4,h5,h6{
   display: flex;
   gap: 10px;
   text-align: center;
-  padding-bottom: 10vh;
+  padding-bottom: 2vh;
   text-align: center;
   justify-content: center;
   align-items: center;
@@ -521,6 +530,10 @@ h1,h2,h3,h4,h5,h6{
   border-radius: var(--card-radius) !important;
   border: 1px solid var(--secondary-color) !important;
 
+  width: 35%;
+  padding-top: 30px;
+  padding-bottom: 30px;
+
   background-color: rgba(255, 255, 255, 0.118) !important;
 
   margin-top: 5rem;
@@ -679,10 +692,33 @@ hr{
     width: 100% !important;
   }
   .curved{
+    min-height: 100vh;
     width: 101vw;
+    padding: 0;
   }
   .card{
-    width: 350px;
+    width: 88%;
+  }
+
+  .arabic{
+    width: 35vw;
+  }
+  .hero-sub-text{
+    font-size: clamp(0.8rem,5vw, 2rem);
+  }
+  .couple{
+    display: inline-block;
+    margin: 5rem 0 5rem 0;
+  }
+
+  .flower-1 {
+    max-width: 100vw;
+  }
+  .flower-2 {
+    max-width: 120vw; 
+  }
+  .newCounter{
+    padding-bottom: 10vh;
   }
 
   /*Font Resizing for Mobile*/
