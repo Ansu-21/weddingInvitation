@@ -178,6 +178,9 @@ h1,h2,h3,h4,h5,h6{
   height: 100vh;
   z-index: -1; 
 }
+.addon-bg{
+  left: 90%;
+}
 .parallax-layer {
   position: absolute;
   will-change: transform;
@@ -241,13 +244,14 @@ h1,h2,h3,h4,h5,h6{
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 3rem;
+  gap: 1.5rem;
 }
 /* Couple Text */ 
 .couple p{
   margin: 0;
   padding: 0;
   line-height: 0.9; 
+  text-shadow: 2px 2px 6px #ffdefb98; /* Example shadow */
 }
 .animate-with-gradient-fill
 {
@@ -255,9 +259,9 @@ h1,h2,h3,h4,h5,h6{
     -225deg,
     #fffce4 0%,
     #e6d1fd 10%,
-    #ff1361 25%,
-    #f7b911 50%,
-    #ff1361 75%,
+    #ffd1e0 25%,
+    #ffd27e 50%,
+    #ffd1e0 75%,
     #ffe1f3 90%,
     #fffce4 100%
   );
@@ -692,7 +696,11 @@ hr{
     width: 100% !important;
   }
   .offcanvas{
-    width: 80% !important;
+    width: 30% !important;
+  }
+
+  .addon-bg{
+    display: none;
   }
 
   /* Video Background */

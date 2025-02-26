@@ -5,7 +5,7 @@ function scrollToSection(id) {
 
 
 //PARALLAX EFFECT
-document.addEventListener('scroll', function () {
+function applyParallaxEffect() {
   const parallaxLayers = document.querySelectorAll('.parallax-layer');
 
   parallaxLayers.forEach((layer) => {
@@ -16,7 +16,8 @@ document.addEventListener('scroll', function () {
 
       layer.style.transform = `translateY(${yPos}px) scale(${Math.abs(scale)})`;
   });
-});
+}
+document.addEventListener('scroll', applyParallaxEffect);
 
 
 //Flower Positioning
@@ -100,6 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       setTimeout(() => {
           document.getElementById("loading-screen").style.opacity = "0"; // Fade out effect
+          applyParallaxEffect();
           setTimeout(() => {
               document.getElementById("loading-screen").style.display = "none";
 
@@ -120,6 +122,9 @@ const eventDate = {
   nikkah: "2025-04-17T09:30:00Z",
   reception: "2025-05-10T07:30:00Z",
 }
+
+
+//https://www.google.com/calendar/render?action=TEMPLATE&text=Salma's+Wedding&details=Join%20us%20for%20Salma's%20wedding!&dates=20250820T000000Z/20250820T235900Z&location=https://www.salmawedding.com"
 
 const googleCalendarLinks = {
   wedding: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Salma+weds+Ajmal+-+Wedding+Day&details=Join+us+for+the+Wedding+of+Salma+%26+Ajmal%21&location=Ferry+Land%2C+Karuvanthiruthy+Paalam%2C+Karuvanthiruthy%2C+Kozhikode%2C+Kerala+-+673+301+%28http%3A%2F%2Fgoogleusercontent.com%2Fmaps.google.com%2F0%29&dates=20250417T053000Z%2F20250417T093000Z&ctz=UTC&reminders=1",
