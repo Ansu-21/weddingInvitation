@@ -187,7 +187,7 @@
         <div class="modal-dialog  modal-dialog-centered modal_center" data-bs-dismiss="modal">
           <div class="modal-content">
             <div class="modal-header">
-              <h1 class="modal-title fs-5 " id="exampleModalLabel">Location</h1>
+              <h1 class="modal-title fs-5 uppercase-text" id="exampleModalLabel">Location</h1>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                 <!--<img src="./asset/imgs/icon-close.svg" class="close-img" alt="&times">-->
               </button>
@@ -205,7 +205,8 @@
         <div class="modal-dialog  modal-dialog-centered modal_center" data-bs-dismiss="modal">
           <div class="modal-content">
             <div class="modal-header">
-              <h1 class="modal-title fs-5" id="exampleModalLabel">Events</h1>
+              <h1 class="modal-title fs-5 uppercase-text" id="exampleModalLabel" style="font-weight: bold;
+">Events</h1>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                 <!--<img src="./asset/imgs/icon-close.svg" class="close-img" alt="&times">-->
               </button>
@@ -351,7 +352,7 @@
           <div class="card-body" >
             <h4 class="card-title uppercase-text adjust-margin-top">Wedding</h4>
             <hr>
-            <div class="date-content uppercase-text" onclick="gotoMap('wedding')">
+            <div class="date-content uppercase-text" onclick="addToCalen('wedding')">
               <div class="date-container">
                 <div class="date-month">April</div>
                 <div class="date-day">
@@ -372,7 +373,7 @@
                 </div>
               </div>
               <div class="col-7" id="about-Nikkah">
-                <a href="https://maps.app.goo.gl/EhKpggvHW4sB6oMG7" onclick="trackButtonClick('navbar_maps','Map Wedding')">
+                <a onclick="trackButtonClick('navbar_maps','Map Wedding'); showLocation('wedding'); ">
                   <div id="map-wedding" style="height: 100%; width:100%; object-fit: cover;"></div>
                 </a>
               </div>
@@ -384,7 +385,7 @@
               <hr style="margin: 10px 0 10px 0 !important;">
               <div class="row g-2">
                 <div class="col-7">
-                  <a href="https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7" onclick="trackButtonClick('navbar_maps','Map Nikkah')">
+                  <a onclick="trackButtonClick('navbar_maps','Map Nikkah'); showLocation('nikkah'); ">
                     <div id="map-nikkah"
                       style="height: 100%; width:100%; object-fit: cover;"></div>
                   </a>
@@ -417,7 +418,7 @@
           <div class="card-body" >
             <h4 class="card-title uppercase-text adjust-margin-top">Reception</h4>
             <hr>
-            <div class="date-content uppercase-text"  onclick="gotoMap('reception')">
+            <div class="date-content uppercase-text"  onclick="addToCalen('reception')">
               <div class="date-container">
                 <div class="date-month">May</div>
                 <div class="date-day">
@@ -438,7 +439,7 @@
                 </div>
               </div>
               <div class="col-7">
-                <a href="https://maps.app.goo.gl/G27e15cDi4NNiQ4x5" onclick="trackButtonClick('navbar_maps','Map Reception');">
+                <a onclick="trackButtonClick('navbar_maps','Map Reception'); showLocation('reception');">
                   <div id="map-reception" style="height: 100%; width:100%; object-fit: cover;"></div>
                 </a>
               </div>
@@ -553,19 +554,6 @@
           trackButtonClick('close_modal', "Close Modal from Out");
         }
       };
-
-      function showLocation(event) {
-        const locationLinks = {
-          wedding: "https://maps.app.goo.gl/EhKpggvHW4sB6oMG7",
-          nikkah: "https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7",
-          reception: "https://maps.app.goo.gl/G27e15cDi4NNiQ4x5",
-        };
-    
-        if (locationLinks[event]) {
-          window.location.href = locationLinks[event]; 
-        }
-      }
-    
 
       document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll(".modals").forEach((modal) => {

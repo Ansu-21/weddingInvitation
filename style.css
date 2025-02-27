@@ -202,6 +202,7 @@ h1,h2,h3,h4,h5,h6{
   color: lavenderblush;
 
   min-height: 50vh;
+  max-height: 90vh;
 
   /* background: #3d071d;*/
   background-size: cover; 
@@ -211,7 +212,7 @@ h1,h2,h3,h4,h5,h6{
 /* Video Background */
 .background-video {
   position: absolute;
-  top:-100%;
+  top:-110%;
   left: 19%;
   object-fit: cover;
   z-index: -1;
@@ -219,7 +220,7 @@ h1,h2,h3,h4,h5,h6{
 .background-video iframe {
   box-sizing: border-box;
   width:135vh;
-  height: 100vw;
+  height: 120vw;
   transform: rotate(90deg);
   z-index: -1;
 }
@@ -501,6 +502,7 @@ h1,h2,h3,h4,h5,h6{
 
 .modal-header{
   color: var(--font-color-light) !important;
+  letter-spacing: 0.2rem;
 }
 
 .modal-button{
@@ -508,8 +510,11 @@ h1,h2,h3,h4,h5,h6{
   margin: 5px 0 5px 0 !important;
   padding: 8px 0 8px 0 !important;
   border-radius: var(--card-radius) !important;
+  color: var(--font-color-dark) !important;
   background-color: var(--primary-color-light) !important;
   border: 1px solid var(--secondary-color) !important;
+  letter-spacing: 0.1rem;
+  font-weight: bold !important;
 }
 
 .close-img{
@@ -728,6 +733,8 @@ hr{
 
   .curved{
     min-height: 100vh;
+    max-height: none;
+
     width: 101vw;
     padding: 0;
   }

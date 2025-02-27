@@ -123,8 +123,11 @@ const eventDate = {
   reception: "2025-05-10T07:30:00Z",
 }
 
-
-//https://www.google.com/calendar/render?action=TEMPLATE&text=Salma's+Wedding&details=Join%20us%20for%20Salma's%20wedding!&dates=20250820T000000Z/20250820T235900Z&location=https://www.salmawedding.com"
+const locationLinks = {
+  wedding: "https://maps.app.goo.gl/EhKpggvHW4sB6oMG7",
+  nikkah: "https://maps.app.goo.gl/2d5wVLg2mWDtQWGg7",
+  reception: "https://maps.app.goo.gl/G27e15cDi4NNiQ4x5",
+};
 
 const googleCalendarLinks = {
   wedding: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Salma+weds+Ajmal+-+Wedding+Day&details=Join+us+for+the+Wedding+of+Salma+%26+Ajmal%21&location=Ferry+Land%2C+Karuvanthiruthy+Paalam%2C+Karuvanthiruthy%2C+Kozhikode%2C+Kerala+-+673+301+%28http%3A%2F%2Fgoogleusercontent.com%2Fmaps.google.com%2F0%29&dates=20250417T053000Z%2F20250417T093000Z&ctz=UTC&reminders=1",
@@ -134,9 +137,16 @@ const googleCalendarLinks = {
 
 
 
-function gotoMap(event){
+
+function addToCalen(event){
   if (googleCalendarLinks[event]) {
     window.location.href = googleCalendarLinks[event]; 
+  }
+}
+
+function showLocation(event) {
+  if (locationLinks[event]) {
+    window.open(locationLinks[event], '_blank');
   }
 }
 
