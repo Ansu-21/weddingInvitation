@@ -50,7 +50,11 @@
 
     <!-- Loading Screen -->
     <div id="loading-screen">
-      <lottie-player src="./asset/script/loader.json" background="transparent"  speed="1"  style="width: 300px; height: 300px;" loop autoplay></lottie-player>
+      <div id="tap-message"> 
+        <lottie-player id="tap-anim" src="./asset/script/tap.json" background="transparent"  speed="1"  style="width: 300px; height: 300px;" loop autoplay></lottie-player>
+        <h6>Tap to open the invitation</h6>
+      </div>
+      <lottie-player id="loading-animation" src="./asset/script/loader.json" background="transparent"  speed="1"  style="width: 300px; height: 300px;" loop autoplay></lottie-player>
     </div>
 
     <!-- Background Music -->

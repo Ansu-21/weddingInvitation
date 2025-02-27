@@ -81,7 +81,17 @@ h1,h2,h3,h4,h5,h6{
   z-index: 10001;
   transition: opacity 0.5s ease-out; /* Smooth fade out */
 }
-
+#tap-message{
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.5s ease-in;
+}
+#tap-message h6{
+  color: var(--font-color-light) !important;
+  font-weight: bold !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1rem !important;
+}
 
 
 

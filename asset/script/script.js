@@ -87,6 +87,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 //Loading Screen
+/*
 document.addEventListener("DOMContentLoaded", function () {
   const minLoadingTime = 1500; 
   const startTime = Date.now();
@@ -111,7 +112,58 @@ document.addEventListener("DOMContentLoaded", function () {
           }, 500); 
       }, remainingTime);
   };
+});*/
+
+document.addEventListener("DOMContentLoaded", function () {
+  const minLoadingTime = 1500; 
+  const startTime = Date.now();
+
+  // Disable scrolling while loading
+  document.body.style.overflow = "hidden";
+  document.documentElement.style.overflow = "hidden";
+
+  window.onload = function () {
+      const elapsedTime = Date.now() - startTime;
+      const remainingTime = Math.max(0, minLoadingTime - elapsedTime);
+
+      setTimeout(() => {
+          const loadingAnimation = document.getElementById("loading-animation");
+          const tapMessage = document.getElementById("tap-message");
+
+          // Fade out the loading animation
+          loadingAnimation.style.opacity = "0";
+
+          // Ensure the animation disappears before showing the tap message
+          setTimeout(() => {
+              loadingAnimation.style.display = "none"; // Hide after fade out
+              
+              // Show the tap message but keep opacity at 0 first
+              tapMessage.style.display = "block";
+              setTimeout(() => {
+                  tapMessage.style.opacity = "1"; // Fade in
+              }, 50); // A small delay to allow CSS transition to apply
+
+              applyParallaxEffect(); // Run your parallax effect
+          }, 500); // Wait for fade-out duration
+
+          // Handle user tap to remove the loading screen
+          document.getElementById("loading-screen").addEventListener("click", function () {
+              this.style.opacity = "0"; // Fade out effect
+
+              setTimeout(() => {
+                  this.style.display = "none";
+
+                  // Re-enable scrolling
+                  document.body.style.overflow = "auto";
+                  document.documentElement.style.overflow = "auto";
+              }, 500);
+          });
+      }, remainingTime);
+  };
 });
+
+
+
 
 
 
