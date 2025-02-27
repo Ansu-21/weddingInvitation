@@ -792,15 +792,9 @@ hr{
   }
 }
 
-
-
-
-
-
-
-@media (max-width: 480px) {
-  .modal {
-    /*width: 80% !important;
-    max-width: 350px !important;*/
-  }
+@media (min-width: 320px) and (max-width: 768px) {
+  .widthMobilePanel{
+    width: 320px !important;
+    height: fit-content;
+}
 }
