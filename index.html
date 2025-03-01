@@ -123,7 +123,7 @@
       <!-- UI Elements -->
       <div id="ui_elements">
         <!-- Side Panel Icon -->
-        <div class="side-icon" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight"  onclick="trackButtonClick('side_panel','Side Panel')" style="mix-blend-mode: difference;">
+        <div class="side-icon" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight"  onclick="trackButtonClick('side_panel','Side Panel')" style="mix-blend-mode: difference;" >
           <img src="./asset/imgs/icon-setting.webp" class="side_panel_icon" >
         </div>
         
@@ -131,25 +131,29 @@
         <div class="offcanvas offcanvas-end side_panel widthMobilePanel" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
           <div class="side_panel_content">
             <div class="offcanvas-header" style="position: absolute !important; right:3%; top:2%;">
-              <button type="button" class="btn-close text-reset " data-bs-dismiss="offcanvas" aria-label="Close" ></button>
+              <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
             </div>
             <div class="offcanvas-body">
-              <h4 class="uppercase-text">Stars Studio</h4>
+              <h4 class="uppercase-text" style="font-weight: bold; letter-spacing: 0.1rem;">Stars Studio</h4>
               <hr>
-              <h6 class="uppercase-text" style="font-size: x-small;">Website Developed By</h6>
-              <h6 class="uppercase-text" >Suhail & Ansar</h6>
+              <h6 class="uppercase-text" style="font-size: 0.65rem !important; margin:0 !important;">Website Developed By</h6>
+              <h6 class="uppercase-text" style="font-weight: bold; letter-spacing: 0.1rem;">Suhail & Ansar</h6>
               <hr>
-              <h6 class="uppercase-text">Work With Us</h6>
-              <h6>Getting Married? Or maybe Hosting a Special Event? We craft Digital Interactive Invitations, Cards, and beyond, designed just for you!</h6>
-              <h6>Let’s chat & make your special event unforgettable!</h6>
-              <hr>
+              <h6 class="uppercase-text" style="font-weight: bold; letter-spacing: 0.1rem;">Work With Us</h6>
+              <h6 style="font-weight:300; font-style: italic;">Getting Married? Or maybe Hosting a Special Event? We craft Digital Interactive Invitations, Cards, and beyond, designed just for you!</h6>
+              <h6 style="font-style: italic; margin-top: 0.9rem !important;">Let’s chat & make your special event unforgettable!</h6>
+              <button id="contact-button" class="btn btn-primary" onclick="mailToDeveloper()">
+                <img class="side_panel_icon" src="./asset/imgs/icon-mail-dark.svg" style="cursor: pointer;">
+                <div class="contact-text">Contact Us</div>
+              </button>
+
+              <!--
               <div  style="cursor: pointer !important;">
-                <a onclick="mailToDeveloper()" class="mailToDeveloper">
+                <a  class="mailToDeveloper">
                   <img class="side_panel_icon" src="./asset/imgs/icon-mail.svg" style="cursor: pointer;">
                   <h6>Contact Us</h6>
                 </a>
-                <!--<a style="all: unset; background-color: transparent; " href="#"><img class="side_panel_icon" src="./asset/imgs/icon-web.svg" style="cursor: pointer;"></a>-->
-              </div>
+              </div>-->
   
               <hr>
   
@@ -216,8 +220,7 @@
         <div class="modal-dialog  modal-dialog-centered modal_center" data-bs-dismiss="modal">
           <div class="modal-content">
             <div class="modal-header">
-              <h1 class="modal-title fs-5 uppercase-text" id="exampleModalLabel" style="font-weight: bold;
-">Events</h1>
+              <h1 class="modal-title fs-5 uppercase-text" id="exampleModalLabel">Events</h1>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                 <!--<img src="./asset/imgs/icon-close.svg" class="close-img" alt="&times">-->
               </button>
@@ -498,13 +501,10 @@
             <hr>
             <h6>We craft wedding websites, invitations, cards, and beyond, designed just for you! Let’s chat & make your special event unforgettable!</h6>
             <hr style="margin: 22px 0 10px 0 !important;">
-            <div>
-              <a onclick="mailToDeveloper()" class="mailToDeveloper">
-                <img class="side_panel_icon" src="./asset/imgs/icon-mail-dark.svg" style="cursor: pointer;">
-                <h6>Contact Us</h6>
-              </a>
-              <!--<a style="all: unset; background-color: transparent; " href="#"><img class="side_panel_icon" src="./asset/imgs/icon-web-dark.svg" style="cursor: pointer;"></a>-->
-            </div>
+            <button id="contact-button" class="btn btn-primary" onclick="mailToDeveloper()" style="background-color: #ffdae9d3; border-color: #7c0939d2; border-radius: 35px;">
+              <img class="side_panel_icon" src="./asset/imgs/icon-mail-dark.svg" style="cursor: pointer;">
+              <div class="contact-text">Contact Us</div>
+            </button>
           </div>
         </div>
       </div>
