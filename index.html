@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    
 
     <meta property="og:url" content="https://salmawedsajmal.netlify.app/" />
     <meta property="og:type" content="website" />
@@ -39,6 +40,9 @@
 
     <!-- Maps -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin />
+
+    <!-- Rive Animation -->
+    <script src="https://cdn.jsdelivr.net/npm/@rive-app/canvas@2.7.0"></script>
 
   </head>
 
@@ -116,14 +120,12 @@
         style="position: absolute; left: -400px; top: 150px;">
     </div>
 
-    <div class="gradientEffect1" style="display: none;"></div>
-
     <div id="main-content">
 
       <!-- UI Elements -->
       <div id="ui_elements">
         <!-- Side Panel Icon -->
-        <div class="side-icon" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight"  onclick="trackButtonClick('side_panel','Side Panel')" style="mix-blend-mode: difference;" >
+        <div class="side-icon" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight"  onclick="trackButtonClick('side_panel','Side Panel'); setAllowSwipeUpAnim(false);" style="mix-blend-mode: difference;" >
           <img src="./asset/imgs/icon-setting.webp" class="side_panel_icon" >
         </div>
         
@@ -136,8 +138,10 @@
             <div class="offcanvas-body">
               <h4 class="uppercase-text" style="font-weight: bold; letter-spacing: 0.1rem;">Stars Studio</h4>
               <hr>
-              <h6 class="uppercase-text" style="font-size: 0.65rem !important; margin:0 !important;">Website Developed By</h6>
+              <h6 class="uppercase-text" style="font-size: 0.65rem !important; margin:0 !important;">Interactive Invitation</h6>
+              <h6 class="uppercase-text" style="font-size: 0.65rem !important; margin:0 !important;">Designed & Developed By</h6>
               <h6 class="uppercase-text" style="font-weight: bold; letter-spacing: 0.1rem;">Suhail & Ansar</h6>
+              
               <hr>
               <h6 class="uppercase-text" style="font-weight: bold; letter-spacing: 0.1rem;">Work With Us</h6>
               <h6 style="font-weight:300; font-style: italic;">Getting Married? Or maybe Hosting a Special Event? We craft Digital Interactive Invitations, Cards, and beyond, designed just for you!</h6>
@@ -165,11 +169,15 @@
           
         </div>
 
+        <!-- Swipe Up Animation -->
+        <div id="swipe-up" style="display: none;">
+          <canvas id="swipe-up-animation" width="500" height="500"></canvas>
+        </div>
 
         <!--Navbar-->
         <div class="theMainBanner">
           <div class="navBar">
-            <button class="button" data-bs-toggle="modal" data-bs-target="#eventsModal"  onclick="trackButtonClick('navbar_events','Navbar Events');">
+            <button class="button" data-bs-toggle="modal" data-bs-target="#eventsModal"  onclick="trackButtonClick('navbar_events','Navbar Events'); setAllowSwipeUpAnim(false);">
               <img src="./asset/imgs/icon-events.svg">
               <h6>Events</h6>
 
@@ -189,7 +197,7 @@
                 <h6>Save</h6>
               </button>
 
-            <button class="button" data-bs-toggle="modal" data-bs-target="#locationModal" onclick="trackButtonClick('navbar_location','Navbar Location');">
+            <button class="button" data-bs-toggle="modal" data-bs-target="#locationModal" onclick="trackButtonClick('navbar_location','Navbar Location'); setAllowSwipeUpAnim(false);">
               <img src="./asset/imgs/icon-location.svg">
               <h6>Location</h6>
             </button>
@@ -261,7 +269,7 @@
             
 
             <!-- Couple Name -->
-            <div class="coupleData">
+            <div id="coupleMainData" class="coupleData">
               <div class="flower-wrapper">
                 <img src="./asset/imgs/main_flower2.webp" class="flower-img flower-2">
                 <img src="./asset/imgs/main_flower1.webp" class="flower-img flower-1">
@@ -275,7 +283,7 @@
             </div>
 
             <div class="right-side">
-              <div style="padding-top: 2.5vh;">
+              <div style="padding-top: 1.5vh;">
                 <h2 class="hero-sub-text">Getting Hitched in... </h2>
               </div>
   
@@ -326,7 +334,7 @@
               style="width: 5rem; padding-bottom: 1rem;">
             <h4 class="card-title uppercase-text">The Bride</h4>
             <hr>
-            <h6>Daughter of</h6>
+            <h6 class="uppercase-text">Daughter of</h6>
             <h5>Mr. T.C. Abdul Majeed (Babu Kutty)</h5>
             <h5>Mrs. Sajitha Abdul Majeed</h5>
           </div>
@@ -345,7 +353,7 @@
               style="width: 5rem; padding-bottom: 1rem;">
             <h4 class="card-title uppercase-text">The Groom</h4>
             <hr>
-            <h6>Son of</h6>
+            <h6 class="uppercase-text">Son of</h6>
             <h5>Mr. Khadar P</h5>
             <h5>Mrs. Nafeeza Khader</h5>
           </div>
@@ -533,8 +541,10 @@
       window.location.href = scrollToSectionName;
     }
 
+    /*
     // Open a modal by ID
     function openModal(id) {
+      console.log("Open Modal : "+id);
         trackButtonClick('open_modal',"Open Modal : "+id);
     
         // Close any open modals first
@@ -557,18 +567,33 @@
           modal.style.display = "none";
         }
       }
-    
+
       // Close modals when clicking outside the modal content
       window.onclick = function (event) {
         if (event.target.classList.contains("modals")) {
           event.target.style.display = "none";
-          trackButtonClick('close_modal', "Close Modal from Out");
         }
       };
+      */
 
       document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll(".modals").forEach((modal) => {
           modal.style.display = "none";
+        });
+
+        $('#locationModal').on('hidden.bs.modal', function (e) {
+          setAllowSwipeUpAnim(true);
+          trackButtonClick('close_location_modal', "Close Location Modal");
+        });
+        
+        $('#eventsModal').on('hidden.bs.modal', function (e) {
+          setAllowSwipeUpAnim(true);
+          trackButtonClick('close_events_modal', "Close Events Modal");
+        });
+        
+        $('#offcanvasRight').on('hidden.bs.offcanvas', function (e) {
+          setAllowSwipeUpAnim(true);
+          trackButtonClick('close_sidepanel', "Close SidePanel");
         });
       });
     </script>
@@ -646,6 +671,7 @@
   </script>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3LE0G71HLN"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}

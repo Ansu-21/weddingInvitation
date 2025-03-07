@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
     audio.play().catch(() => console.log("Autoplay blocked. Waiting for user interaction."));
   };
 
-  playMusic();
+  //playMusic();
 
   ["click", "touchstart"].forEach(event => document.addEventListener(event, playMusic, { once: true }));
 
@@ -87,33 +87,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 //Loading Screen
-/*
-document.addEventListener("DOMContentLoaded", function () {
-  const minLoadingTime = 1500; 
-  const startTime = Date.now();
-
-  // Disable scrolling by preventing body movement
-  document.body.style.overflow = "hidden";
-  document.documentElement.style.overflow = "hidden"; 
-
-  window.onload = function () {
-      const elapsedTime = Date.now() - startTime;
-      const remainingTime = Math.max(0, minLoadingTime - elapsedTime);
-
-      setTimeout(() => {
-          document.getElementById("loading-screen").style.opacity = "0"; // Fade out effect
-          applyParallaxEffect();
-          setTimeout(() => {
-              document.getElementById("loading-screen").style.display = "none";
-
-              // Re-enable scrolling
-              document.body.style.overflow = "auto";
-              document.documentElement.style.overflow = "auto"; 
-          }, 500); 
-      }, remainingTime);
-  };
-});*/
-
 document.addEventListener("DOMContentLoaded", function () {
   const minLoadingTime = 1500; 
   const startTime = Date.now();
@@ -136,6 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
           // Ensure the animation disappears before showing the tap message
           setTimeout(() => {
               loadingAnimation.style.display = "none"; // Hide after fade out
+              window.scrollTo(0, 0);
               
               // Show the tap message but keep opacity at 0 first
               tapMessage.style.display = "block";
@@ -156,6 +130,9 @@ document.addEventListener("DOMContentLoaded", function () {
                   // Re-enable scrolling
                   document.body.style.overflow = "auto";
                   document.documentElement.style.overflow = "auto";
+                  allowSwipeUpAnim = true;
+                  startSwipeUpTimerAtStart();
+
               }, 500);
           });
       }, remainingTime);
@@ -164,11 +141,122 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+//Swipe Up Effect
+let riveInstance = null;
+let timerWait = 5000; 
+let swipeUpDiv = document.getElementById("swipe-up");
+let allowSwipeUpAnim = false;
+let stopSwipeUpAnimFully = false;
+let timeout;
+
+document.addEventListener("DOMContentLoaded", () => {
+  swipeUpDiv = document.getElementById("swipe-up");
+
+  riveInstance = new rive.Rive({
+    src: "./asset/script/swipeup.riv", 
+    canvas: document.getElementById("swipe-up-animation"),
+    autoplay: false, 
+    stateMachines: "LeftSwipe",
+    clearCanvas: false, 
+  });
+});
+
+function startSwipeUpTimerAtStart() {
+  resetTimer();
+
+  // Reset timer when user scrolls
+  window.addEventListener("scroll", () => {
+    hideSwipeUp();
+    resetTimer();
+  });
+}
+
+function showSwipeUp() {
+  if (!allowSwipeUpAnim)
+    return;
+
+  if(stopSwipeUpAnimFully)
+    return;
+
+  if(window.innerWidth <= 768)
+
+  swipeUpDiv.style.display = "block"; 
+
+  setTimeout(() => {
+    swipeUpDiv.style.opacity = "1"; 
+  }, 10);
+
+  setTimeout(() => {
+    riveInstance.play();
+  }, 100); 
+}
+
+function hideSwipeUp() {
+  swipeUpDiv.style.opacity = "0"; 
+
+  setTimeout(() => {
+    swipeUpDiv.style.display = "none";
+  }, 500); 
+
+
+  riveInstance.pause();
+}
+
+function resetTimer() {
+  clearTimeout(timeout); // Always clear the existing timeout first
+
+  if ((!allowSwipeUpAnim) )
+    return; // Stop execution if the animation is not allowed
+
+  timeout = setTimeout(showSwipeUp, timerWait);
+}
+
+function setAllowSwipeUpAnim(value) {
+  //console.log("setAllowSwipeUpAnim  => ", value);
+  if(allowSwipeUpAnim === value)
+    return;
+  
+  allowSwipeUpAnim = value;
+  if (allowSwipeUpAnim)
+  {
+    resetTimer();
+    //showSwipeUp();
+  }
+
+  else
+  {
+    clearTimeout(timeout);
+    hideSwipeUp();
+  }
+}
+
+function observeSwipeUpAnimStopFully() {
+  const considered_div = document.getElementById("coupleMainData");
+
+  if (!considered_div)
+    return; 
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) {
+        stopSwipeUpAnimFully = true;
+        riveInstance.stop();
+        //console.log("main section only 20% visible. turn off swipe animation entirely");
+      } 
+    });
+  }, { threshold: 0.2 }); // Adjust threshold if needed (0.3 means 30% visible)
+
+  observer.observe(considered_div);
+}
+
+document.addEventListener("DOMContentLoaded", observeSwipeUpAnimStopFully);
+
+
+
 
 
 
 //Event Constants
-
 const eventDate = {
   wedding: "2025-04-17T07:30:00Z",
   nikkah: "2025-04-17T09:30:00Z",
@@ -187,9 +275,6 @@ const googleCalendarLinks = {
   reception: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Salma%20weds%20Ajmal%20-%20Reception&dates=20250510T053000Z/20250510T093000Z&details=Join%20us%20for%20the%20Reception%20of%20Salma%20%26%20Ajmal!&location=Sri%20Prakash%20Mahal,%20Ariyamangalam,%20Trichy&ctz=Asia/Kolkata",
 };
 
-
-
-
 function addToCalen(event){
   if (googleCalendarLinks[event]) {
     window.location.href = googleCalendarLinks[event]; 
@@ -201,6 +286,7 @@ function showLocation(event) {
     window.open(locationLinks[event], '_blank');
   }
 }
+
 
 //Navbar Calendar
 function saveToCalendar() {
