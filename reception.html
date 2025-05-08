@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+
+    <meta property="og:url" content="https://salmawedsajmal.netlify.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Wedding Invitation of Salma & Ajmal">
+    <meta property="og:image" content="https://salmawedsajmal.netlify.app/asset/imgs/metaimg.webp">
+    <meta property="og:description" content="Join us for the wedding of Salma & Ajmal">
+
+    <title>Salma + Ajmal</title>
+    <link rel="icon" type="image/svg" href="./asset/imgs/icon-heart.svg">
+  
+    <script src="./asset/script/script.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Analytics -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-T89SKKCL');</script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Sacramento&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <!-- Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin />
+
+    <!-- Rive Animation -->
+    <script src="https://cdn.jsdelivr.net/npm/@rive-app/canvas@2.7.0"></script>
+
+  </head>
+
+  <body>
+
+    <noscript>
+      <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T89SKKCL" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+      <div id="tap-message"> 
+        <lottie-player id="tap-anim" src="./asset/script/tap.json" background="transparent"  speed="1"  style="width: 300px; height: 300px;" loop autoplay></lottie-player>
+        <h6>Tap to open the invitation</h6>
+      </div>
+      <lottie-player id="loading-animation" src="./asset/script/loader.json" background="transparent"  speed="1"  style="width: 300px; height: 300px;" loop autoplay></lottie-player>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+      <source src="asset/audio/bgm.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- Background Elements Version 2 -->
+    <div class="background-elements">
+      <img
+        src="./asset/imgs/bg-element-2.webp"
+        alt="Background Element 2"
+        class="parallax-layer"
+        data-speed="0.5"
+        data-scale="0.65"
+        data-pos-adjustment="-450"
+        data-y-pos-adjustment="300"
+        style="position: absolute; left: -450px; top:50px;">
+
+      <img
+        src="./asset/imgs/bg-element-1.webp"
+        alt="Background Element 3"
+        class="parallax-layer"
+        data-speed="0.6"
+        data-scale="-0.6"
+        data-pos-adjustment="-100"
+        data-y-pos-adjustment="1200"
+        style="position: absolute; left: -100px; top: 100px;">
+
+      <img
+        src="./asset/imgs/bg-element-1.webp"
+        alt="Background Element 3"
+        class="parallax-layer"
+        data-speed="0.6"
+        data-scale="-0.4"
+        data-pos-adjustment="-400"
+        data-y-pos-adjustment="1700"
+        style="position: absolute; left: -400px; top: 150px;">
+    </div>
+    <div class="background-elements addon-bg">
+      <img
+        src="./asset/imgs/bg-element-1.webp"
+        alt="Background Element 3"
+        class="parallax-layer"
+        data-speed="0.5"
+        data-scale="0.6"
+        data-pos-adjustment="-500"
+        data-y-pos-adjustment="0"
+        style="position: absolute; left: -500px; top: 100px;">
+
+      <img
+        src="./asset/imgs/bg-element-1.webp"
+        alt="Background Element 3"
+        class="parallax-layer"
+        data-speed="0.7"
+        data-scale="0.4"
+        data-pos-adjustment="-400"
+        data-y-pos-adjustment="1700"
+        style="position: absolute; left: -400px; top: 150px;">
+    </div>
+
+    <div id="main-content">
+
+      <!-- UI Elements -->
+      <div id="ui_elements">
+        <!-- Side Panel Icon -->
+        <div class="side-icon" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight"  onclick="trackButtonClick('side_panel','Side Panel'); setAllowSwipeUpAnim(false);" style="mix-blend-mode: difference;" >
+          <img src="./asset/imgs/icon-setting.webp" class="side_panel_icon" >
+        </div>
+        
+        <!-- Side Panel -->
+        <div class="offcanvas offcanvas-end side_panel widthMobilePanel" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+          <div class="side_panel_content">
+            <div class="offcanvas-header" style="position: absolute !important; right:3%; top:2%;">
+              <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+              <h4 class="uppercase-text" style="font-weight: bold; letter-spacing: 0.1rem;">Stars Studio</h4>
+              <hr>
+              <h6 class="uppercase-text" style="font-size: 0.65rem !important; margin:0 !important;">Interactive Invitation</h6>
+              <h6 class="uppercase-text" style="font-size: 0.65rem !important; margin:0 !important;">Designed & Developed By</h6>
+              <h6 class="uppercase-text" style="font-weight: bold; letter-spacing: 0.1rem;">Suhail & Ansar</h6>
+              
+              <hr>
+              <h6 class="uppercase-text" style="font-weight: bold; letter-spacing: 0.1rem;">Work With Us</h6>
+              <h6 style="font-weight:300; font-style: italic;">Getting Married? Or maybe Hosting a Special Event? We craft Digital Interactive Invitations, Cards, and beyond, designed just for you!</h6>
+              <h6 style="font-style: italic; margin-top: 0.9rem !important;">Let’s chat & make your special event unforgettable!</h6>
+              <button id="contact-button" class="btn btn-primary" onclick="mailToDeveloper()">
+                <img class="side_panel_icon" src="./asset/imgs/icon-mail-dark.svg" style="cursor: pointer;">
+                <div class="contact-text">Contact Us</div>
+              </button>
+
+              <!--
+              <div  style="cursor: pointer !important;">
+                <a  class="mailToDeveloper">
+                  <img class="side_panel_icon" src="./asset/imgs/icon-mail.svg" style="cursor: pointer;">
+                  <h6>Contact Us</h6>
+                </a>
+              </div>-->
+  
+              <hr>
+  
+              <!-- Mute Button -->
+              <button id="mute-button" class="btn btn-primary" >Music On</button>
+
+            </div>
+          </div>
+          
+        </div>
+
+        <!-- Swipe Up Animation -->
+        <div id="swipe-up" style="display: none;">
+          <canvas id="swipe-up-animation" width="500" height="500"></canvas>
+        </div>
+
+        <!--Navbar-->
+        <div class="theMainBanner">
+          <div class="navBar">
+            <button class="button" onclick="sectionScrollTo('reception'); trackButtonClick('navbar_events','Navbar Events'); setAllowSwipeUpAnim(false);">
+              <img src="./asset/imgs/icon-events.svg">
+              <h6>Events</h6>
+
+            </button>
+
+            <button class="button" onclick="call_main_contact();">
+              <img src="./asset/imgs/icon-call.svg">
+              <h6>Contact</h6>
+            </button>
+
+              <button class="button" onclick="saveToCalendar();  trackButtonClick('navbar_calendar','Navbar Add to Calendar');">
+                <a href="./asset/script/salma-wedding.ics" download="salma-wedding.ics"></a>
+                <img src="./asset/imgs/icon-calendar.svg">
+                <h6>Save</h6>
+              </button>
+
+            <button class="button" onclick="showLocation('reception'); trackButtonClick('navbar_location','Navbar Location'); setAllowSwipeUpAnim(false);">
+              <img src="./asset/imgs/icon-location.svg">
+              <h6>Location</h6>
+            </button>
+          </div>
+        </div>
+
+
+      <!--Main Hero Section-->
+      <section class="curved">
+
+        <!-- Background Video -->
+        <div class="background-video">
+          <iframe src="https://player.vimeo.com/video/1059489433?h=5694f6d838&badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&controls=0&loop=1"
+                  frameborder="0"
+                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+                  title="bg_video">
+          </iframe>
+        </div>
+        <script src="https://player.vimeo.com/api/player.js"></script>
+
+        <section id="heros">
+          <div class="hero-contents">
+            <div class="left-side">
+              <!-- Bismillah Image -->
+              <img class="arabic" src="asset/imgs/word.webp" >
+
+              <div style="padding-top: 4vh;">
+                <h2 class="hero-sub-text">We invite you to our wedding</h2>
+              </div>
+            </div>
+            
+
+            <!-- Couple Name -->
+            <div id="coupleMainData" class="coupleData">
+              <div class="flower-wrapper">
+                <img src="./asset/imgs/main_flower2.webp" class="flower-img flower-2">
+                <img src="./asset/imgs/main_flower1.webp" class="flower-img flower-1">
+              </div>
+
+              <div class="couple animate-with-gradient-fill">
+                <p>Salma</p>
+                <p style="font-size: 4rem;"><span class="ampersand">&</span></p>
+                <p>Ajmal</p>
+              </div>
+            </div>
+
+            <div class="right-side">
+              <div style="padding-top: 1.5vh;">
+                <h2 class="hero-sub-text">Reception in... </h2>
+              </div>
+  
+              <!-- Countdown -->
+              <div class="newCounter">
+                <div class="countdown">
+                    <div class="countdown-num" id="days">
+                        <div class="digit">00</div> 
+                    </div>
+                    <div class="countdown-text">Days</div>
+                </div>
+                <div class="countdown">
+                    <div class="countdown-num" id="hours">
+                        <div class="digit">00</div> 
+                    </div>
+                    <div class="countdown-text">Hours</div>
+                </div>
+                <div class="countdown">
+                    <div class="countdown-num" id="minutes">
+                        <div class="digit">00</div> 
+                    </div>
+                    <div class="countdown-text">Minutes</div>
+                </div>
+                <div class="countdown">
+                    <div class="countdown-num" id="seconds">
+                        <div class="digit">00</div> 
+                    </div>
+                    <div class="countdown-text">Seconds</div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+      </section>
+
+      <br>
+
+      <!--About The Bride Section-->
+      <div class="d-flex justify-content-center">
+        <div class="card"
+          data-aos="fade-up" data-aos-duration="1000">
+          <img src="./asset/imgs/corner-img-1.webp" class="corner-img-tr"
+            style="--corner-img-w: 13rem; --corner-img-x: -50px; --img-angle:15deg;">
+          <div class="card-body">
+
+            <img src="./asset/imgs/icon-bride.svg" class="card-img-top"
+              style="width: 5rem; padding-bottom: 1rem;">
+            <h4 class="card-title uppercase-text">The Bride</h4>
+            <hr>
+            <h6 class="uppercase-text">Daughter of</h6>
+            <h5>Mr. T.C. Abdul Majeed (Babu Kutty)</h5>
+            <h5>Mrs. Sajitha Abdul Majeed</h5>
+          </div>
+        </div>
+      </div>
+      <br>
+
+      <!--About The Groom Section-->
+      <div class="d-flex justify-content-center">
+        <div class="card"
+          data-aos="fade-up" data-aos-duration="1000">
+          <img src="./asset/imgs/corner-img-1.webp" class="corner-img-tl"
+            style="--corner-img-w: 12rem; --corner-img-x: -50px; --img-angle:-20deg;">
+          <div class="card-body">
+            <img src="./asset/imgs/icon-groom.svg" class="card-img-top"
+              style="width: 5rem; padding-bottom: 1rem;">
+            <h4 class="card-title uppercase-text">The Groom</h4>
+            <hr>
+            <h6 class="uppercase-text">Son of</h6>
+            <h5>Mr. Khadar P</h5>
+            <h5>Mrs. Nafeeza Khader</h5>
+          </div>
+        </div>
+      </div>
+
+      <br>
+
+      <!--Reception Section-->
+      <div class="d-flex justify-content-center" id="about-Reception">
+        <div class="card"
+          data-aos="fade-up" data-aos-duration="1000">
+          <img src="./asset/imgs/corner-img-6.webp" class="corner-img-tr"
+            style="--corner-img-w: 11rem; --corner-img-x: -50px; --corner-img-y: -15px; --img-angle:270deg; ">
+          <img src="./asset/imgs/corner-img-6.webp" class="corner-img-tl"
+            style="--corner-img-w: 11rem; --corner-img-x: -50px; --corner-img-y: -15px; transform: rotate(90deg) scaleX(-1) !important;">
+
+          <div class="card-body" >
+            <h4 class="card-title uppercase-text adjust-margin-top">Reception</h4>
+            <hr>
+            <div class="date-content uppercase-text"  onclick="addToCalen('reception')">
+              <div class="date-container">
+                <div class="date-month">May</div>
+                <div class="date-day">
+                  <div class="date-day-num">10</div>
+                  <div class="date-day-text">Saturday</div>
+                </div>
+                <div class="date-year">2025</div>
+              </div>
+            </div>
+            <hr>
+            <div class="row g-2">
+              <div class="col-5 text-end"  style="min-height: 9rem;">
+                <div class="location-content">
+                  <h6>11:00 AM</h6>
+                  <h4 style="font-weight: bold;">Sri Prakash Mahal</h4>
+                  <h5>Ariyamangalam</h5>
+                  <h6 class="city" style="margin: 0 !important;">Trichy, Tamil Nadu</h6>
+                </div>
+              </div>
+              <div class="col-7">
+                <a onclick="trackButtonClick('navbar_maps','Map Reception'); showLocation('reception');">
+                  <div id="map-reception" style="height: 100%; width:100%; object-fit: cover;"></div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <br>
+
+      <!--Contact Section-->
+      <div class="d-flex justify-content-center">
+        <div class="card"
+          data-aos="fade-up" data-aos-duration="1000">
+          <div class="card-body">
+            <img src="./asset/imgs/icon-call-dark.svg" class="card-img-top"
+              style="width: 5rem; padding-bottom: 1rem;">
+            <h4 class="card-title uppercase-text">Contact</h4>
+            <hr>
+            <div class="call-number" style="margin-bottom: 0.5rem;">
+              <a href="tel:+919942622247" onclick="trackButtonClick('call_contact','Call Contact 1')">
+                <h6>Mr. Abdul Majeed</h6>
+                <h5>+91 99426 22247</h5>
+              </a>
+            </div>
+            <div class="call-number">
+              <a href="tel:+918610564525" onclick="trackButtonClick('call_contact','Call Contact 2')">
+                <h6>Mrs. Sajitha</h6>
+                <h5>+91 86105 64525</h5>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <br>
+
+      <!-- Developer Section-->
+      <div class="d-flex justify-content-center">
+        <div class="card"
+          data-aos="fade-up" data-aos-duration="1000">
+          <div class="card-body">
+            <h6 class="uppercase-text">Work with Us</h6>
+            <h4 class="card-title uppercase-text">Stars Studio</h4>
+            <hr>
+            <h6>We craft wedding websites, invitations, cards, and beyond, designed just for you! Let’s chat & make your special event unforgettable!</h6>
+            <hr style="margin: 22px 0 10px 0 !important;">
+            <button id="contact-button" class="btn btn-primary" onclick="mailToDeveloper()" style="background-color: #ffdae9d3; border-color: #7c0939d2; border-radius: 35px;">
+              <img class="side_panel_icon" src="./asset/imgs/icon-mail-dark.svg" style="cursor: pointer;">
+              <div class="contact-text">Contact Us</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <br>
+
+      <div style="height:30vh;"></div>
+
+    </div>
+
+    <script>
+
+    function sectionScrollTo(sectionName){
+      //console.log("Redirecting to ",sectionName," section");
+      // Close the modal
+      const modal = document.getElementById('eventsModal');
+      if (modal)
+      {
+        const bootstrapModal = bootstrap.Modal.getInstance(modal);
+        if (bootstrapModal) {
+            bootstrapModal.hide();
+        }
+      }
+
+      var scrollToSectionName = '#about-Reception';
+      window.location.href = scrollToSectionName;
+    }
+
+
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".modals").forEach((modal) => {
+          modal.style.display = "none";
+        });
+
+        $('#locationModal').on('hidden.bs.modal', function (e) {
+          setAllowSwipeUpAnim(true);
+          trackButtonClick('close_location_modal', "Close Location Modal");
+        });
+        
+        $('#eventsModal').on('hidden.bs.modal', function (e) {
+          setAllowSwipeUpAnim(true);
+          trackButtonClick('close_events_modal', "Close Events Modal");
+        });
+        
+        $('#offcanvasRight').on('hidden.bs.offcanvas', function (e) {
+          setAllowSwipeUpAnim(true);
+          trackButtonClick('close_sidepanel', "Close SidePanel");
+        });
+      });
+    </script>
+  </body>
+
+
+
+  <!--Script Region-->
+  <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Animation -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>AOS.init();</script>
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+
+
+  <!-- Maps -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin></script>
+
+  <!-- Maps Integration -->
+  <script>
+    // Wedding Map
+    createMarker('map-reception', 10.805309, 78.730777, "Reception Hall", 0.0004);
+
+    function createMarker(map_class, coord_wedding_lat, coord_wedding_long, popup_text, view_adjustment_x=0.0, view_adjustment_y=0.0){
+      var mapVariable = L.map(map_class, {
+      attributionControl: false,
+      zoomControl: false,
+      continuousWorld: true,
+      noWrap: true,
+      touchZoom: false, 
+      doubleClickZoom: false,
+      scrollWheelZoom: false, 
+      dragging: false, 
+      tap: false 
+    }).setView([coord_wedding_lat + view_adjustment_x, coord_wedding_long + view_adjustment_y], 25);
+
+    var osm_variable = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '',tileSize: 256, zoomOffset: 0, detectRetina: true, noWrap: true });
+
+    osm_variable.addTo(mapVariable);
+
+    var customIcon = L.icon({
+    iconUrl: './asset/imgs/icon-map-location.webp', 
+    iconSize: [50, 50], 
+    iconAnchor: [25, 40], 
+    popupAnchor: [0, -40] 
+  });
+
+    // Create the marker with the custom icon
+    var marker_variable = L.marker([coord_wedding_lat, coord_wedding_long], { icon: customIcon }).addTo(mapVariable);
+    marker_variable.bindPopup("<center style=\"font-size: 0.65rem\"><b>" + popup_text + "</b></center>", {closeButton: false }).openPopup();
+    disable_map_interactions(mapVariable);
+    }
+
+    function disable_map_interactions(map_data){
+      map_data.touchZoom.disable();
+      map_data.doubleClickZoom.disable();
+      map_data.scrollWheelZoom.disable();
+      map_data.boxZoom.disable();
+      map_data.keyboard.disable();
+    }
+  
+    $(".leaflet-control-zoom").css("visibility", "hidden");
+  </script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3LE0G71HLN"></script>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3LE0G71HLN');
+
+    function trackButtonClick(eventLabel, eventName) {
+      gtag('event', 'click_'+eventLabel, { 'event_category': 'Buttons', 'event_label': eventName, 'value': 1 });
+    }
+  </script>
+
+</html>
